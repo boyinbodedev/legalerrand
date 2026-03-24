@@ -1,0 +1,2176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LegalErrand — Full Product Requirements Document</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400;1,600&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --g950:#0a1a0f;--g900:#0d2414;--g800:#122d1a;--g700:#1a4226;--g600:#1f5230;
+  --g500:#276640;--g400:#3a8a58;--g300:#5dac7a;--g200:#9fd4b4;--g100:#d4eddf;--g50:#edf7f1;
+  --au900:#3d2600;--au800:#6b4200;--au700:#8f5a00;--au600:#b37200;--au500:#cc8800;
+  --au400:#e6a020;--au300:#f5bc50;--au200:#fad68a;--au100:#fceec7;--au50:#fef9ed;
+  --cr:#faf8f3;--cr2:#f3f0e8;--cr3:#e8e4d8;
+  --ink:#0f1a13;--ink2:#2a3d2f;--ink3:#4a6050;--ink4:#7a9480;--ink5:#b0c4b8;
+  --fd:'Playfair Display',Georgia,serif;
+  --fb:'DM Sans',system-ui,sans-serif;
+  --fm:'DM Mono','Courier New',monospace;
+  --r4:4px;--r8:8px;--r12:12px;--r16:16px;--r24:24px;--rF:9999px;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:var(--fb);background:var(--cr);color:var(--ink);line-height:1.6;overflow-x:hidden}
+
+@keyframes fadeUp{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+@keyframes slideIn{from{opacity:0;transform:translateX(-16px)}to{opacity:1;transform:translateX(0)}}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.5}}
+@keyframes scanline{0%{top:0}100%{top:100%}}
+
+/* ── TOP NAV ── */
+.topnav{
+  position:fixed;top:0;left:0;right:0;z-index:200;
+  height:60px;display:flex;align-items:center;justify-content:space-between;
+  padding:0 40px;
+  background:rgba(250,248,243,0.95);backdrop-filter:blur(16px);
+  border-bottom:1px solid var(--cr3);
+}
+.topnav-logo{font-family:var(--fd);font-size:20px;font-weight:700;color:var(--g800);letter-spacing:-.02em;text-decoration:none}
+.topnav-logo span{color:var(--au500)}
+.topnav-meta{font-size:12px;color:var(--ink4)}
+.topnav-badge{
+  display:inline-flex;align-items:center;gap:6px;
+  background:var(--g50);border:1px solid var(--g100);
+  padding:4px 12px;border-radius:var(--rF);
+  font-size:11px;font-weight:600;color:var(--g700);
+}
+.top-dot{width:5px;height:5px;border-radius:50%;background:var(--g400);animation:pulse 2s infinite}
+
+/* ── SIDEBAR NAV ── */
+.layout{display:flex;min-height:100vh;padding-top:60px}
+.sidebar{
+  width:280px;flex-shrink:0;
+  background:var(--g950);
+  position:fixed;top:60px;left:0;bottom:0;
+  overflow-y:auto;overflow-x:hidden;
+  padding:24px 0 40px;
+  scrollbar-width:thin;scrollbar-color:rgba(255,255,255,.1) transparent;
+}
+.sidebar::-webkit-scrollbar{width:4px}
+.sidebar::-webkit-scrollbar-thumb{background:rgba(255,255,255,.08);border-radius:2px}
+
+.sidebar-section{padding:0 16px;margin-bottom:24px}
+.sidebar-section-label{
+  font-size:9px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;
+  color:rgba(255,255,255,.2);padding:0 8px;margin-bottom:8px;
+}
+.sidebar-item{
+  display:flex;align-items:center;gap:10px;
+  padding:8px 10px;border-radius:var(--r8);
+  font-size:13px;color:rgba(255,255,255,.55);
+  cursor:pointer;transition:all .15s;text-decoration:none;
+  border:1px solid transparent;
+}
+.sidebar-item:hover{background:rgba(255,255,255,.06);color:rgba(255,255,255,.85)}
+.sidebar-item.active{
+  background:rgba(93,172,122,.12);
+  border-color:rgba(93,172,122,.2);
+  color:var(--g200);font-weight:500;
+}
+.sidebar-item-dot{
+  width:6px;height:6px;border-radius:50%;flex-shrink:0;
+  background:rgba(255,255,255,.15);
+}
+.sidebar-item.active .sidebar-item-dot{background:var(--g300)}
+.sidebar-num{
+  margin-left:auto;font-size:10px;font-weight:600;
+  background:rgba(255,255,255,.08);padding:2px 7px;border-radius:var(--rF);
+  color:rgba(255,255,255,.3);
+}
+.sidebar-item.active .sidebar-num{background:rgba(93,172,122,.2);color:var(--g200)}
+
+/* ── MAIN CONTENT ── */
+.main{
+  margin-left:280px;flex:1;
+  padding:48px 56px 100px;
+  max-width:calc(100% - 280px);
+}
+
+/* ── COVER ── */
+.cover{
+  background:var(--g900);border-radius:var(--r24);
+  padding:56px 56px 48px;margin-bottom:64px;
+  position:relative;overflow:hidden;
+}
+.cover::before{
+  content:'';position:absolute;inset:0;
+  background:radial-gradient(ellipse 60% 80% at 80% 30%, rgba(93,172,122,.08) 0%,transparent 70%),
+    radial-gradient(ellipse 40% 50% at 10% 80%, rgba(230,160,32,.05) 0%,transparent 70%);
+  pointer-events:none;
+}
+.cover::after{
+  content:'';position:absolute;top:0;right:0;
+  width:50%;height:100%;
+  background-image:repeating-linear-gradient(0deg,transparent,transparent 39px,rgba(93,172,122,.03) 40px),
+    repeating-linear-gradient(90deg,transparent,transparent 39px,rgba(93,172,122,.03) 40px);
+  pointer-events:none;
+}
+.cover-inner{position:relative;z-index:2}
+.cover-tag{
+  display:inline-flex;align-items:center;gap:8px;
+  background:rgba(255,255,255,.06);border:1px solid rgba(93,172,122,.2);
+  padding:5px 14px;border-radius:var(--rF);
+  font-size:11px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;
+  color:var(--g200);margin-bottom:20px;
+}
+.cover-title{
+  font-family:var(--fd);font-size:clamp(36px,4vw,56px);
+  font-weight:700;line-height:1.1;letter-spacing:-.03em;
+  color:#fff;margin-bottom:10px;
+}
+.cover-title span{color:var(--au300)}
+.cover-sub{
+  font-family:var(--fd);font-style:italic;
+  font-size:20px;color:rgba(255,255,255,.45);margin-bottom:24px;
+}
+.cover-meta{
+  display:flex;gap:32px;flex-wrap:wrap;
+}
+.cover-meta-item{font-size:13px;color:rgba(255,255,255,.35)}
+.cover-meta-item strong{color:rgba(255,255,255,.7);font-weight:500}
+.cover-stats{
+  display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:40px;
+}
+.cover-stat{
+  background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.07);
+  border-radius:var(--r12);padding:16px;
+}
+.cover-stat-num{
+  font-family:var(--fd);font-size:28px;font-weight:700;
+  color:#fff;letter-spacing:-.02em;margin-bottom:4px;
+}
+.cover-stat-num span{color:var(--au300)}
+.cover-stat-label{font-size:12px;color:rgba(255,255,255,.35)}
+
+/* ── SECTION ── */
+.prd-section{margin-bottom:72px;animation:fadeUp .5s ease forwards}
+.section-anchor{scroll-margin-top:80px}
+.section-header{
+  display:flex;align-items:flex-start;gap:20px;
+  padding-bottom:24px;border-bottom:1px solid var(--cr3);
+  margin-bottom:36px;
+}
+.section-num{
+  font-family:var(--fd);font-size:13px;font-weight:700;
+  color:var(--g600);letter-spacing:.02em;flex-shrink:0;
+  padding-top:6px;
+}
+.section-title{
+  font-family:var(--fd);font-size:clamp(26px,3vw,36px);
+  font-weight:700;line-height:1.15;letter-spacing:-.025em;color:var(--g900);
+}
+.section-title em{font-style:italic;color:var(--au600)}
+.section-desc{
+  font-size:15px;color:var(--ink3);line-height:1.75;
+  max-width:680px;margin-top:10px;
+}
+
+/* ── FEATURE CARDS ── */
+.feature-grid{
+  display:grid;grid-template-columns:repeat(2,1fr);gap:20px;margin-bottom:32px;
+}
+.feature-card{
+  background:#fff;border:1px solid var(--cr3);border-radius:var(--r16);
+  padding:28px;transition:all .2s;
+}
+.feature-card:hover{border-color:var(--g200);box-shadow:0 8px 32px rgba(10,26,15,.07);transform:translateY(-2px)}
+.feature-card.highlight{
+  background:var(--g900);border-color:var(--g700);
+}
+.feature-card.gold-card{
+  background:var(--au50);border-color:var(--au200);
+}
+.fc-header{display:flex;align-items:flex-start;gap:14px;margin-bottom:16px}
+.fc-icon{
+  width:44px;height:44px;border-radius:var(--r12);
+  display:flex;align-items:center;justify-content:center;flex-shrink:0;
+}
+.fc-icon svg{width:22px;height:22px}
+.icon-green{background:var(--g50);color:var(--g600)}
+.icon-gold{background:var(--au100);color:var(--au700)}
+.icon-dark{background:rgba(255,255,255,.08);color:var(--g200)}
+.icon-teal{background:#e1f5ee;color:#085041}
+
+.fc-title{font-size:16px;font-weight:600;color:var(--g900);margin-bottom:3px}
+.feature-card.highlight .fc-title{color:#fff}
+.feature-card.gold-card .fc-title{color:var(--au800)}
+.fc-tag{
+  display:inline-block;font-size:10px;font-weight:600;letter-spacing:.05em;
+  text-transform:uppercase;padding:2px 8px;border-radius:var(--rF);
+}
+.tag-new{background:var(--g50);color:var(--g700)}
+.tag-ai{background:rgba(127,119,221,.12);color:#534AB7}
+.tag-core{background:var(--cr2);color:var(--ink3)}
+.tag-gold{background:var(--au100);color:var(--au700)}
+.tag-exclusive{background:rgba(212,83,126,.1);color:#993556}
+
+.fc-body{font-size:13px;color:var(--ink3);line-height:1.7;margin-bottom:16px}
+.feature-card.highlight .fc-body{color:rgba(255,255,255,.55)}
+.feature-card.gold-card .fc-body{color:var(--au800)}
+
+.fc-bullets{list-style:none;display:flex;flex-direction:column;gap:7px}
+.fc-bullet{display:flex;gap:8px;font-size:12px;color:var(--ink3);align-items:flex-start;line-height:1.5}
+.feature-card.highlight .fc-bullet{color:rgba(255,255,255,.5)}
+.fc-dot{
+  width:4px;height:4px;border-radius:50%;
+  background:var(--g400);flex-shrink:0;margin-top:6px;
+}
+.feature-card.highlight .fc-dot{background:var(--g300)}
+.feature-card.gold-card .fc-dot{background:var(--au500)}
+
+/* ── SPEC TABLE ── */
+.spec-table{
+  width:100%;border-collapse:collapse;margin-bottom:24px;
+  font-size:13px;
+}
+.spec-table th{
+  text-align:left;font-size:11px;font-weight:600;letter-spacing:.07em;
+  text-transform:uppercase;color:var(--ink4);
+  padding:8px 14px;border-bottom:2px solid var(--cr3);
+  background:var(--cr2);
+}
+.spec-table th:first-child{border-radius:var(--r8) 0 0 0}
+.spec-table th:last-child{border-radius:0 var(--r8) 0 0}
+.spec-table td{
+  padding:12px 14px;border-bottom:1px solid var(--cr3);
+  color:var(--ink2);vertical-align:top;line-height:1.5;
+}
+.spec-table tr:hover td{background:var(--cr2)}
+.spec-table tr:last-child td{border-bottom:none}
+.spec-table .td-label{font-weight:600;color:var(--g700);white-space:nowrap}
+.spec-table .td-pri{font-weight:500;color:var(--ink)}
+.badge-pill{
+  display:inline-block;font-size:10px;font-weight:600;
+  padding:2px 9px;border-radius:var(--rF);
+}
+.bp-must{background:#fce8e8;color:#a32d2d}
+.bp-should{background:var(--au100);color:var(--au700)}
+.bp-could{background:var(--cr2);color:var(--ink4)}
+.bp-v1{background:var(--g50);color:var(--g700)}
+.bp-v2{background:#e6f1fb;color:#0c447c}
+.bp-v3{background:#eeedfe;color:#3c3489}
+
+/* ── FULL-WIDTH FEATURE BLOCKS ── */
+.fw-block{
+  background:#fff;border:1px solid var(--cr3);border-radius:var(--r16);
+  padding:32px;margin-bottom:20px;
+}
+.fw-block.dark{background:var(--g900);border-color:var(--g700)}
+.fw-header{display:flex;align-items:center;gap:12px;margin-bottom:16px}
+.fw-icon{
+  width:40px;height:40px;border-radius:var(--r12);
+  display:flex;align-items:center;justify-content:center;flex-shrink:0;
+}
+.fw-icon svg{width:20px;height:20px}
+.fw-title{font-size:18px;font-weight:600;color:var(--g900)}
+.fw-block.dark .fw-title{color:#fff}
+.fw-desc{font-size:14px;color:var(--ink3);line-height:1.7;margin-bottom:20px}
+.fw-block.dark .fw-desc{color:rgba(255,255,255,.5)}
+
+/* ── USER STORY CARDS ── */
+.story-grid{display:flex;flex-direction:column;gap:12px;margin-bottom:24px}
+.story-card{
+  display:flex;gap:16px;align-items:flex-start;
+  background:var(--cr);border:1px solid var(--cr3);
+  border-radius:var(--r12);padding:16px;
+}
+.story-persona{
+  width:36px;height:36px;border-radius:50%;
+  display:flex;align-items:center;justify-content:center;
+  font-size:11px;font-weight:700;flex-shrink:0;
+}
+.story-text{flex:1}
+.story-role{font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--ink4);margin-bottom:4px}
+.story-quote{font-size:13px;color:var(--ink2);line-height:1.6;font-style:italic}
+.story-outcome{font-size:12px;color:var(--g600);margin-top:6px;font-weight:500}
+
+/* ── FLOW DIAGRAM ── */
+.flow{
+  display:flex;align-items:center;gap:0;
+  margin:20px 0;overflow-x:auto;padding-bottom:8px;
+}
+.flow-step{
+  display:flex;flex-direction:column;align-items:center;
+  min-width:120px;padding:0 8px;
+}
+.flow-bubble{
+  width:56px;height:56px;border-radius:50%;
+  display:flex;align-items:center;justify-content:center;
+  font-size:11px;font-weight:600;text-align:center;line-height:1.3;
+  border:2px solid;flex-shrink:0;
+}
+.flow-label{font-size:11px;color:var(--ink4);text-align:center;margin-top:8px;line-height:1.4;max-width:100px}
+.flow-arrow{
+  font-size:18px;color:var(--ink5);flex-shrink:0;margin:0 2px;
+  padding-bottom:24px;
+}
+.fb-green{background:var(--g50);border-color:var(--g300);color:var(--g700)}
+.fb-gold{background:var(--au50);border-color:var(--au300);color:var(--au700)}
+.fb-gray{background:var(--cr2);border-color:var(--cr3);color:var(--ink3)}
+.fb-dark{background:var(--g900);border-color:var(--g600);color:var(--g200)}
+
+/* ── TERMINAL BLOCK ── */
+.terminal{
+  background:var(--g950);border:1px solid rgba(93,172,122,.2);
+  border-radius:var(--r16);overflow:hidden;margin-bottom:20px;
+}
+.terminal-bar{
+  display:flex;align-items:center;gap:8px;
+  padding:10px 16px;border-bottom:1px solid rgba(255,255,255,.05);
+  background:rgba(255,255,255,.02);
+}
+.t-dot{width:10px;height:10px;border-radius:50%}
+.terminal-label-text{font-size:11px;color:rgba(255,255,255,.25);font-family:var(--fm);margin-left:4px}
+.terminal-body{padding:20px;font-family:var(--fm);font-size:12px;line-height:1.7}
+.t-comment{color:rgba(255,255,255,.2)}
+.t-key{color:var(--g300)}
+.t-val{color:var(--au300)}
+.t-str{color:rgba(255,255,255,.75)}
+.t-dim{color:rgba(255,255,255,.25)}
+.t-prompt{color:rgba(255,255,255,.4)}
+.t-output{color:rgba(255,255,255,.7)}
+
+/* ── METRICS ROW ── */
+.metrics-row{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-bottom:32px}
+.metric-card{
+  background:#fff;border:1px solid var(--cr3);border-radius:var(--r12);
+  padding:20px;
+}
+.metric-val{
+  font-family:var(--fd);font-size:32px;font-weight:700;
+  letter-spacing:-.02em;color:var(--g800);margin-bottom:4px;
+}
+.metric-val span{color:var(--au500)}
+.metric-label{font-size:12px;color:var(--ink4)}
+.metric-sub{font-size:11px;color:var(--g500);margin-top:4px;font-weight:500}
+
+/* ── RISK TABLE ── */
+.risk-row{
+  display:grid;grid-template-columns:1fr 80px 80px 1fr;gap:16px;align-items:start;
+  padding:16px;border-bottom:1px solid var(--cr3);
+}
+.risk-row:last-child{border-bottom:none}
+.risk-name{font-size:13px;font-weight:600;color:var(--ink);margin-bottom:4px}
+.risk-desc{font-size:12px;color:var(--ink4);line-height:1.5}
+.risk-badge{
+  padding:4px 10px;border-radius:var(--rF);
+  font-size:11px;font-weight:600;text-align:center;
+}
+.risk-h{background:#fce8e8;color:#a32d2d}
+.risk-m{background:var(--au100);color:var(--au700)}
+.risk-l{background:var(--g50);color:var(--g700)}
+.risk-mit{font-size:12px;color:var(--ink3);line-height:1.5}
+
+/* ── CALLOUT BOXES ── */
+.callout{
+  border-left:3px solid;border-radius:0 var(--r8) var(--r8) 0;
+  padding:14px 18px;margin:16px 0;
+}
+.callout-green{border-color:var(--g400);background:var(--g50)}
+.callout-gold{border-color:var(--au400);background:var(--au50)}
+.callout-title{font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;margin-bottom:4px}
+.callout-green .callout-title{color:var(--g600)}
+.callout-gold .callout-title{color:var(--au600)}
+.callout-body{font-size:13px;line-height:1.6}
+.callout-green .callout-body{color:var(--g800)}
+.callout-gold .callout-body{color:var(--au800)}
+
+/* ── PHASE TIMELINE ── */
+.timeline{display:flex;flex-direction:column;gap:0;margin-bottom:32px}
+.tl-item{display:flex;gap:20px;padding-bottom:32px;position:relative}
+.tl-item::before{
+  content:'';position:absolute;left:19px;top:40px;bottom:0;
+  width:1px;background:var(--cr3);
+}
+.tl-item:last-child::before{display:none}
+.tl-dot-wrap{width:40px;flex-shrink:0;display:flex;flex-direction:column;align-items:center}
+.tl-dot{
+  width:40px;height:40px;border-radius:50%;
+  display:flex;align-items:center;justify-content:center;
+  font-size:13px;font-weight:700;flex-shrink:0;
+  border:2px solid;
+}
+.tl-content{flex:1}
+.tl-phase{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.08em;margin-bottom:4px}
+.tl-title{font-size:17px;font-weight:600;color:var(--g900);margin-bottom:8px}
+.tl-desc{font-size:13px;color:var(--ink3);line-height:1.65;margin-bottom:12px}
+.tl-chips{display:flex;gap:6px;flex-wrap:wrap}
+.tl-chip{
+  font-size:11px;padding:3px 10px;border-radius:var(--rF);
+  background:var(--cr2);color:var(--ink3);border:1px solid var(--cr3);
+}
+
+/* ── DIVIDER ── */
+.divider{border:none;border-top:1px solid var(--cr3);margin:40px 0}
+.divider-heavy{border-top-width:2px;border-color:var(--g900)}
+
+/* ── SCROLLSPY ACTIVE ── */
+.active-section .sidebar-item{color:var(--g200)}
+
+/* ── PRINT / EXPORT ── */
+.export-bar{
+  position:fixed;bottom:24px;right:24px;
+  display:flex;gap:8px;z-index:300;
+}
+.export-btn{
+  display:flex;align-items:center;gap:6px;
+  padding:10px 18px;border-radius:var(--rF);
+  font-size:13px;font-weight:600;cursor:pointer;border:none;
+  font-family:var(--fb);transition:all .2s;
+}
+.export-btn.primary{background:var(--g700);color:#fff}
+.export-btn.primary:hover{background:var(--g800)}
+.export-btn.secondary{background:#fff;color:var(--ink2);border:1px solid var(--cr3)}
+.export-btn.secondary:hover{border-color:var(--ink5)}
+
+/* responsive */
+@media(max-width:900px){
+  .sidebar{display:none}
+  .main{margin-left:0;padding:32px 20px 80px;max-width:100%}
+  .feature-grid{grid-template-columns:1fr}
+  .metrics-row{grid-template-columns:repeat(2,1fr)}
+  .cover-stats{grid-template-columns:repeat(2,1fr)}
+  .risk-row{grid-template-columns:1fr;gap:8px}
+  .export-bar{bottom:12px;right:12px}
+}
+@media print{
+  .sidebar,.topnav,.export-bar{display:none}
+  .main{margin-left:0;padding:20px}
+  .cover{background:var(--g900)!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+}
+</style>
+</head>
+<body>
+
+<!-- TOP NAV -->
+<nav class="topnav">
+  <a href="#" class="topnav-logo">Legal<span>E</span>rrand</a>
+  <span class="topnav-meta">Product Requirements Document · v1.0 · March 2026</span>
+  <div class="topnav-badge"><span class="top-dot"></span>Confidential</div>
+</nav>
+
+<!-- LAYOUT -->
+<div class="layout">
+
+<!-- SIDEBAR -->
+<aside class="sidebar">
+  <div class="sidebar-section">
+    <div class="sidebar-section-label">Overview</div>
+    <a href="#cover" class="sidebar-item active">
+      <span class="sidebar-item-dot"></span>Document cover
+    </a>
+    <a href="#vision" class="sidebar-item">
+      <span class="sidebar-item-dot"></span>Vision & strategy
+    </a>
+    <a href="#personas" class="sidebar-item">
+      <span class="sidebar-item-dot"></span>User personas
+    </a>
+  </div>
+
+  <div class="sidebar-section">
+    <div class="sidebar-section-label">Pillar 1 — Lawyers</div>
+    <a href="#lawyer-profile" class="sidebar-item">
+      <span class="sidebar-item-dot"></span>Verified profile system<span class="sidebar-num">F01</span>
+    </a>
+    <a href="#ai-workspace" class="sidebar-item">
+      <span class="sidebar-item-dot"></span>AI legal workspace<span class="sidebar-num">F02</span>
+    </a>
+    <a href="#client-acq" class="sidebar-item">
+      <span class="sidebar-item-dot"></span>Client acquisition engine<span class="sidebar-num">F03</span>
+    </a>
+    <a href="#billing" class="sidebar-item">
+      <span class="sidebar-item-dot"></span>Billing & practice mgmt<span class="sidebar-num">F04</span>
+    </a>
+    <a href="#analytics" class="sidebar-item">
+      <span class="sidebar-item-dot"></span>Practice analytics<span class="sidebar-num">F05</span>
+    </a>
+  </div>
+
+  <div class="sidebar-section">
+    <div class="sidebar-section-label">Pillar 2 — Clients</div>
+    <a href="#triage" class="sidebar-item">
+      <span class="sidebar-item-dot"></span>AI legal triage<span class="sidebar-num">F06</span>
+    </a>
+    <a href="#marketplace" class="sidebar-item">
+      <span class="sidebar-item-dot"></span>Lawyer marketplace<span class="sidebar-num">F07</span>
+    </a>
+    <a href="#escrow" class="sidebar-item">
+      <span class="sidebar-item-dot"></span>Escrow & payments<span class="sidebar-num">F08</span>
+    </a>
+    <a href="#doc-portal" class="sidebar-item">
+      <span class="sidebar-item-dot"></span>Document portal<span class="sidebar-num">F09</span>
+    </a>
+    <a href="#self-service" class="sidebar-item">
+      <span class="sidebar-item-dot"></span>Self-service docs<span class="sidebar-num">F10</span>
+    </a>
+  </div>
+
+  <div class="sidebar-section">
+    <div class="sidebar-section-label">Pillar 3 — Academy</div>
+    <a href="#curriculum" class="sidebar-item">
+      <span class="sidebar-item-dot"></span>Curriculum engine<span class="sidebar-num">F11</span>
+    </a>
+    <a href="#clinic" class="sidebar-item">
+      <span class="sidebar-item-dot"></span>Live clinic work<span class="sidebar-num">F12</span>
+    </a>
+    <a href="#ai-tutor" class="sidebar-item">
+      <span class="sidebar-item-dot"></span>AI tutor & grader<span class="sidebar-num">F13</span>
+    </a>
+    <a href="#barprep" class="sidebar-item">
+      <span class="sidebar-item-dot"></span>Bar exam prep<span class="sidebar-num">F14</span>
+    </a>
+    <a href="#placement" class="sidebar-item">
+      <span class="sidebar-item-dot"></span>Job placement<span class="sidebar-num">F15</span>
+    </a>
+  </div>
+
+  <div class="sidebar-section">
+    <div class="sidebar-section-label">Platform Core</div>
+    <a href="#ai-engine" class="sidebar-item">
+      <span class="sidebar-item-dot"></span>AI engine & LLM<span class="sidebar-num">F16</span>
+    </a>
+    <a href="#trust-identity" class="sidebar-item">
+      <span class="sidebar-item-dot"></span>Trust & identity<span class="sidebar-num">F17</span>
+    </a>
+    <a href="#comms" class="sidebar-item">
+      <span class="sidebar-item-dot"></span>Communications hub<span class="sidebar-num">F18</span>
+    </a>
+    <a href="#mobile" class="sidebar-item">
+      <span class="sidebar-item-dot"></span>Mobile app<span class="sidebar-num">F19</span>
+    </a>
+    <a href="#enterprise" class="sidebar-item">
+      <span class="sidebar-item-dot"></span>Enterprise & API<span class="sidebar-num">F20</span>
+    </a>
+    <a href="#intl" class="sidebar-item">
+      <span class="sidebar-item-dot"></span>Internationalisation<span class="sidebar-num">F21</span>
+    </a>
+  </div>
+
+  <div class="sidebar-section">
+    <div class="sidebar-section-label">Execution</div>
+    <a href="#roadmap" class="sidebar-item">
+      <span class="sidebar-item-dot"></span>Build roadmap
+    </a>
+    <a href="#metrics" class="sidebar-item">
+      <span class="sidebar-item-dot"></span>Success metrics
+    </a>
+    <a href="#risks" class="sidebar-item">
+      <span class="sidebar-item-dot"></span>Risks & mitigations
+    </a>
+    <a href="#tech-stack" class="sidebar-item">
+      <span class="sidebar-item-dot"></span>Tech stack
+    </a>
+  </div>
+</aside>
+
+<!-- MAIN -->
+<main class="main">
+
+<!-- COVER -->
+<div class="cover" id="cover">
+  <div class="cover-inner">
+    <div class="cover-tag"><span class="top-dot"></span>Product Requirements Document</div>
+    <h1 class="cover-title">LegalErrand<br><span>Full Feature PRD</span></h1>
+    <p class="cover-sub">"Your legal life, handled." — Building Africa's legal OS</p>
+    <div class="cover-meta">
+      <div class="cover-meta-item"><strong>Version:</strong> 1.0 — MVP to Scale</div>
+      <div class="cover-meta-item"><strong>Date:</strong> March 2026</div>
+      <div class="cover-meta-item"><strong>Status:</strong> Pre-seed / Seed build</div>
+      <div class="cover-meta-item"><strong>Markets:</strong> Nigeria → Africa → Global</div>
+    </div>
+    <div class="cover-stats">
+      <div class="cover-stat">
+        <div class="cover-stat-num">21<span> features</span></div>
+        <div class="cover-stat-label">Across 3 pillars + core platform</div>
+      </div>
+      <div class="cover-stat">
+        <div class="cover-stat-num">3<span> personas</span></div>
+        <div class="cover-stat-label">Lawyers, clients, law students</div>
+      </div>
+      <div class="cover-stat">
+        <div class="cover-stat-num">36<span> months</span></div>
+        <div class="cover-stat-label">0 → 1 → Scale roadmap</div>
+      </div>
+      <div class="cover-stat">
+        <div class="cover-stat-num">$1<span>T+</span></div>
+        <div class="cover-stat-label">Global legal market opportunity</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- VISION -->
+<div class="prd-section section-anchor" id="vision">
+  <div class="section-header">
+    <div class="section-num">00</div>
+    <div>
+      <h2 class="section-title">Vision & <em>strategic context</em></h2>
+      <p class="section-desc">LegalErrand is not building a legal directory, a chatbot, or a document generator. It is building the operating system for the global legal profession — starting in Nigeria, where the need is most acute and the opportunity most clear.</p>
+    </div>
+  </div>
+
+  <div class="feature-grid">
+    <div class="feature-card highlight">
+      <div class="fc-header">
+        <div class="fc-icon icon-dark">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="10"/><path d="M12 8v4l3 3"/></svg>
+        </div>
+        <div>
+          <div class="fc-title">The problem we're solving</div>
+          <span class="fc-tag tag-core">Context</span>
+        </div>
+      </div>
+      <div class="fc-body">The global legal market is $1T+ but 80% of people in emerging markets have no meaningful access to legal help. Lawyers spend 40%+ of their time on admin. Law students graduate with zero practical skills. All three problems have the same root: no unified digital infrastructure exists for the legal profession.</div>
+    </div>
+    <div class="feature-card">
+      <div class="fc-header">
+        <div class="fc-icon icon-green">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+        </div>
+        <div>
+          <div class="fc-title">Why Nigeria first</div>
+          <span class="fc-tag tag-new">Strategic</span>
+        </div>
+      </div>
+      <div class="fc-body">Nigeria has 120,000+ registered lawyers, the largest legal profession in Africa. It has 220M people with growing SME and startup legal needs, a young digitally-native population, near-zero incumbent legaltech, and a bar association open to technology partnerships. It is the ideal proving ground before continental and global expansion.</div>
+    </div>
+    <div class="feature-card gold-card">
+      <div class="fc-header">
+        <div class="fc-icon icon-gold">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg>
+        </div>
+        <div>
+          <div class="fc-title">The defensible moat</div>
+          <span class="fc-tag tag-gold">Competitive</span>
+        </div>
+      </div>
+      <div class="fc-body">Three compounding moats: (1) Daily-use AI workspace creates lawyer lock-in and usage data. (2) Trust infrastructure — verified credentials, escrow, dispute resolution — is expensive and slow to replicate. (3) Academy student pipeline creates proprietary talent supply that no competitor can copy for years. Each moat reinforces the others.</div>
+    </div>
+    <div class="feature-card">
+      <div class="fc-header">
+        <div class="fc-icon icon-teal">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87M16 3.13a4 4 0 010 7.75"/></svg>
+        </div>
+        <div>
+          <div class="fc-title">The flywheel logic</div>
+          <span class="fc-tag tag-core">Model</span>
+        </div>
+      </div>
+      <div class="fc-body">More lawyers → better client matching → more clients → more revenue → better AI training data → better AI → more lawyer value → more lawyers. Simultaneously: students on clinic work serve clients affordably, graduate into lawyer slots, and attract firms to the talent board. Every new user makes the product better for every existing user.</div>
+    </div>
+  </div>
+</div>
+
+<!-- PERSONAS -->
+<div class="prd-section section-anchor" id="personas">
+  <div class="section-header">
+    <div class="section-num">01</div>
+    <div>
+      <h2 class="section-title">User <em>personas</em></h2>
+      <p class="section-desc">Three deeply distinct user types. Every feature decision must be evaluated against all three. Features that serve two or more personas simultaneously are highest priority.</p>
+    </div>
+  </div>
+  <div class="story-grid">
+    <div class="story-card">
+      <div class="story-persona" style="background:#e1f5ee;color:#085041">AO</div>
+      <div class="story-text">
+        <div class="story-role">Persona 1 — Lawyer</div>
+        <div class="story-quote">"I'm a 5-year PQE corporate lawyer in Lagos. I'm good at my job but drowning in admin — drafting the same clauses over and over, chasing clients for payment, struggling to find new clients. I need tools that give me back my time and grow my revenue."</div>
+        <div class="story-outcome">Primary jobs: Draft faster. Find clients. Get paid on time. Stay current on law.</div>
+      </div>
+    </div>
+    <div class="story-card">
+      <div class="story-persona" style="background:#faece7;color:#712b13">EO</div>
+      <div class="story-text">
+        <div class="story-role">Persona 2 — Client (startup founder)</div>
+        <div class="story-quote">"I know I need legal help but I have no idea who to trust, what's a fair price, or whether I'll get ripped off. I've been putting off getting a shareholders agreement for 6 months because I don't know where to start."</div>
+        <div class="story-outcome">Primary jobs: Find trusted help. Understand what I'm paying for. Know my money is safe.</div>
+      </div>
+    </div>
+    <div class="story-card">
+      <div class="story-persona" style="background:#faeeda;color:#633806">FI</div>
+      <div class="story-text">
+        <div class="story-role">Persona 3 — Law student</div>
+        <div class="story-quote">"I'm in 400 level and I've never written a real contract. I have no connections, no practical experience, and I'm terrified about what happens after graduation. I need to learn by doing, not by reading textbooks."</div>
+        <div class="story-outcome">Primary jobs: Build real skills. Earn income. Get placed before graduation.</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<hr class="divider-heavy">
+
+<!-- ═══ PILLAR 1: LAWYERS ═══ -->
+<div style="margin-bottom:16px">
+  <span style="font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--g600)">Pillar 1 — Lawyers & Law Firms</span>
+</div>
+
+<!-- F01: VERIFIED PROFILE -->
+<div class="prd-section section-anchor" id="lawyer-profile">
+  <div class="section-header">
+    <div class="section-num">F01</div>
+    <div>
+      <h2 class="section-title">Verified <em>lawyer profile</em> system</h2>
+      <p class="section-desc">The trust foundation. Every lawyer on LegalErrand is verifiably real, credentialed, and accountable. This is what makes clients willing to pay a stranger online.</p>
+    </div>
+  </div>
+  <div class="feature-grid">
+    <div class="feature-card">
+      <div class="fc-header">
+        <div class="fc-icon icon-green">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+        </div>
+        <div><div class="fc-title">Bar association auto-verification</div><span class="fc-tag tag-new">AI + API</span></div>
+      </div>
+      <div class="fc-body">On signup, the lawyer enters their bar number. LegalErrand's system automatically queries the Nigerian Bar Association (NBA) database to verify standing, call year, and practice status. The "NBA Verified" badge appears in under 60 seconds. No manual process, no delay.</div>
+      <ul class="fc-bullets">
+        <li class="fc-bullet"><span class="fc-dot"></span>Real-time NBA API integration — live verification, not periodic batch</li>
+        <li class="fc-bullet"><span class="fc-dot"></span>Automatic suspension detection — badge revoked if bar standing lapses</li>
+        <li class="fc-bullet"><span class="fc-dot"></span>Multi-bar support — Nigerian, English, US, Ghanaian, South African bars</li>
+        <li class="fc-bullet"><span class="fc-dot"></span>Document upload fallback for bars without API access</li>
+        <li class="fc-bullet"><span class="fc-dot"></span>Annual re-verification ping sent to confirm continued good standing</li>
+      </ul>
+    </div>
+    <div class="feature-card">
+      <div class="fc-header">
+        <div class="fc-icon icon-green">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+        </div>
+        <div><div class="fc-title">Rich public profile & discovery</div><span class="fc-tag tag-core">Core</span></div>
+      </div>
+      <div class="fc-body">Each lawyer gets a fully customisable public profile that is SEO-indexed and shareable. It functions as both a professional identity and a sales page — designed to convert visitors into paying clients.</div>
+      <ul class="fc-bullets">
+        <li class="fc-bullet"><span class="fc-dot"></span>Practice areas, sub-specialisms, jurisdictions covered</li>
+        <li class="fc-bullet"><span class="fc-dot"></span>Languages spoken, response time SLA, availability calendar</li>
+        <li class="fc-bullet"><span class="fc-dot"></span>Fee transparency — hourly rates, fixed-fee menu, retainer options</li>
+        <li class="fc-bullet"><span class="fc-dot"></span>Verified client reviews with star ratings and text feedback</li>
+        <li class="fc-bullet"><span class="fc-dot"></span>Matter history (anonymised) — "15 corporate matters completed"</li>
+        <li class="fc-bullet"><span class="fc-dot"></span>AI-generated profile summary from structured inputs</li>
+      </ul>
+    </div>
+    <div class="feature-card">
+      <div class="fc-header">
+        <div class="fc-icon icon-teal">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg>
+        </div>
+        <div><div class="fc-title">Review & reputation system</div><span class="fc-tag tag-core">Trust</span></div>
+      </div>
+      <div class="fc-body">Reviews can only be left by clients who completed a real, escrow-backed matter on the platform. This makes every review verified and credible — not gameable by the lawyer or manipulable by competitors.</div>
+      <ul class="fc-bullets">
+        <li class="fc-bullet"><span class="fc-dot"></span>5-star rating across: communication, quality, timeliness, value</li>
+        <li class="fc-bullet"><span class="fc-dot"></span>Verified-only reviews — tied to completed escrow transaction</li>
+        <li class="fc-bullet"><span class="fc-dot"></span>AI-moderated text reviews — flags spam, bias, or inappropriate content</li>
+        <li class="fc-bullet"><span class="fc-dot"></span>Lawyer response to reviews allowed — builds dialogue, shows professionalism</li>
+        <li class="fc-bullet"><span class="fc-dot"></span>Response time metric — calculated automatically, shown on profile</li>
+      </ul>
+    </div>
+    <div class="feature-card">
+      <div class="fc-header">
+        <div class="fc-icon icon-gold">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="10"/><path d="M12 8v4l3 3"/></svg>
+        </div>
+        <div><div class="fc-title">Availability & calendar management</div><span class="fc-tag tag-new">MVP v2</span></div>
+      </div>
+      <div class="fc-body">Lawyers set their availability — office hours, out-of-office, current capacity. Clients see real-time availability before booking. Reduces ghosting, misaligned expectations, and failed introductions.</div>
+      <ul class="fc-bullets">
+        <li class="fc-bullet"><span class="fc-dot"></span>Weekly availability grid — set hours per day, block specific dates</li>
+        <li class="fc-bullet"><span class="fc-dot"></span>Capacity indicator — "currently taking 2 more clients"</li>
+        <li class="fc-bullet"><span class="fc-dot"></span>Google Calendar sync (bidirectional)</li>
+        <li class="fc-bullet"><span class="fc-dot"></span>Auto-status based on active matter count</li>
+        <li class="fc-bullet"><span class="fc-dot"></span>Waiting list feature — "I'm full but notify me when she's available"</li>
+      </ul>
+    </div>
+  </div>
+
+  <table class="spec-table">
+    <thead><tr><th>Attribute</th><th>Detail</th><th>Priority</th><th>Release</th></tr></thead>
+    <tbody>
+      <tr><td class="td-label">NBA API integration</td><td>Real-time verification via NBA member portal API</td><td><span class="badge-pill bp-must">Must have</span></td><td><span class="badge-pill bp-v1">v1.0</span></td></tr>
+      <tr><td class="td-label">Profile completeness score</td><td>AI-scored 0–100, shown to lawyer, boosts ranking when high</td><td><span class="badge-pill bp-must">Must have</span></td><td><span class="badge-pill bp-v1">v1.0</span></td></tr>
+      <tr><td class="td-label">SEO-indexed profile pages</td><td>Unique URL, schema markup, canonical profile page per lawyer</td><td><span class="badge-pill bp-must">Must have</span></td><td><span class="badge-pill bp-v1">v1.0</span></td></tr>
+      <tr><td class="td-label">Review system</td><td>Escrow-verified reviews only, 5-dimension rating</td><td><span class="badge-pill bp-must">Must have</span></td><td><span class="badge-pill bp-v1">v1.0</span></td></tr>
+      <tr><td class="td-label">Calendar integration</td><td>Google/Outlook sync, availability blocking</td><td><span class="badge-pill bp-should">Should have</span></td><td><span class="badge-pill bp-v2">v1.5</span></td></tr>
+      <tr><td class="td-label">Multi-bar verification</td><td>UK SRA, US State bars, GBA, FIDA etc.</td><td><span class="badge-pill bp-could">Could have</span></td><td><span class="badge-pill bp-v3">v2.0</span></td></tr>
+    </tbody>
+  </table>
+</div>
+
+<!-- F02: AI WORKSPACE -->
+<div class="prd-section section-anchor" id="ai-workspace">
+  <div class="section-header">
+    <div class="section-num">F02</div>
+    <div>
+      <h2 class="section-title">AI legal <em>workspace</em></h2>
+      <p class="section-desc">The core daily-use product for lawyers. This is what creates lock-in, generates usage data, and delivers the most immediate value. It is a full AI-powered legal work environment — not a chatbot.</p>
+    </div>
+  </div>
+
+  <div class="callout callout-green">
+    <div class="callout-title">Design principle</div>
+    <div class="callout-body">The AI workspace must feel like working with the best junior lawyer you've ever had — one who never sleeps, never complains, never makes the same mistake twice, and already knows Nigerian law cold. It is a tool for professional leverage, not a replacement for legal judgment.</div>
+  </div>
+
+  <div class="feature-grid">
+    <div class="feature-card highlight">
+      <div class="fc-header">
+        <div class="fc-icon icon-dark">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14,2 14,8 20,8"/></svg>
+        </div>
+        <div><div class="fc-title">AI contract drafting engine</div><span class="fc-tag tag-ai">AI Core</span></div>
+      </div>
+      <div class="fc-body">The lawyer describes what they need in plain English. The AI produces a complete, jurisdiction-compliant first draft in under 90 seconds. Every output references applicable Nigerian law, CAMA provisions, relevant statutes, and incorporates current regulatory requirements.</div>
+      <ul class="fc-bullets">
+        <li class="fc-bullet"><span class="fc-dot"></span>25+ document types: SHA, NDA, employment, lease, supply, loan, JV, service agreements</li>
+        <li class="fc-bullet"><span class="fc-dot"></span>Jurisdiction selector — Nigeria, England & Wales, Ghana, Kenya, UAE, USA</li>
+        <li class="fc-bullet"><span class="fc-dot"></span>Party role intelligence — auto-adjusts protective language based on who you represent</li>
+        <li class="fc-bullet"><span class="fc-dot"></span>Clause library — 400+ pre-validated clauses with strength ratings</li>
+        <li class="fc-bullet"><span class="fc-dot"></span>Version control — track every revision, restore any version</li>
+        <li class="fc-bullet"><span class="fc-dot"></span>Collaborative editing — clients and co-counsel can review in real time</li>
+      </ul>
+    </div>
+    <div class="feature-card">
+      <div class="fc-header">
+        <div class="fc-icon icon-green">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg>
+        </div>
+        <div><div class="fc-title">Legal research engine</div><span class="fc-tag tag-ai">AI Core</span></div>
+      </div>
+      <div class="fc-body">Conversational legal research across Nigerian case law, statutes, regulations, and legal commentary. Results are cited with full references, not hallucinated. The system explains the relevance of each result to the lawyer's specific question.</div>
+      <ul class="fc-bullets">
+        <li class="fc-bullet"><span class="fc-dot"></span>Queries Nigerian Law School library, LawPavilion, and curated statute databases</li>
+        <li class="fc-bullet"><span class="fc-dot"></span>Cited results only — every case, section, and regulation referenced with full citation</li>
+        <li class="fc-bullet"><span class="fc-dot"></span>Contradiction detection — flags where cases diverge or statutes conflict</li>
+        <li class="fc-bullet"><span class="fc-dot"></span>Research memo auto-generation — structures results into a shareable memo</li>
+        <li class="fc-bullet"><span class="fc-dot"></span>Recency flags — highlights when a statutory position has recently changed</li>
+      </ul>
+    </div>
+    <div class="feature-card">
+      <div class="fc-header">
+        <div class="fc-icon icon-green">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+        </div>
+        <div><div class="fc-title">Document review & risk flagging</div><span class="fc-tag tag-ai">AI</span></div>
+      </div>
+      <div class="fc-body">Upload any document. The AI reads every clause, scores overall risk, flags problematic provisions, identifies missing standard clauses, and produces a marked-up redline version with specific revision suggestions.</div>
+      <ul class="fc-bullets">
+        <li class="fc-bullet"><span class="fc-dot"></span>Clause-level risk scoring: high / medium / low / standard</li>
+        <li class="fc-bullet"><span class="fc-dot"></span>Missing clause detection — identifies what should be there but isn't</li>
+        <li class="fc-bullet"><span class="fc-dot"></span>One-sided provision flagging — identifies clauses that unfairly favour the other party</li>
+        <li class="fc-bullet"><span class="fc-dot"></span>Enforceability analysis — flags clauses unlikely to survive Nigerian court scrutiny</li>
+        <li class="fc-bullet"><span class="fc-dot"></span>Auto-redline with suggested replacement language for each flagged clause</li>
+      </ul>
+    </div>
+    <div class="feature-card">
+      <div class="fc-header">
+        <div class="fc-icon icon-teal">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M2 3h6a4 4 0 014 4v14a3 3 0 00-3-3H2z"/><path d="M22 3h-6a4 4 0 00-4 4v14a3 3 0 013-3h7z"/></svg>
+        </div>
+        <div><div class="fc-title">Pleadings & court document generator</div><span class="fc-tag tag-new">Differentiator</span></div>
+      </div>
+      <div class="fc-body">Generate first drafts of court filings — statements of claim, defences, motions, briefs — formatted to the specific rules of Nigerian courts (Federal High Court, States High Courts, Court of Appeal). This is a capability no other African legaltech platform offers.</div>
+      <ul class="fc-bullets">
+        <li class="fc-bullet"><span class="fc-dot"></span>Court-specific formatting rules baked in for all 37 Nigerian jurisdictions</li>
+        <li class="fc-bullet"><span class="fc-dot"></span>Precedent-matched argumentation — AI retrieves supporting case law as it drafts</li>
+        <li class="fc-bullet"><span class="fc-dot"></span>Statement of claim, statement of defence, motion on notice, brief of argument</li>
+        <li class="fc-bullet"><span class="fc-dot"></span>Fact-to-legal-argument mapper — lawyer inputs facts, AI maps to legal claims</li>
+        <li class="fc-bullet"><span class="fc-dot"></span>Hearing date tracker integrated with matter management</li>
+      </ul>
+    </div>
+    <div class="feature-card">
+      <div class="fc-header">
+        <div class="fc-icon icon-gold">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+        </div>
+        <div><div class="fc-title">Document summarisation engine</div><span class="fc-tag tag-ai">AI</span></div>
+      </div>
+      <div class="fc-body">Upload any legal document — contract, judgment, regulation, prospectus. Get an instant executive summary with key terms, obligations, deadlines, and risk points highlighted. Supports PDFs, Word docs, and scanned documents via OCR.</div>
+      <ul class="fc-bullets">
+        <li class="fc-bullet"><span class="fc-dot"></span>Executive summary: key parties, subject matter, duration, value</li>
+        <li class="fc-bullet"><span class="fc-dot"></span>Obligations matrix — what each party must do, and by when</li>
+        <li class="fc-bullet"><span class="fc-dot"></span>Deadlines & trigger events extracted and calendar-synced</li>
+        <li class="fc-bullet"><span class="fc-dot"></span>Plain-English translation mode — rewrite entire document for client-facing use</li>
+        <li class="fc-bullet"><span class="fc-dot"></span>Multi-document comparison — paste two versions, AI shows what changed</li>
+      </ul>
+    </div>
+    <div class="feature-card">
+      <div class="fc-header">
+        <div class="fc-icon icon-green">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M13 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V9z"/><path d="M13 2v7h7"/></svg>
+        </div>
+        <div><div class="fc-title">Regulatory update alerts</div><span class="fc-tag tag-new">Differentiator</span></div>
+      </div>
+      <div class="fc-body">The AI monitors Nigerian legal and regulatory developments daily — new legislation, FCCPC guidance, CAC circulars, SEC rules, NCC decisions — and alerts lawyers whose practice areas are affected. No more learning about regulatory changes from clients.</div>
+      <ul class="fc-bullets">
+        <li class="fc-bullet"><span class="fc-dot"></span>Practice-area-specific alerts — only what's relevant to your specialisms</li>
+        <li class="fc-bullet"><span class="fc-dot"></span>Impact assessment — AI explains how the change affects active matters</li>
+        <li class="fc-bullet"><span class="fc-dot"></span>Client advisory auto-draft — one click to generate a client alert memo</li>
+        <li class="fc-bullet"><span class="fc-dot"></span>Sources: Federal Gazette, CAC, SEC, CBN, FCCPC, NCC, EFCC, court registries</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="terminal">
+    <div class="terminal-bar">
+      <div class="t-dot" style="background:#E24B4A"></div>
+      <div class="t-dot" style="background:#EF9F27"></div>
+      <div class="t-dot" style="background:#639922"></div>
+      <div class="terminal-label-text">AI Workspace API — document.draft()</div>
+    </div>
+    <div class="terminal-body">
+<span class="t-comment">// Example: Lawyer calls AI drafting API from workspace</span>
+<br><span class="t-key">POST</span> <span class="t-str">/api/v1/ai/draft</span>
+<br>{
+<br>&nbsp;&nbsp;<span class="t-key">"type"</span>: <span class="t-val">"shareholders_agreement"</span>,
+<br>&nbsp;&nbsp;<span class="t-key">"jurisdiction"</span>: <span class="t-val">"NG"</span>,
+<br>&nbsp;&nbsp;<span class="t-key">"representing"</span>: <span class="t-val">"majority_founder"</span>,
+<br>&nbsp;&nbsp;<span class="t-key">"instructions"</span>: <span class="t-str">"3 founders, 40/35/25 split, 24mo vesting 6mo cliff, drag-along at 75%"</span>,
+<br>&nbsp;&nbsp;<span class="t-key">"tone"</span>: <span class="t-val">"protective"</span>
+<br>}
+<br><br><span class="t-comment">// Response (avg 1.2s for first token, 8.4s full draft)</span>
+<br>{
+<br>&nbsp;&nbsp;<span class="t-key">"status"</span>: <span class="t-val">"success"</span>,
+<br>&nbsp;&nbsp;<span class="t-key">"compliance"</span>: <span class="t-str">"CAMA 2020, Companies Regulations 2021"</span>,
+<br>&nbsp;&nbsp;<span class="t-key">"clause_count"</span>: <span class="t-val">22</span>,
+<br>&nbsp;&nbsp;<span class="t-key">"risk_score"</span>: <span class="t-str">"low — 0 high-risk provisions"</span>,
+<br>&nbsp;&nbsp;<span class="t-key">"document_url"</span>: <span class="t-str">"https://app.legalerrand.com/docs/sha-2026-xxxx"</span>
+<br>}
+    </div>
+  </div>
+</div>
+
+<!-- F03: CLIENT ACQUISITION -->
+<div class="prd-section section-anchor" id="client-acq">
+  <div class="section-header">
+    <div class="section-num">F03</div>
+    <div>
+      <h2 class="section-title">Client acquisition <em>engine</em></h2>
+      <p class="section-desc">The system by which lawyers receive, evaluate, and win new client work — structured, transparent, and AI-assisted from brief to proposal.</p>
+    </div>
+  </div>
+  <div class="feature-grid">
+    <div class="feature-card">
+      <div class="fc-header"><div class="fc-icon icon-green"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 9.81a19.79 19.79 0 01-3.07-8.68A2 2 0 012 .84h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L6.09 8.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 15.92z"/></svg></div>
+        <div><div class="fc-title">AI-powered lead matching</div><span class="fc-tag tag-ai">AI</span></div></div>
+      <div class="fc-body">When a client posts a legal request, the AI reads the full brief, categorises the legal issue, assesses complexity, and matches it to lawyers by practice area, jurisdiction coverage, availability, past matter types, and client budget range. Lawyers receive pre-qualified, relevant leads — not spam.</div>
+      <ul class="fc-bullets">
+        <li class="fc-bullet"><span class="fc-dot"></span>Multi-factor match scoring — practice area, location, budget, complexity, availability</li>
+        <li class="fc-bullet"><span class="fc-dot"></span>AI brief summary delivered to lawyer before they decide to bid</li>
+        <li class="fc-bullet"><span class="fc-dot"></span>Competition transparency — "3 other lawyers are seeing this request"</li>
+        <li class="fc-bullet"><span class="fc-dot"></span>Smart bid pricing suggestion based on similar completed matters</li>
+      </ul>
+    </div>
+    <div class="feature-card">
+      <div class="fc-header"><div class="fc-icon icon-gold"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg></div>
+        <div><div class="fc-title">AI-assisted proposal builder</div><span class="fc-tag tag-ai">AI</span></div></div>
+      <div class="fc-body">One-click proposal generation. The AI reads the client's brief, references the lawyer's profile and past work, and generates a tailored, professional proposal. The lawyer reviews, edits, and sends — not writes from scratch.</div>
+      <ul class="fc-bullets">
+        <li class="fc-bullet"><span class="fc-dot"></span>Auto-scope of work generated from client brief analysis</li>
+        <li class="fc-bullet"><span class="fc-dot"></span>Personalised fee justification — cites lawyer's qualifications and similar past work</li>
+        <li class="fc-bullet"><span class="fc-dot"></span>Timeline estimation with milestone breakdown</li>
+        <li class="fc-bullet"><span class="fc-dot"></span>Accept/decline decision support — shows match score and estimated win probability</li>
+      </ul>
+    </div>
+    <div class="feature-card">
+      <div class="fc-header"><div class="fc-icon icon-teal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87M16 3.13a4 4 0 010 7.75"/></svg></div>
+        <div><div class="fc-title">Built-in CRM & pipeline</div><span class="fc-tag tag-core">Core</span></div></div>
+      <div class="fc-body">Every potential client interaction is tracked in a structured pipeline — from initial inquiry through proposal, negotiation, engagement, and active matter. Lawyers see their full business development funnel at a glance.</div>
+      <ul class="fc-bullets">
+        <li class="fc-bullet"><span class="fc-dot"></span>Kanban pipeline: Inquiry → Proposal sent → Negotiating → Engaged → Active → Complete</li>
+        <li class="fc-bullet"><span class="fc-dot"></span>Follow-up reminders — AI pings lawyer when a proposal goes unresponded for 48hrs</li>
+        <li class="fc-bullet"><span class="fc-dot"></span>Win/loss tracking — why clients accepted or rejected proposals, over time</li>
+        <li class="fc-bullet"><span class="fc-dot"></span>Client relationship score — tracks engagement, payment history, referral likelihood</li>
+      </ul>
+    </div>
+    <div class="feature-card">
+      <div class="fc-header"><div class="fc-icon icon-green"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg></div>
+        <div><div class="fc-title">Referral & network engine</div><span class="fc-tag tag-new">Differentiator</span></div></div>
+      <div class="fc-body">Lawyers can refer matters they cannot handle to other verified lawyers on the platform and earn a referral fee. This creates a trusted professional network, increases platform stickiness, and ensures clients always get the right specialist even when their primary lawyer doesn't cover that area.</div>
+      <ul class="fc-bullets">
+        <li class="fc-bullet"><span class="fc-dot"></span>One-click referral to verified specialist with custom fee split agreement</li>
+        <li class="fc-bullet"><span class="fc-dot"></span>Referral tracking — dashboard showing referred matters and earned fees</li>
+        <li class="fc-bullet"><span class="fc-dot"></span>Client visibility — client knows they're being referred, consents, stays on platform</li>
+        <li class="fc-bullet"><span class="fc-dot"></span>Network graph — each lawyer sees their professional connections on the platform</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<!-- F04: BILLING -->
+<div class="prd-section section-anchor" id="billing">
+  <div class="section-header">
+    <div class="section-num">F04</div>
+    <div>
+      <h2 class="section-title">Billing & <em>practice management</em></h2>
+      <p class="section-desc">The financial backbone of the lawyer's practice. Every payment, invoice, retainer, and receipt — managed in one place, integrated with the matter it belongs to.</p>
+    </div>
+  </div>
+  <div class="feature-grid">
+    <div class="feature-card">
+      <div class="fc-header"><div class="fc-icon icon-green"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/></svg></div>
+        <div><div class="fc-title">Automated invoicing</div><span class="fc-tag tag-core">Core</span></div></div>
+      <div class="fc-body">Invoices generated automatically from time logs and agreed milestones. Clients receive professional PDF invoices by email and in-app. Payment due dates, overdue reminders, and payment confirmations all handled without lawyer intervention.</div>
+      <ul class="fc-bullets">
+        <li class="fc-bullet"><span class="fc-dot"></span>Hourly billing with automatic time tracking from workspace activity</li>
+        <li class="fc-bullet"><span class="fc-dot"></span>Fixed-fee milestone billing — release invoice when milestone is marked complete</li>
+        <li class="fc-bullet"><span class="fc-dot"></span>Retainer billing — auto-invoice on cycle start date, track against retainer balance</li>
+        <li class="fc-bullet"><span class="fc-dot"></span>VAT and tax calculation — Nigeria 7.5% VAT, WHT where applicable</li>
+        <li class="fc-bullet"><span class="fc-dot"></span>Multi-currency invoicing — NGN, GHS, KES, USD, GBP, AED</li>
+      </ul>
+    </div>
+    <div class="feature-card">
+      <div class="fc-header"><div class="fc-icon icon-gold"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></div>
+        <div><div class="fc-title">Escrow-backed payments</div><span class="fc-tag tag-core">Trust Core</span></div></div>
+      <div class="fc-body">All client payments flow through LegalErrand's escrow. Money is held securely, released to the lawyer only when the client confirms delivery (or after a defined release window without dispute). This eliminates payment risk for both sides.</div>
+      <ul class="fc-bullets">
+        <li class="fc-bullet"><span class="fc-dot"></span>Paystack, Flutterwave, and direct bank transfer supported</li>
+        <li class="fc-bullet"><span class="fc-dot"></span>Partial release — lawyers can request milestone-based partial releases</li>
+        <li class="fc-bullet"><span class="fc-dot"></span>Auto-release after 7-day no-dispute window (configurable)</li>
+        <li class="fc-bullet"><span class="fc-dot"></span>Dispute portal — structured dispute resolution with LegalErrand mediation</li>
+        <li class="fc-bullet"><span class="fc-dot"></span>Instant withdrawal to Nigerian bank account within 24hrs of release</li>
+      </ul>
+    </div>
+    <div class="feature-card">
+      <div class="fc-header"><div class="fc-icon icon-teal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg></div>
+        <div><div class="fc-title">Time tracking</div><span class="fc-tag tag-core">Core</span></div></div>
+      <div class="fc-body">Native time tracking built into the workspace. Start a timer when you open a matter, stop it when you switch. Activity in the AI workspace (drafting, research, document review) is auto-logged against the active matter. No more reconstructing billing records at end of month.</div>
+      <ul class="fc-bullets">
+        <li class="fc-bullet"><span class="fc-dot"></span>One-click timer start/stop per matter</li>
+        <li class="fc-bullet"><span class="fc-dot"></span>AI workspace auto-logging — time spent on each document tracked automatically</li>
+        <li class="fc-bullet"><span class="fc-dot"></span>Manual time entry with description and billable/non-billable toggle</li>
+        <li class="fc-bullet"><span class="fc-dot"></span>Time report per matter, per client, per period — exportable</li>
+      </ul>
+    </div>
+    <div class="feature-card">
+      <div class="fc-header"><div class="fc-icon icon-green"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M21 16V8a2 2 0 00-1-1.73l-7-4a2 2 0 00-2 0l-7 4A2 2 0 003 8v8a2 2 0 001 1.73l7 4a2 2 0 002 0l7-4A2 2 0 0021 16z"/></svg></div>
+        <div><div class="fc-title">Matter management</div><span class="fc-tag tag-core">Core</span></div></div>
+      <div class="fc-body">Each client engagement is a structured "matter" — with its own file, communications, documents, time logs, billing, deadlines, and status. The matter management system is the lawyer's case management tool, client portal, and billing engine in one.</div>
+      <ul class="fc-bullets">
+        <li class="fc-bullet"><span class="fc-dot"></span>Matter creation from accepted client proposal — pre-populated with brief details</li>
+        <li class="fc-bullet"><span class="fc-dot"></span>Document vault per matter — all drafts, final versions, client uploads in one place</li>
+        <li class="fc-bullet"><span class="fc-dot"></span>Task & deadline management with reminders and court date alerts</li>
+        <li class="fc-bullet"><span class="fc-dot"></span>Client-visible progress view — clients see milestones without seeing the full file</li>
+        <li class="fc-bullet"><span class="fc-dot"></span>Matter archive on closure — searchable, permanently accessible record</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<!-- F05: ANALYTICS -->
+<div class="prd-section section-anchor" id="analytics">
+  <div class="section-header">
+    <div class="section-num">F05</div>
+    <div>
+      <h2 class="section-title">Practice <em>analytics dashboard</em></h2>
+      <p class="section-desc">Most lawyers have no idea which clients are most profitable, which practice areas are growing, or how their workload compares to their billing. LegalErrand makes this visible and actionable.</p>
+    </div>
+  </div>
+  <div class="fw-block">
+    <div class="fw-header">
+      <div class="fw-icon icon-green"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" style="width:20px;height:20px"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg></div>
+      <div class="fw-title">What the analytics dashboard shows</div>
+    </div>
+    <div class="fw-desc">Every metric a solo practitioner or law firm partner needs to run a healthy, growing legal practice — from revenue tracking to AI efficiency gains.</div>
+    <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:16px">
+      <div>
+        <div style="font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.07em;color:var(--ink4);margin-bottom:10px">Revenue metrics</div>
+        <ul class="fc-bullets">
+          <li class="fc-bullet"><span class="fc-dot"></span>Monthly recurring revenue (retainers)</li>
+          <li class="fc-bullet"><span class="fc-dot"></span>GMV by matter type and client</li>
+          <li class="fc-bullet"><span class="fc-dot"></span>Average revenue per client</li>
+          <li class="fc-bullet"><span class="fc-dot"></span>Invoice payment time (avg days)</li>
+          <li class="fc-bullet"><span class="fc-dot"></span>Escrow pipeline balance</li>
+          <li class="fc-bullet"><span class="fc-dot"></span>Revenue by practice area over time</li>
+        </ul>
+      </div>
+      <div>
+        <div style="font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.07em;color:var(--ink4);margin-bottom:10px">Efficiency metrics</div>
+        <ul class="fc-bullets">
+          <li class="fc-bullet"><span class="fc-dot"></span>Hours billed vs hours worked</li>
+          <li class="fc-bullet"><span class="fc-dot"></span>AI-saved hours per month</li>
+          <li class="fc-bullet"><span class="fc-dot"></span>Documents drafted via AI vs manually</li>
+          <li class="fc-bullet"><span class="fc-dot"></span>Average matter duration by type</li>
+          <li class="fc-bullet"><span class="fc-dot"></span>Client response time (lawyer side)</li>
+          <li class="fc-bullet"><span class="fc-dot"></span>Proposal win rate trend</li>
+        </ul>
+      </div>
+      <div>
+        <div style="font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.07em;color:var(--ink4);margin-bottom:10px">Growth metrics</div>
+        <ul class="fc-bullets">
+          <li class="fc-bullet"><span class="fc-dot"></span>New clients per month</li>
+          <li class="fc-bullet"><span class="fc-dot"></span>Client retention rate</li>
+          <li class="fc-bullet"><span class="fc-dot"></span>Profile views and conversion rate</li>
+          <li class="fc-bullet"><span class="fc-dot"></span>Review score trend over time</li>
+          <li class="fc-bullet"><span class="fc-dot"></span>Marketplace rank by practice area</li>
+          <li class="fc-bullet"><span class="fc-dot"></span>Referral network revenue</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</div>
+
+<hr class="divider">
+<div style="margin-bottom:16px">
+  <span style="font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--au600)">Pillar 2 — Clients</span>
+</div>
+
+<!-- F06: AI TRIAGE -->
+<div class="prd-section section-anchor" id="triage">
+  <div class="section-header">
+    <div class="section-num">F06</div>
+    <div>
+      <h2 class="section-title">AI legal <em>triage</em></h2>
+      <p class="section-desc">The first thing a client experiences. It must be so good that a person with zero legal knowledge walks away understanding their situation, their options, and what to do next. This is where LegalErrand wins or loses clients.</p>
+    </div>
+  </div>
+  <div class="callout callout-gold">
+    <div class="callout-title">Design principle</div>
+    <div class="callout-body">The triage experience must feel like talking to a knowledgeable friend who happens to know law — not filling in a form, not getting disclaimers, not being upsold. The AI should understand ambiguous, plain-English descriptions of legal problems and respond with clarity, empathy, and useful next steps.</div>
+  </div>
+  <div class="feature-grid">
+    <div class="feature-card highlight">
+      <div class="fc-header"><div class="fc-icon icon-dark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg></div>
+        <div><div class="fc-title">Conversational issue diagnosis</div><span class="fc-tag tag-ai">AI Core</span></div></div>
+      <div class="fc-body">Client types their issue in any form — a rambling paragraph, a question, a situation description. The AI identifies the underlying legal issues, asks one or two clarifying questions if needed, and produces a structured diagnosis with legal categorisation.</div>
+      <ul class="fc-bullets">
+        <li class="fc-bullet"><span class="fc-dot"></span>Zero-form design — no dropdown menus, no checkboxes, just conversation</li>
+        <li class="fc-bullet"><span class="fc-dot"></span>Multi-issue detection — "you actually have 3 separate legal questions here"</li>
+        <li class="fc-bullet"><span class="fc-dot"></span>Risk severity assessment — flags matters that require urgent attention</li>
+        <li class="fc-bullet"><span class="fc-dot"></span>Jurisdictional awareness — detects location from profile, adjusts analysis accordingly</li>
+        <li class="fc-bullet"><span class="fc-dot"></span>Statute of limitations alert — "your deadline to file may be approaching"</li>
+      </ul>
+    </div>
+    <div class="feature-card">
+      <div class="fc-header"><div class="fc-icon icon-gold"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></div>
+        <div><div class="fc-title">Cost transparency engine</div><span class="fc-tag tag-new">Differentiator</span></div></div>
+      <div class="fc-body">Before a client speaks to a single lawyer, they understand the likely cost range for their matter — based on actual completed transactions on the platform. This removes the biggest source of client anxiety: fear of getting an unexpected bill.</div>
+      <ul class="fc-bullets">
+        <li class="fc-bullet"><span class="fc-dot"></span>Percentile cost range based on 10,000+ completed similar matters</li>
+        <li class="fc-bullet"><span class="fc-dot"></span>Complexity factors explained — "this is more complex because of X, which adds Y to cost"</li>
+        <li class="fc-bullet"><span class="fc-dot"></span>Self-service vs lawyer decision help — clear recommendation with reasoning</li>
+        <li class="fc-bullet"><span class="fc-dot"></span>Budget filter in lawyer matching — only shows lawyers whose rates fit the client's budget</li>
+      </ul>
+    </div>
+    <div class="feature-card">
+      <div class="fc-header"><div class="fc-icon icon-teal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 014 10 15.3 15.3 0 01-4 10 15.3 15.3 0 01-4-10 15.3 15.3 0 014-10z"/></svg></div>
+        <div><div class="fc-title">Know your rights module</div><span class="fc-tag tag-new">Access to justice</span></div></div>
+      <div class="fc-body">For every triage result, the AI delivers a plain-language summary of the client's legal rights in their specific situation under Nigerian law. Not legal advice — legal education. This alone provides value before any lawyer is engaged.</div>
+      <ul class="fc-bullets">
+        <li class="fc-bullet"><span class="fc-dot"></span>"Here's what the law says about your situation" — cited, plain-English explanations</li>
+        <li class="fc-bullet"><span class="fc-dot"></span>Rights checklist — what you are entitled to, what the other party must do</li>
+        <li class="fc-bullet"><span class="fc-dot"></span>Shareable summary — client can share the diagnosis with a lawyer or family member</li>
+        <li class="fc-bullet"><span class="fc-dot"></span>Pro bono flag — if matter qualifies for free legal aid, surfaces that option first</li>
+      </ul>
+    </div>
+    <div class="feature-card">
+      <div class="fc-header"><div class="fc-icon icon-green"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87M16 3.13a4 4 0 010 7.75"/></svg></div>
+        <div><div class="fc-title">Urgency routing</div><span class="fc-tag tag-core">Safety</span></div></div>
+      <div class="fc-body">For time-sensitive matters — pending court dates, arrest, eviction notices, regulatory deadlines — the AI detects urgency signals and routes the client to available lawyers with matching practice areas and fast response times. SOS mode triggers 30-minute response SLA.</div>
+      <ul class="fc-bullets">
+        <li class="fc-bullet"><span class="fc-dot"></span>Urgency keyword detection — "arrested", "court tomorrow", "eviction", "deadline"</li>
+        <li class="fc-bullet"><span class="fc-dot"></span>SOS mode — pushes notification to 5 best-matched available lawyers simultaneously</li>
+        <li class="fc-bullet"><span class="fc-dot"></span>30-minute response SLA for urgent matters (Pro lawyers only)</li>
+        <li class="fc-bullet"><span class="fc-dot"></span>Emergency consultation booking — instant 15-minute video call booking</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<!-- F07: MARKETPLACE -->
+<div class="prd-section section-anchor" id="marketplace">
+  <div class="section-header">
+    <div class="section-num">F07</div>
+    <div>
+      <h2 class="section-title">Lawyer <em>marketplace</em></h2>
+      <p class="section-desc">The discovery and matching layer connecting clients to the right lawyer. Built on verified trust signals, not paid placement or opaque algorithms.</p>
+    </div>
+  </div>
+  <div class="feature-grid">
+    <div class="feature-card">
+      <div class="fc-header"><div class="fc-icon icon-green"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg></div>
+        <div><div class="fc-title">Advanced search & filters</div><span class="fc-tag tag-core">Core</span></div></div>
+      <div class="fc-body">Clients can browse or search for lawyers using 12+ filtering dimensions. The default sort is "best match" based on triage diagnosis results — so a client who described a tenancy dispute sees tenancy lawyers first, automatically.</div>
+      <ul class="fc-bullets">
+        <li class="fc-bullet"><span class="fc-dot"></span>Filters: practice area, sub-specialism, location, language, fee range, availability, rating, PQE years</li>
+        <li class="fc-bullet"><span class="fc-dot"></span>AI-powered best-match default sort — highest relevance to the client's triage result</li>
+        <li class="fc-bullet"><span class="fc-dot"></span>Verified-only toggle — show only NBA-verified lawyers</li>
+        <li class="fc-bullet"><span class="fc-dot"></span>Response time filter — "only show lawyers who respond within 2 hours"</li>
+        <li class="fc-bullet"><span class="fc-dot"></span>Compare mode — place 2-3 lawyer profiles side by side</li>
+      </ul>
+    </div>
+    <div class="feature-card">
+      <div class="fc-header"><div class="fc-icon icon-gold"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg></div>
+        <div><div class="fc-title">Transparent trust signals</div><span class="fc-tag tag-core">Trust</span></div></div>
+      <div class="fc-body">Every data point on a lawyer's marketplace listing is verified or calculated from real platform data — not self-reported. Clients can trust that a "4.9 star" rating came from 23 real, paying clients, not from the lawyer's friends.</div>
+      <ul class="fc-bullets">
+        <li class="fc-bullet"><span class="fc-dot"></span>All ratings from verified, completed, escrow-backed transactions only</li>
+        <li class="fc-bullet"><span class="fc-dot"></span>Response time calculated from actual message timestamps on platform</li>
+        <li class="fc-bullet"><span class="fc-dot"></span>Completion rate — % of accepted matters completed successfully</li>
+        <li class="fc-bullet"><span class="fc-dot"></span>Repeat client rate — % of clients who returned for a second matter</li>
+        <li class="fc-bullet"><span class="fc-dot"></span>"No paid promotion" policy — ranking is merit-based, never purchased</li>
+      </ul>
+    </div>
+    <div class="feature-card">
+      <div class="fc-header"><div class="fc-icon icon-teal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg></div>
+        <div><div class="fc-title">Pre-engagement consultation</div><span class="fc-tag tag-new">Differentiator</span></div></div>
+      <div class="fc-body">Clients can book a 15-minute free intro call with any lawyer before committing to a full engagement. The AI pre-populates the lawyer's briefing with the client's triage result so the call starts from context, not from scratch.</div>
+      <ul class="fc-bullets">
+        <li class="fc-bullet"><span class="fc-dot"></span>Video call booking integrated — Zoom/Google Meet link auto-generated</li>
+        <li class="fc-bullet"><span class="fc-dot"></span>AI pre-brief sent to lawyer 10 minutes before call</li>
+        <li class="fc-bullet"><span class="fc-dot"></span>Post-call: one-click proposal generation for the lawyer</li>
+        <li class="fc-bullet"><span class="fc-dot"></span>Lawyer charges configurable intro fee or offers free call as acquisition tool</li>
+      </ul>
+    </div>
+    <div class="feature-card">
+      <div class="fc-header"><div class="fc-icon icon-green"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></div>
+        <div><div class="fc-title">Access to justice tier</div><span class="fc-tag tag-exclusive">Social mission</span></div></div>
+      <div class="fc-body">Low-income individuals who qualify (income-verified via NIN/BVN cross-reference) can access the platform's pro bono matching service, student-assisted drafting at subsidised rates, and basic AI tools for free. This is LegalErrand's social mission made operational.</div>
+      <ul class="fc-bullets">
+        <li class="fc-bullet"><span class="fc-dot"></span>Income verification via BVN/NIN — frictionless, privacy-preserving</li>
+        <li class="fc-bullet"><span class="fc-dot"></span>Pro bono lawyer matching — partner lawyers commit hours each month</li>
+        <li class="fc-bullet"><span class="fc-dot"></span>Student-assisted matters at ₦0–₦2,000 under lawyer supervision</li>
+        <li class="fc-bullet"><span class="fc-dot"></span>Legal aid organisation integration — routes qualifying clients to FIDA, NBA legal aid</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<!-- F08: ESCROW -->
+<div class="prd-section section-anchor" id="escrow">
+  <div class="section-header">
+    <div class="section-num">F08</div>
+    <div>
+      <h2 class="section-title">Escrow & <em>payments</em></h2>
+      <p class="section-desc">The financial trust layer. The single biggest reason clients don't hire lawyers online in Africa is fear of paying and getting nothing. LegalErrand's escrow system eliminates this fear completely.</p>
+    </div>
+  </div>
+  <div class="fw-block dark">
+    <div class="fw-header">
+      <div class="fw-icon" style="background:rgba(255,255,255,.08)"><svg viewBox="0 0 24 24" fill="none" stroke="var(--g200)" stroke-width="1.8" style="width:20px;height:20px"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></div>
+      <div class="fw-title">How the escrow flow works</div>
+    </div>
+    <div class="flow">
+      <div class="flow-step"><div class="flow-bubble fb-gold">Client<br>funds</div><div class="flow-label">Client pays into LegalErrand escrow</div></div>
+      <div class="flow-arrow">→</div>
+      <div class="flow-step"><div class="flow-bubble fb-dark">Escrow<br>held</div><div class="flow-label">Funds secured. Lawyer can see but not access</div></div>
+      <div class="flow-arrow">→</div>
+      <div class="flow-step"><div class="flow-bubble fb-green">Work<br>done</div><div class="flow-label">Lawyer delivers, marks milestone complete</div></div>
+      <div class="flow-arrow">→</div>
+      <div class="flow-step"><div class="flow-bubble fb-gold">Client<br>confirms</div><div class="flow-label">Client approves delivery (or silence = approval)</div></div>
+      <div class="flow-arrow">→</div>
+      <div class="flow-step"><div class="flow-bubble fb-green">Release</div><div class="flow-label">Funds released to lawyer instantly</div></div>
+    </div>
+  </div>
+  <div class="feature-grid">
+    <div class="feature-card">
+      <div class="fc-header"><div class="fc-icon icon-green"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/></svg></div>
+        <div><div class="fc-title">Multi-channel payment intake</div><span class="fc-tag tag-core">Core</span></div></div>
+      <div class="fc-body">Clients can fund escrow via Paystack (card, bank transfer, USSD), Flutterwave, direct bank transfer, or mobile money (MTN Momo, Airtel Money). The payment method never reaches the lawyer — only the released funds do.</div>
+      <ul class="fc-bullets">
+        <li class="fc-bullet"><span class="fc-dot"></span>Paystack — all Nigerian cards, bank transfers, USSD</li>
+        <li class="fc-bullet"><span class="fc-dot"></span>Flutterwave — cross-border payments, GHS, KES, ZAR, USD</li>
+        <li class="fc-bullet"><span class="fc-dot"></span>Direct bank transfer — NIBSS instant payment</li>
+        <li class="fc-bullet"><span class="fc-dot"></span>Mobile money — MTN Momo, Airtel Money for unbanked clients</li>
+        <li class="fc-bullet"><span class="fc-dot"></span>Stripe for UK/international clients paying Nigerian lawyers</li>
+      </ul>
+    </div>
+    <div class="feature-card">
+      <div class="fc-header"><div class="fc-icon icon-gold"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/></svg></div>
+        <div><div class="fc-title">Dispute resolution system</div><span class="fc-tag tag-core">Trust</span></div></div>
+      <div class="fc-body">When client and lawyer disagree on delivery quality, a structured dispute process begins. LegalErrand mediators review the evidence — documents, communications, milestone history — and adjudicate within 5 business days. Binding, final, and documented.</div>
+      <ul class="fc-bullets">
+        <li class="fc-bullet"><span class="fc-dot"></span>Dispute portal — both parties submit evidence in structured format</li>
+        <li class="fc-bullet"><span class="fc-dot"></span>AI pre-analysis — summarises key facts, highlights divergences for mediator</li>
+        <li class="fc-bullet"><span class="fc-dot"></span>LegalErrand-trained mediators adjudicate within 5 business days</li>
+        <li class="fc-bullet"><span class="fc-dot"></span>Partial release options — mediator can award % of held funds</li>
+        <li class="fc-bullet"><span class="fc-dot"></span>Dispute history on lawyer profile — public record if lawyer loses 3+ disputes</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<!-- F09: DOC PORTAL -->
+<div class="prd-section section-anchor" id="doc-portal">
+  <div class="section-header">
+    <div class="section-num">F09</div>
+    <div>
+      <h2 class="section-title">Client document <em>portal</em></h2>
+      <p class="section-desc">Where clients receive, read, understand, and approve legal documents. The AI sits alongside every document to explain it in plain language — making clients active participants, not passive recipients.</p>
+    </div>
+  </div>
+  <div class="feature-grid">
+    <div class="feature-card">
+      <div class="fc-header"><div class="fc-icon icon-gold"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M2 3h6a4 4 0 014 4v14a3 3 0 00-3-3H2z"/><path d="M22 3h-6a4 4 0 00-4 4v14a3 3 0 013-3h7z"/></svg></div>
+        <div><div class="fc-title">AI document explainer</div><span class="fc-tag tag-ai">AI</span></div></div>
+      <div class="fc-body">Every document received is accompanied by an AI that clients can interrogate. Click any clause — the AI explains it in plain English. Ask "what does this mean for me?" and get a personalised, non-legalese answer. No more signing documents you don't understand.</div>
+      <ul class="fc-bullets">
+        <li class="fc-bullet"><span class="fc-dot"></span>Clause-level plain English translation on click</li>
+        <li class="fc-bullet"><span class="fc-dot"></span>"Is this normal?" check — AI flags clauses that are unusual or one-sided</li>
+        <li class="fc-bullet"><span class="fc-dot"></span>Obligation summary — "here's what you're agreeing to do"</li>
+        <li class="fc-bullet"><span class="fc-dot"></span>Key dates and deadlines extracted and shown clearly</li>
+        <li class="fc-bullet"><span class="fc-dot"></span>Questions sent to lawyer directly from the document viewer</li>
+      </ul>
+    </div>
+    <div class="feature-card">
+      <div class="fc-header"><div class="fc-icon icon-teal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M20.84 4.61a5.5 5.5 0 00-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 00-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 000-7.78z"/></svg></div>
+        <div><div class="fc-title">E-signature integration</div><span class="fc-tag tag-core">Core</span></div></div>
+      <div class="fc-body">Documents can be signed electronically within the LegalErrand portal, with full legal validity under the Nigerian Electronic Transactions Act. No need to print, sign, scan, and email. The entire execution cycle happens in the platform.</div>
+      <ul class="fc-bullets">
+        <li class="fc-bullet"><span class="fc-dot"></span>NITDA-compliant e-signatures — legally valid under Electronic Transactions Act</li>
+        <li class="fc-bullet"><span class="fc-dot"></span>Multi-party signing — route document to multiple signatories in sequence</li>
+        <li class="fc-bullet"><span class="fc-dot"></span>Signing audit trail — timestamp, IP, device record for each signature</li>
+        <li class="fc-bullet"><span class="fc-dot"></span>Signed document stored in immutable vault with hash verification</li>
+      </ul>
+    </div>
+    <div class="feature-card">
+      <div class="fc-header"><div class="fc-icon icon-green"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0110 0v4"/></svg></div>
+        <div><div class="fc-title">Secure document vault</div><span class="fc-tag tag-core">Core</span></div></div>
+      <div class="fc-body">Every document exchanged on the platform — drafts, finals, signed copies, client uploads — is stored in an encrypted, access-controlled vault. Clients can access their entire legal history at any time. Think of it as a legal file cabinet that never gets lost.</div>
+      <ul class="fc-bullets">
+        <li class="fc-bullet"><span class="fc-dot"></span>AES-256 encryption at rest and in transit</li>
+        <li class="fc-bullet"><span class="fc-dot"></span>Granular access control — specify who can view, download, or share each document</li>
+        <li class="fc-bullet"><span class="fc-dot"></span>Version history — see every draft, who made changes, and when</li>
+        <li class="fc-bullet"><span class="fc-dot"></span>Portable — clients can export full file history on account closure</li>
+        <li class="fc-bullet"><span class="fc-dot"></span>7-year retention policy in line with Nigerian legal practice standards</li>
+      </ul>
+    </div>
+    <div class="feature-card">
+      <div class="fc-header"><div class="fc-icon icon-gold"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M18 8h1a4 4 0 010 8h-1M2 8h16v9a4 4 0 01-4 4H6a4 4 0 01-4-4V8zM6 1v3M10 1v3M14 1v3"/></svg></div>
+        <div><div class="fc-title">Deadline & obligation tracker</div><span class="fc-tag tag-new">Differentiator</span></div></div>
+      <div class="fc-body">Every contract signed on the platform has its obligations and deadlines extracted by AI and placed in a personal legal calendar. Clients receive reminders before key dates — lease renewals, contract expiry, regulatory filing deadlines — without needing to re-read the document.</div>
+      <ul class="fc-bullets">
+        <li class="fc-bullet"><span class="fc-dot"></span>Auto-extraction of dates, deadlines, renewal clauses from signed documents</li>
+        <li class="fc-bullet"><span class="fc-dot"></span>Personal legal calendar — every obligation across all matters in one view</li>
+        <li class="fc-bullet"><span class="fc-dot"></span>Configurable reminders — 90/30/7/1 day ahead alerts via push, email, SMS</li>
+        <li class="fc-bullet"><span class="fc-dot"></span>Escalation to lawyer — one tap to ask lawyer to handle an upcoming obligation</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<!-- F10: SELF-SERVICE DOCS -->
+<div class="prd-section section-anchor" id="self-service">
+  <div class="section-header">
+    <div class="section-num">F10</div>
+    <div>
+      <h2 class="section-title">Self-service <em>document templates</em></h2>
+      <p class="section-desc">For straightforward matters, clients can generate legally sound documents in minutes without a lawyer — at a fraction of the cost. This democratises access and captures the bottom of the market.</p>
+    </div>
+  </div>
+  <div class="feature-grid">
+    <div class="feature-card">
+      <div class="fc-header"><div class="fc-icon icon-gold"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/></svg></div>
+        <div><div class="fc-title">Smart document builder</div><span class="fc-tag tag-core">Core</span></div></div>
+      <div class="fc-body">30+ templates across the most common personal and business legal needs. Each template is filled via a guided interview — plain-English questions, not legal form fields. The AI adapts subsequent questions based on earlier answers.</div>
+      <ul class="fc-bullets">
+        <li class="fc-bullet"><span class="fc-dot"></span>30+ templates: NDA, tenancy, employment, partnership, loan, power of attorney, will</li>
+        <li class="fc-bullet"><span class="fc-dot"></span>Guided interview mode — question flow adapts based on answers</li>
+        <li class="fc-bullet"><span class="fc-dot"></span>Jurisdiction auto-selection from user's registered state/country</li>
+        <li class="fc-bullet"><span class="fc-dot"></span>Document preview before purchase — see exactly what you'll get</li>
+        <li class="fc-bullet"><span class="fc-dot"></span>Downloadable in Word (.docx) and PDF with e-signature ready</li>
+      </ul>
+    </div>
+    <div class="feature-card">
+      <div class="fc-header"><div class="fc-icon icon-teal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M9 12l2 2 4-4"/><path d="M21 12c0 4.97-4.03 9-9 9s-9-4.03-9-9 4.03-9 9-9 9 4.03 9 9z"/></svg></div>
+        <div><div class="fc-title">Lawyer review add-on</div><span class="fc-tag tag-new">Upsell</span></div></div>
+      <div class="fc-body">After generating a self-service document, clients can optionally pay for a quick 30-minute review by a verified specialist lawyer. This converts a ₦5,000 template sale into a ₦25,000 engagement — and protects clients who need that extra layer of assurance.</div>
+      <ul class="fc-bullets">
+        <li class="fc-bullet"><span class="fc-dot"></span>One-click "Get this reviewed" after document generation</li>
+        <li class="fc-bullet"><span class="fc-dot"></span>Flat-fee review pricing by document type (published upfront)</li>
+        <li class="fc-bullet"><span class="fc-dot"></span>24-hour turnaround SLA for reviews</li>
+        <li class="fc-bullet"><span class="fc-dot"></span>Reviewer assigned based on practice area, not general availability</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<hr class="divider">
+<div style="margin-bottom:16px">
+  <span style="font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:#854F0B">Pillar 3 — LegalErrand Academy</span>
+</div>
+
+<!-- F11: CURRICULUM -->
+<div class="prd-section section-anchor" id="curriculum">
+  <div class="section-header">
+    <div class="section-num">F11</div>
+    <div>
+      <h2 class="section-title">Curriculum <em>engine</em></h2>
+      <p class="section-desc">Not an LMS. A practice-readiness engine. Every course is built around real legal tasks, taught by practising lawyers, assessed through actual document work — not multiple choice questions.</p>
+    </div>
+  </div>
+  <div class="feature-grid">
+    <div class="feature-card highlight">
+      <div class="fc-header"><div class="fc-icon icon-dark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M22 10v6M2 10l10-5 10 5-10 5-10-5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg></div>
+        <div><div class="fc-title">Practice-ready course tracks</div><span class="fc-tag tag-ai">Core</span></div></div>
+      <div class="fc-body">Six 12-week tracks designed around the most in-demand areas of Nigerian legal practice. Each week delivers a video lesson by a practising lawyer, a drafting exercise, an AI-graded assessment, and access to a mentor for questions.</div>
+      <ul class="fc-bullets">
+        <li class="fc-bullet"><span class="fc-dot"></span>Track 1: Corporate & commercial practice (SHA, NDA, M&A, due diligence)</li>
+        <li class="fc-bullet"><span class="fc-dot"></span>Track 2: Employment law (contracts, dismissal, tribunal, NSITF)</li>
+        <li class="fc-bullet"><span class="fc-dot"></span>Track 3: Real estate & property law (conveyancing, tenancy, C of O)</li>
+        <li class="fc-bullet"><span class="fc-dot"></span>Track 4: Dispute resolution (litigation, arbitration, mediation)</li>
+        <li class="fc-bullet"><span class="fc-dot"></span>Track 5: Regulatory & compliance (FCCPC, CAC, SEC, CBN, NCC)</li>
+        <li class="fc-bullet"><span class="fc-dot"></span>Track 6: Technology law (data protection, NDPR, fintech, IP)</li>
+      </ul>
+    </div>
+    <div class="feature-card">
+      <div class="fc-header"><div class="fc-icon icon-green"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg></div>
+        <div><div class="fc-title">Video-first lesson format</div><span class="fc-tag tag-core">Core</span></div></div>
+      <div class="fc-body">Every lesson is a practising lawyer doing real work — redlining a contract, arguing a mock negotiation, walking through a due diligence checklist. Not slideshows. Not lectures. Watching someone who does this daily, doing it in front of you.</div>
+      <ul class="fc-bullets">
+        <li class="fc-bullet"><span class="fc-dot"></span>10–20 minute lesson videos — professional production, captions, transcript</li>
+        <li class="fc-bullet"><span class="fc-dot"></span>Screen-share format — watching the lawyer use real tools and think out loud</li>
+        <li class="fc-bullet"><span class="fc-dot"></span>Downloadable lesson materials — the actual documents used in the video</li>
+        <li class="fc-bullet"><span class="fc-dot"></span>Bookmark & note system — students tag and annotate any moment in a lesson</li>
+        <li class="fc-bullet"><span class="fc-dot"></span>Offline download — lessons available without internet (mobile app)</li>
+      </ul>
+    </div>
+    <div class="feature-card">
+      <div class="fc-header"><div class="fc-icon icon-gold"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 20h9M16.5 3.5a2.121 2.121 0 013 3L7 19l-4 1 1-4L16.5 3.5z"/></svg></div>
+        <div><div class="fc-title">Micro-credentials & portfolio</div><span class="fc-tag tag-new">Differentiator</span></div></div>
+      <div class="fc-body">On completing each module, students earn a micro-credential — a verifiable, shareable badge certifying they can perform a specific legal task to a professional standard. These credentials are linked to the actual graded work that earned them, so employers can see proof, not just a certificate.</div>
+      <ul class="fc-bullets">
+        <li class="fc-bullet"><span class="fc-dot"></span>Blockchain-anchored credentials — verifiable by any third party via unique URL</li>
+        <li class="fc-bullet"><span class="fc-dot"></span>Portfolio link — each credential links to the graded document that earned it</li>
+        <li class="fc-bullet"><span class="fc-dot"></span>Employer verification portal — law firms can verify any student's credentials instantly</li>
+        <li class="fc-bullet"><span class="fc-dot"></span>LinkedIn integration — one-click export to LinkedIn profile</li>
+      </ul>
+    </div>
+    <div class="feature-card">
+      <div class="fc-header"><div class="fc-icon icon-teal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87M16 3.13a4 4 0 010 7.75"/></svg></div>
+        <div><div class="fc-title">Mentorship matching</div><span class="fc-tag tag-new">Differentiator</span></div></div>
+      <div class="fc-body">Each student is matched with a practising lawyer mentor — a verified LegalErrand Pro or Firm subscriber who has opted in. Weekly 30-minute check-ins, real feedback on work, and a professional connection that often turns into a job or referral.</div>
+      <ul class="fc-bullets">
+        <li class="fc-bullet"><span class="fc-dot"></span>AI-powered mentor matching based on practice area and career goals</li>
+        <li class="fc-bullet"><span class="fc-dot"></span>Structured mentorship programme — weekly topic prompts and check-in templates</li>
+        <li class="fc-bullet"><span class="fc-dot"></span>Mentor incentive: Academy students can become clinic work assistants for their mentor</li>
+        <li class="fc-bullet"><span class="fc-dot"></span>Peer cohort groups — students in the same track connect in facilitated discussion threads</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<!-- F12: CLINIC WORK -->
+<div class="prd-section section-anchor" id="clinic">
+  <div class="section-header">
+    <div class="section-num">F12</div>
+    <div>
+      <h2 class="section-title">Live clinic <em>work</em></h2>
+      <p class="section-desc">The feature that makes LegalErrand Academy unlike any other legal education platform. Students work on real client matters, supervised by verified lawyers, and get paid. This is the core of the three-sided flywheel.</p>
+    </div>
+  </div>
+  <div class="callout callout-green">
+    <div class="callout-title">The triple win</div>
+    <div class="callout-body">Clients get affordable, lawyer-supervised legal help. Students get real experience and income. Lawyers get pre-vetted, trained research assistants at no cost. Every clinic matter is a triple-value event for the platform.</div>
+  </div>
+  <div class="feature-grid">
+    <div class="feature-card">
+      <div class="fc-header"><div class="fc-icon icon-green"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg></div>
+        <div><div class="fc-title">Matter assignment engine</div><span class="fc-tag tag-core">Core</span></div></div>
+      <div class="fc-body">Client matters that qualify for clinic work (defined by type and complexity) are offered to eligible students. The assignment engine matches student skills to matter requirements — a student 6 weeks into the corporate track gets commercial research tasks, not conveyancing.</div>
+      <ul class="fc-bullets">
+        <li class="fc-bullet"><span class="fc-dot"></span>Skills-based matter matching — only appropriate tasks offered to each student</li>
+        <li class="fc-bullet"><span class="fc-dot"></span>Matter brief structured for student context — simplified, educational framing</li>
+        <li class="fc-bullet"><span class="fc-dot"></span>Supervisor assigned from verified lawyers in the relevant practice area</li>
+        <li class="fc-bullet"><span class="fc-dot"></span>Time-boxed tasks — 4-hour, 8-hour, or 24-hour deliverable windows</li>
+      </ul>
+    </div>
+    <div class="feature-card">
+      <div class="fc-header"><div class="fc-icon icon-gold"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg></div>
+        <div><div class="fc-title">Supervised delivery workflow</div><span class="fc-tag tag-core">Safety</span></div></div>
+      <div class="fc-body">Nothing produced by a student reaches a client unreviewed. The workflow is: student drafts → supervisor reviews → supervisor approves or redlines → approved version delivered to client. The client always receives lawyer-verified work.</div>
+      <ul class="fc-bullets">
+        <li class="fc-bullet"><span class="fc-dot"></span>Two-stage delivery — student submission, supervisor review, then client delivery</li>
+        <li class="fc-bullet"><span class="fc-dot"></span>Supervisor can redline in platform — student sees every correction with explanation</li>
+        <li class="fc-bullet"><span class="fc-dot"></span>Student never communicates directly with client — all contact via supervisor</li>
+        <li class="fc-bullet"><span class="fc-dot"></span>Quality score per task — fed into student's portfolio and credential system</li>
+      </ul>
+    </div>
+    <div class="feature-card">
+      <div class="fc-header"><div class="fc-icon icon-teal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></div>
+        <div><div class="fc-title">Student payment system</div><span class="fc-tag tag-core">Core</span></div></div>
+      <div class="fc-body">Students earn real money from clinic work. Payment is set per task type, disbursed within 24 hours of supervisor approval. For a student at UNILAG earning ₦8,000–₦25,000 per completed task, this is meaningful income — often the first money they've earned from legal work.</div>
+      <ul class="fc-bullets">
+        <li class="fc-bullet"><span class="fc-dot"></span>Per-task rates: research memo ₦8K, first draft review ₦15K, full draft ₦25K</li>
+        <li class="fc-bullet"><span class="fc-dot"></span>Payment within 24hrs of supervisor approval — bank transfer or wallet</li>
+        <li class="fc-bullet"><span class="fc-dot"></span>Earnings dashboard — cumulative income, task history, ratings received</li>
+        <li class="fc-bullet"><span class="fc-dot"></span>Tax summary — annual earnings statement for self-assessment</li>
+      </ul>
+    </div>
+    <div class="feature-card">
+      <div class="fc-header"><div class="fc-icon icon-green"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><path d="M14 2v6h6"/><path d="M16 13H8M16 17H8M10 9H8"/></svg></div>
+        <div><div class="fc-title">Clinic portfolio builder</div><span class="fc-tag tag-new">Differentiator</span></div></div>
+      <div class="fc-body">Every completed clinic task is added to the student's portfolio — anonymised (to protect client confidentiality), with supervisor rating, task type, and credential earned. By graduation, a student has a portfolio of 10–20 real-world completed legal tasks. No other law graduate can show this.</div>
+      <ul class="fc-bullets">
+        <li class="fc-bullet"><span class="fc-dot"></span>Anonymised matter summaries — "Commercial lease review, Lagos, 2025. Supervisor rating: 4.7/5"</li>
+        <li class="fc-bullet"><span class="fc-dot"></span>Skills heat map — visual representation of task types completed</li>
+        <li class="fc-bullet"><span class="fc-dot"></span>Employer-shareable portfolio URL — public but privacy-preserving</li>
+        <li class="fc-bullet"><span class="fc-dot"></span>Supervisor testimonial attached to each task (if provided)</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<!-- F13: AI TUTOR -->
+<div class="prd-section section-anchor" id="ai-tutor">
+  <div class="section-header">
+    <div class="section-num">F13</div>
+    <div>
+      <h2 class="section-title">AI tutor <em>& grader</em></h2>
+      <p class="section-desc">The AI in the Academy behaves differently from the AI in the lawyer workspace. Here it teaches, not just executes — it shows its reasoning, explains the law, grades the student's work, and helps them understand why they got something wrong.</p>
+    </div>
+  </div>
+  <div class="fw-block">
+    <div class="fw-header">
+      <div class="fw-icon icon-gold"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" style="width:20px;height:20px"><path d="M12 20h9M16.5 3.5a2.121 2.121 0 013 3L7 19l-4 1 1-4L16.5 3.5z"/></svg></div>
+      <div class="fw-title">What the AI tutor does (vs what the lawyer AI does)</div>
+    </div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:4px">
+      <div>
+        <div style="font-size:12px;font-weight:700;color:var(--g600);margin-bottom:10px;text-transform:uppercase;letter-spacing:.05em">Lawyer AI workspace</div>
+        <ul class="fc-bullets">
+          <li class="fc-bullet"><span class="fc-dot"></span>Produces finished drafts efficiently</li>
+          <li class="fc-bullet"><span class="fc-dot"></span>Minimal explanation — shows output, not process</li>
+          <li class="fc-bullet"><span class="fc-dot"></span>Optimises for speed and quality</li>
+          <li class="fc-bullet"><span class="fc-dot"></span>Lawyer trusts the output and edits it</li>
+        </ul>
+      </div>
+      <div>
+        <div style="font-size:12px;font-weight:700;color:var(--au600);margin-bottom:10px;text-transform:uppercase;letter-spacing:.05em">Academy AI tutor</div>
+        <ul class="fc-bullets">
+          <li class="fc-bullet" style="color:var(--ink)"><span class="fc-dot" style="background:var(--au400)"></span>Shows reasoning step by step — "here's why this clause should read this way"</li>
+          <li class="fc-bullet" style="color:var(--ink)"><span class="fc-dot" style="background:var(--au400)"></span>Grades student work against professional benchmark, explains every deduction</li>
+          <li class="fc-bullet" style="color:var(--ink)"><span class="fc-dot" style="background:var(--au400)"></span>Asks Socratic questions — "what would happen if the counterparty refused this clause?"</li>
+          <li class="fc-bullet" style="color:var(--ink)"><span class="fc-dot" style="background:var(--au400)"></span>Generates follow-up exercises targeting weak areas identified in grading</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+  <div class="feature-grid">
+    <div class="feature-card">
+      <div class="fc-header"><div class="fc-icon icon-gold"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 015.83 1c0 2-3 3-3 3M12 17h.01"/></svg></div>
+        <div><div class="fc-title">Socratic AI questioning</div><span class="fc-tag tag-ai">AI</span></div></div>
+      <div class="fc-body">Instead of just correcting errors, the AI asks the student to think through why their clause is problematic, what the counterparty's position would be, and how a court might interpret it. Learning through challenge, not correction.</div>
+    </div>
+    <div class="feature-card">
+      <div class="fc-header"><div class="fc-icon icon-green"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg></div>
+        <div><div class="fc-title">Adaptive difficulty engine</div><span class="fc-tag tag-ai">AI</span></div></div>
+      <div class="fc-body">The AI tracks student performance across all assessments and adjusts the difficulty of exercises dynamically. A student excelling in NDA drafting gets harder NDAs. A student struggling with arbitration clauses gets more arbitration practice before moving on.</div>
+    </div>
+    <div class="feature-card">
+      <div class="fc-header"><div class="fc-icon icon-teal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/></svg></div>
+        <div><div class="fc-title">Comparative grading</div><span class="fc-tag tag-new">Differentiator</span></div></div>
+      <div class="fc-body">Student draft is placed side-by-side with an AI-generated professional benchmark version. Every difference is annotated with an explanation. Students see exactly how their work compares to professional standard, not just a percentage score.</div>
+    </div>
+    <div class="feature-card">
+      <div class="fc-header"><div class="fc-icon icon-gold"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg></div>
+        <div><div class="fc-title">Learning path personalisation</div><span class="fc-tag tag-ai">AI</span></div></div>
+      <div class="fc-body">Every student gets a personalised study plan generated from their skills assessment, updated weekly based on performance. If a student is struggling with arbitration and excelling at M&A, the AI reweights their schedule — more arbitration practice, optional M&A stretch challenges.</div>
+    </div>
+  </div>
+</div>
+
+<!-- F14: BAR PREP -->
+<div class="prd-section section-anchor" id="barprep">
+  <div class="section-header">
+    <div class="section-num">F14</div>
+    <div>
+      <h2 class="section-title">Bar exam <em>preparation</em></h2>
+      <p class="section-desc">The Nigerian Law School Bar examination is one of the most demanding professional exams in Africa. LegalErrand's bar prep system uses real exam data, AI analysis, and adaptive practice to maximise pass rates.</p>
+    </div>
+  </div>
+  <div class="feature-grid">
+    <div class="feature-card">
+      <div class="fc-header"><div class="fc-icon icon-green"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M22 10v6M2 10l10-5 10 5-10 5-10-5z"/></svg></div>
+        <div><div class="fc-title">AI-powered mock exams</div><span class="fc-tag tag-ai">Core</span></div></div>
+      <div class="fc-body">Full-length, timed mock exams in NLS format across all 7 bar subjects. The AI analyses performance after each exam — not just scores, but patterns. "You consistently misapply the rule in Evidence when the question involves a business document."</div>
+      <ul class="fc-bullets">
+        <li class="fc-bullet"><span class="fc-dot"></span>7 subject areas: Corporate, Property, Civil Litigation, Criminal Litigation, Drafting, Ethics, Solicitors</li>
+        <li class="fc-bullet"><span class="fc-dot"></span>10 years of past NLS exam questions — real exam format, real difficulty</li>
+        <li class="fc-bullet"><span class="fc-dot"></span>Post-exam pattern analysis — identifies specific rule-application gaps, not just subject gaps</li>
+        <li class="fc-bullet"><span class="fc-dot"></span>Simulated exam conditions — timed, no AI assistance, no notes</li>
+        <li class="fc-bullet"><span class="fc-dot"></span>Progress trend charted over time — readiness score updated after each exam</li>
+      </ul>
+    </div>
+    <div class="feature-card">
+      <div class="fc-header"><div class="fc-icon icon-gold"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg></div>
+        <div><div class="fc-title">Adaptive study planner</div><span class="fc-tag tag-ai">AI</span></div></div>
+      <div class="fc-body">Based on exam date, current readiness score, and performance data, the AI creates a weekly study schedule that maximises improvement in the highest-impact areas. Adjusts dynamically as performance changes.</div>
+      <ul class="fc-bullets">
+        <li class="fc-bullet"><span class="fc-dot"></span>Daily study tasks — specific topics, practice questions, and reading references</li>
+        <li class="fc-bullet"><span class="fc-dot"></span>Weak area prioritisation — more time allocated to below-threshold subjects</li>
+        <li class="fc-bullet"><span class="fc-dot"></span>Spaced repetition for rule memorisation — critical provisions resurface at optimal intervals</li>
+        <li class="fc-bullet"><span class="fc-dot"></span>Exam readiness prediction — probability of pass at current trajectory</li>
+      </ul>
+    </div>
+    <div class="feature-card">
+      <div class="fc-header"><div class="fc-icon icon-teal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 20h9M16.5 3.5a2.121 2.121 0 013 3L7 19l-4 1 1-4L16.5 3.5z"/></svg></div>
+        <div><div class="fc-title">Multi-bar support</div><span class="fc-tag tag-new">v2</span></div></div>
+      <div class="fc-body">Nigeria BL is the launch focus. By v2, the platform supports bar preparation for UK SQE, Ghana Bar, Kenya Advocates, South Africa LPC, UAE DIFC qualification, and NY Bar — enabling students to prepare for multiple jurisdictions on one platform.</div>
+    </div>
+    <div class="feature-card">
+      <div class="fc-header"><div class="fc-icon icon-green"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/></svg></div>
+        <div><div class="fc-title">Study groups & peer learning</div><span class="fc-tag tag-core">Community</span></div></div>
+      <div class="fc-body">Students taking the same bar exam sit in cohort groups — facilitated study rooms where they can discuss questions, share notes, and test each other. AI moderates the discussions, flags misconceptions, and injects curated content when debates stall.</div>
+    </div>
+  </div>
+</div>
+
+<!-- F15: PLACEMENT -->
+<div class="prd-section section-anchor" id="placement">
+  <div class="section-header">
+    <div class="section-num">F15</div>
+    <div>
+      <h2 class="section-title">Job <em>placement network</em></h2>
+      <p class="section-desc">The exit outcome of the Academy. LegalErrand is building the talent pipeline that law firms, legal departments, and legaltech companies will come to depend on — because LegalErrand graduates are the best-prepared junior lawyers in Nigeria.</p>
+    </div>
+  </div>
+  <div class="feature-grid">
+    <div class="feature-card highlight">
+      <div class="fc-header"><div class="fc-icon icon-dark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M21 16V8a2 2 0 00-1-1.73l-7-4a2 2 0 00-2 0l-7 4A2 2 0 003 8v8a2 2 0 001 1.73l7 4a2 2 0 002 0l7-4A2 2 0 0021 16z"/></svg></div>
+        <div><div class="fc-title">Talent board for employers</div><span class="fc-tag tag-new">Revenue</span></div></div>
+      <div class="fc-body">Verified employers — law firms, in-house legal departments, government agencies, NGOs, legaltech companies — can browse and search the talent board. Every student profile shows credentials, clinic work portfolio, supervisor ratings, bar prep readiness, and a verified skills assessment. Employers see proof, not promises.</div>
+      <ul class="fc-bullets">
+        <li class="fc-bullet"><span class="fc-dot"></span>Employer portal with verified organisation credential check</li>
+        <li class="fc-bullet"><span class="fc-dot"></span>Advanced search: skills, practice area focus, location, language, availability date</li>
+        <li class="fc-bullet"><span class="fc-dot"></span>Direct interview request within the platform — student accepts, call is scheduled</li>
+        <li class="fc-bullet"><span class="fc-dot"></span>Placement fee to LegalErrand — 15% of first-year salary on confirmed hire</li>
+        <li class="fc-bullet"><span class="fc-dot"></span>Employer NPS tracked — firms that over-hire and underrate are flagged</li>
+      </ul>
+    </div>
+    <div class="feature-card">
+      <div class="fc-header"><div class="fc-icon icon-gold"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></div>
+        <div><div class="fc-title">Sponsorship programme</div><span class="fc-tag tag-new">Revenue</span></div></div>
+      <div class="fc-body">Law firms can sponsor students — funding their Academy subscription in exchange for a right of first refusal on hiring and priority clinic work assignment. This creates a talent pipeline that starts at Year 2 of law school, not final-year panic applications.</div>
+      <ul class="fc-bullets">
+        <li class="fc-bullet"><span class="fc-dot"></span>Firm pays Academy subscription for sponsored students</li>
+        <li class="fc-bullet"><span class="fc-dot"></span>Firm gets right-of-first-interview at graduation</li>
+        <li class="fc-bullet"><span class="fc-dot"></span>Firm gets quarterly progress reports and supervisor ratings</li>
+        <li class="fc-bullet"><span class="fc-dot"></span>Student is not obligated to accept — preserves trust and genuine talent signal</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<hr class="divider">
+<div style="margin-bottom:16px">
+  <span style="font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--ink4)">Platform Core</span>
+</div>
+
+<!-- F16: AI ENGINE -->
+<div class="prd-section section-anchor" id="ai-engine">
+  <div class="section-header">
+    <div class="section-num">F16</div>
+    <div>
+      <h2 class="section-title">AI engine <em>& LLM architecture</em></h2>
+      <p class="section-desc">The intelligence layer that powers every AI feature across all three pillars. Not a single model, but a layered system of foundation models, fine-tuned specialisms, and retrieval-augmented generation pipelines.</p>
+    </div>
+  </div>
+  <div class="fw-block dark">
+    <div class="fw-header">
+      <div class="fw-icon" style="background:rgba(93,172,122,.2)"><svg viewBox="0 0 24 24" fill="none" stroke="var(--g200)" stroke-width="1.8" style="width:20px;height:20px"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg></div>
+      <div class="fw-title">AI architecture layers</div>
+    </div>
+    <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:8px">
+      <div style="background:rgba(255,255,255,.04);border:1px solid rgba(93,172,122,.15);border-radius:10px;padding:14px">
+        <div style="font-size:11px;font-weight:700;color:var(--g200);margin-bottom:8px;text-transform:uppercase;letter-spacing:.06em">Layer 1 — Foundation</div>
+        <div style="font-size:12px;color:rgba(255,255,255,.5);line-height:1.6">Claude API (Anthropic) as base model. GPT-4o as fallback. Chosen for legal reasoning quality, instruction following, and low hallucination rates in tested benchmarks on Nigerian law.</div>
+      </div>
+      <div style="background:rgba(255,255,255,.04);border:1px solid rgba(230,160,32,.15);border-radius:10px;padding:14px">
+        <div style="font-size:11px;font-weight:700;color:var(--au300);margin-bottom:8px;text-transform:uppercase;letter-spacing:.06em">Layer 2 — Fine-tuning</div>
+        <div style="font-size:12px;color:rgba(255,255,255,.5);line-height:1.6">Fine-tuned on Nigerian Law School case library, CAMA 2020, Federal and State High Court rules, CBN/SEC/FCCPC regulations, and 50,000+ Nigerian legal documents. Jurisdiction-specific parameter updates every 6 months.</div>
+      </div>
+      <div style="background:rgba(255,255,255,.04);border:1px solid rgba(93,172,122,.15);border-radius:10px;padding:14px">
+        <div style="font-size:11px;font-weight:700;color:var(--g200);margin-bottom:8px;text-transform:uppercase;letter-spacing:.06em">Layer 3 — RAG pipeline</div>
+        <div style="font-size:12px;color:rgba(255,255,255,.5);line-height:1.6">Real-time retrieval from live legal databases — LawPavilion, Nigerian Federal Gazette, court registries — ensures current statutes and recent decisions are always in context. RAG prevents both hallucination and staleness.</div>
+      </div>
+    </div>
+  </div>
+  <div class="feature-grid">
+    <div class="feature-card">
+      <div class="fc-header"><div class="fc-icon icon-green"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/></svg></div>
+        <div><div class="fc-title">Hallucination prevention</div><span class="fc-tag tag-ai">Safety</span></div></div>
+      <div class="fc-body">Every AI output that references a case, statute, or regulation is verified against the RAG pipeline before delivery. Citations that cannot be confirmed are flagged or removed. The system tracks citation accuracy as a core quality metric.</div>
+      <ul class="fc-bullets">
+        <li class="fc-bullet"><span class="fc-dot"></span>Citation verification on every legal research output</li>
+        <li class="fc-bullet"><span class="fc-dot"></span>Confidence scoring — low-confidence outputs flagged for human review</li>
+        <li class="fc-bullet"><span class="fc-dot"></span>Mandatory lawyer review before any AI output reaches a client</li>
+        <li class="fc-bullet"><span class="fc-dot"></span>Feedback loop — lawyers can flag incorrect AI outputs, which retrain the model</li>
+      </ul>
+    </div>
+    <div class="feature-card">
+      <div class="fc-header"><div class="fc-icon icon-gold"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 014 10 15.3 15.3 0 01-4 10 15.3 15.3 0 01-4-10 15.3 15.3 0 014-10z"/></svg></div>
+        <div><div class="fc-title">Multi-jurisdiction model routing</div><span class="fc-tag tag-ai">Architecture</span></div></div>
+      <div class="fc-body">When a user selects a jurisdiction, the request is routed to the appropriate fine-tuned model variant and RAG pipeline. Nigerian contracts use the NG model. English law contracts use the UK model. UAE matters use the UAE/DIFC model. Jurisdiction-aware by default.</div>
+    </div>
+  </div>
+</div>
+
+<!-- F17: TRUST & IDENTITY -->
+<div class="prd-section section-anchor" id="trust-identity">
+  <div class="section-header">
+    <div class="section-num">F17</div>
+    <div>
+      <h2 class="section-title">Trust & <em>identity infrastructure</em></h2>
+      <p class="section-desc">Every participant on the platform — lawyer, client, student — must be who they say they are. Trust infrastructure is not a feature. It is the product.</p>
+    </div>
+  </div>
+  <div class="feature-grid">
+    <div class="feature-card">
+      <div class="fc-header"><div class="fc-icon icon-green"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2"/><circle cx="12" cy="7" r="4"/></svg></div>
+        <div><div class="fc-title">KYC for all users</div><span class="fc-tag tag-core">Compliance</span></div></div>
+      <div class="fc-body">All users complete identity verification. Clients verify via BVN or NIN. Lawyers verify via BVN + bar number. Students verify via university student ID + BVN. The level of verification required scales with the financial and legal stakes of the action.</div>
+      <ul class="fc-bullets">
+        <li class="fc-bullet"><span class="fc-dot"></span>BVN verification via Paystack Identity API — sub-5-second response</li>
+        <li class="fc-bullet"><span class="fc-dot"></span>NIN verification as fallback for those without BVN</li>
+        <li class="fc-bullet"><span class="fc-dot"></span>Liveness check via selfie — prevents document substitution</li>
+        <li class="fc-bullet"><span class="fc-dot"></span>Corporate client verification — RC number checked against CAC registry</li>
+        <li class="fc-bullet"><span class="fc-dot"></span>NDPR-compliant data handling — biometric data never stored, only verified</li>
+      </ul>
+    </div>
+    <div class="feature-card">
+      <div class="fc-header"><div class="fc-icon icon-gold"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0110 0v4"/></svg></div>
+        <div><div class="fc-title">Fraud detection</div><span class="fc-tag tag-ai">Safety</span></div></div>
+      <div class="fc-body">AI-powered fraud detection monitors for impersonation, fake reviews, collusive escrow abuse, and account takeover. Suspicious activity is flagged for manual review before it causes harm to any participant.</div>
+      <ul class="fc-bullets">
+        <li class="fc-bullet"><span class="fc-dot"></span>Device fingerprinting — detects same device across multiple accounts</li>
+        <li class="fc-bullet"><span class="fc-dot"></span>Review ring detection — flags coordinated review activity patterns</li>
+        <li class="fc-bullet"><span class="fc-dot"></span>Unusual payment pattern alerts — velocity checks on escrow funding</li>
+        <li class="fc-bullet"><span class="fc-dot"></span>Account takeover detection — new device + unusual activity = step-up auth required</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<!-- F18: COMMS -->
+<div class="prd-section section-anchor" id="comms">
+  <div class="section-header">
+    <div class="section-num">F18</div>
+    <div>
+      <h2 class="section-title">Communications <em>hub</em></h2>
+      <p class="section-desc">All professional communication between lawyers and clients on LegalErrand stays on LegalErrand — encrypted, logged, and searchable. This creates a complete record of every matter for dispute resolution, compliance, and future reference.</p>
+    </div>
+  </div>
+  <div class="feature-grid">
+    <div class="feature-card">
+      <div class="fc-header"><div class="fc-icon icon-teal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg></div>
+        <div><div class="fc-title">Encrypted matter messaging</div><span class="fc-tag tag-core">Core</span></div></div>
+      <div class="fc-body">End-to-end encrypted messaging per matter. Every message is timestamped, searchable, and exportable. File attachments are processed through the document vault. Legal privilege is respected — lawyer-client communications are marked privileged in the system.</div>
+    </div>
+    <div class="feature-card">
+      <div class="fc-header"><div class="fc-icon icon-green"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M15 10l4.553-2.069A1 1 0 0121 8.82v6.362a1 1 0 01-1.447.894L15 14M3 8a2 2 0 012-2h8a2 2 0 012 2v8a2 2 0 01-2 2H5a2 2 0 01-2-2V8z"/></svg></div>
+        <div><div class="fc-title">Video consultation</div><span class="fc-tag tag-core">Core</span></div></div>
+      <div class="fc-body">Built-in video calls for lawyer-client consultations, student-supervisor sessions, and mentor check-ins. No need to switch to Zoom or Google Meet — the call stays inside the platform, linked to the matter record.</div>
+      <ul class="fc-bullets">
+        <li class="fc-bullet"><span class="fc-dot"></span>One-click video call from any matter — no external links or room codes</li>
+        <li class="fc-bullet"><span class="fc-dot"></span>AI-generated meeting summary after each call — key points, action items</li>
+        <li class="fc-bullet"><span class="fc-dot"></span>Optional recording with both-party consent</li>
+        <li class="fc-bullet"><span class="fc-dot"></span>Works on low-bandwidth Nigerian mobile connections (adaptive bitrate)</li>
+      </ul>
+    </div>
+    <div class="feature-card">
+      <div class="fc-header"><div class="fc-icon icon-gold"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M18 8A6 6 0 006 8c0 7-3 9-3 9h18s-3-2-3-9M13.73 21a2 2 0 01-3.46 0"/></svg></div>
+        <div><div class="fc-title">Smart notifications</div><span class="fc-tag tag-core">Core</span></div></div>
+      <div class="fc-body">Context-aware notifications across push, email, and SMS. The system learns notification preferences per user — some lawyers want every new lead immediately; others want daily digests. AI batches low-priority notifications to prevent alert fatigue.</div>
+    </div>
+    <div class="feature-card">
+      <div class="fc-header"><div class="fc-icon icon-green"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 22c5.523 0 10-4.477 10-10S17.523 2 12 2 2 6.477 2 12s4.477 10 10 10zM2 12h20M12 2a15.3 15.3 0 014 10 15.3 15.3 0 01-4 10 15.3 15.3 0 01-4-10 15.3 15.3 0 014-10z"/></svg></div>
+        <div><div class="fc-title">WhatsApp integration</div><span class="fc-tag tag-new">Nigeria-specific</span></div></div>
+      <div class="fc-body">Nigerian lawyers and clients primarily communicate on WhatsApp. LegalErrand's WhatsApp integration lets users receive matter notifications, respond to simple queries, and get payment confirmations via WhatsApp — meeting users where they already are.</div>
+    </div>
+  </div>
+</div>
+
+<!-- F19: MOBILE -->
+<div class="prd-section section-anchor" id="mobile">
+  <div class="section-header">
+    <div class="section-num">F19</div>
+    <div>
+      <h2 class="section-title">Mobile <em>app</em></h2>
+      <p class="section-desc">In Nigeria, 85% of internet access is mobile. The LegalErrand mobile app is not a stripped-down companion app — it is a first-class product that delivers the full platform experience on a 4G connection.</p>
+    </div>
+  </div>
+  <div class="feature-grid">
+    <div class="feature-card">
+      <div class="fc-header"><div class="fc-icon icon-green"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="5" y="2" width="14" height="20" rx="2"/><line x1="12" y1="18" x2="12.01" y2="18"/></svg></div>
+        <div><div class="fc-title">iOS & Android native apps</div><span class="fc-tag tag-core">Core</span></div></div>
+      <div class="fc-body">Native apps built in React Native for consistent performance. Offline-capable for core workflows — draft review, document reading, note-taking — syncs when connection resumes. Optimised for low-end Android devices common in Nigeria.</div>
+      <ul class="fc-bullets">
+        <li class="fc-bullet"><span class="fc-dot"></span>Offline document access — downloaded matters accessible without data</li>
+        <li class="fc-bullet"><span class="fc-dot"></span>Optimised for 3G connections — adaptive image loading, cached API responses</li>
+        <li class="fc-bullet"><span class="fc-dot"></span>Low-RAM mode for entry-level Android devices</li>
+        <li class="fc-bullet"><span class="fc-dot"></span>Biometric login — fingerprint and Face ID</li>
+        <li class="fc-bullet"><span class="fc-dot"></span>USSD fallback for escrow payment confirmation without internet</li>
+      </ul>
+    </div>
+    <div class="feature-card">
+      <div class="fc-header"><div class="fc-icon icon-gold"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg></div>
+        <div><div class="fc-title">Voice-first interaction</div><span class="fc-tag tag-new">Differentiator</span></div></div>
+      <div class="fc-body">Clients who struggle with typing can describe their legal issue by voice. The AI transcribes, understands, and responds. For clients in rural areas or with limited literacy, this is the difference between accessing legal help and not. Supports Yoruba, Igbo, Hausa, and Pidgin transcription.</div>
+      <ul class="fc-bullets">
+        <li class="fc-bullet"><span class="fc-dot"></span>Voice-to-text AI triage — speak your legal issue, get a full triage result</li>
+        <li class="fc-bullet"><span class="fc-dot"></span>Nigerian English + Pidgin recognition tuned for local accents</li>
+        <li class="fc-bullet"><span class="fc-dot"></span>Yoruba, Igbo, Hausa basic legal vocabulary support (v2)</li>
+        <li class="fc-bullet"><span class="fc-dot"></span>Voice response mode — AI reads back summaries for low-literacy users</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<!-- F20: ENTERPRISE -->
+<div class="prd-section section-anchor" id="enterprise">
+  <div class="section-header">
+    <div class="section-num">F20</div>
+    <div>
+      <h2 class="section-title">Enterprise <em>& API</em></h2>
+      <p class="section-desc">Large law firms, corporate legal departments, banks, and government agencies need more than the standard product. The enterprise tier delivers white-label, API access, and custom integrations with enterprise-grade SLAs.</p>
+    </div>
+  </div>
+  <div class="feature-grid">
+    <div class="feature-card">
+      <div class="fc-header"><div class="fc-icon icon-teal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 014 10 15.3 15.3 0 01-4 10 15.3 15.3 0 01-4-10 15.3 15.3 0 014-10z"/></svg></div>
+        <div><div class="fc-title">Developer API</div><span class="fc-tag tag-new">Revenue</span></div></div>
+      <div class="fc-body">The full LegalErrand AI capability stack available via REST API. Legaltech companies, banks, and corporate legal teams can embed LegalErrand's document generation, risk analysis, and legal research into their own products.</div>
+      <ul class="fc-bullets">
+        <li class="fc-bullet"><span class="fc-dot"></span>Document generation API — POST instructions, receive compliant document</li>
+        <li class="fc-bullet"><span class="fc-dot"></span>Document review API — POST document, receive risk analysis JSON</li>
+        <li class="fc-bullet"><span class="fc-dot"></span>Legal research API — POST query, receive cited results</li>
+        <li class="fc-bullet"><span class="fc-dot"></span>Lawyer verification API — POST bar number, receive verification status</li>
+        <li class="fc-bullet"><span class="fc-dot"></span>Webhook support for escrow events, matter milestones, and payment completions</li>
+        <li class="fc-bullet"><span class="fc-dot"></span>Rate limits: 1000/day (free tier), 50K/day (paid), unlimited (enterprise)</li>
+      </ul>
+    </div>
+    <div class="feature-card">
+      <div class="fc-header"><div class="fc-icon icon-green"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M21 16V8a2 2 0 00-1-1.73l-7-4a2 2 0 00-2 0l-7 4A2 2 0 003 8v8a2 2 0 001 1.73l7 4a2 2 0 002 0l7-4A2 2 0 0021 16z"/></svg></div>
+        <div><div class="fc-title">White-label for law firms</div><span class="fc-tag tag-new">Revenue</span></div></div>
+      <div class="fc-body">Large law firms can deploy LegalErrand under their own brand — their client portal, their document vault, their AI workspace — powered by LegalErrand infrastructure but invisible to clients. Monthly licensing fee per seat.</div>
+    </div>
+    <div class="feature-card">
+      <div class="fc-header"><div class="fc-icon icon-gold"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg></div>
+        <div><div class="fc-title">Corporate legal department hub</div><span class="fc-tag tag-new">Enterprise</span></div></div>
+      <div class="fc-body">In-house legal teams at companies get a specialised product — contract lifecycle management, legal spend tracking against outside counsel, AI-powered policy review, and legal ops dashboards. Think GC-level product, not just lawyer product.</div>
+      <ul class="fc-bullets">
+        <li class="fc-bullet"><span class="fc-dot"></span>Contract repository with full-text search and obligation tracking</li>
+        <li class="fc-bullet"><span class="fc-dot"></span>Outside counsel management — RFP, briefing, billing all in one platform</li>
+        <li class="fc-bullet"><span class="fc-dot"></span>Legal spend dashboard — actual vs budget, matter-level tracking</li>
+        <li class="fc-bullet"><span class="fc-dot"></span>Legal risk register — AI-populated from active contracts and regulatory alerts</li>
+      </ul>
+    </div>
+    <div class="feature-card">
+      <div class="fc-header"><div class="fc-icon icon-teal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></div>
+        <div><div class="fc-title">Law school partnerships</div><span class="fc-tag tag-new">Institutional</span></div></div>
+      <div class="fc-body">Bulk seat licensing for law schools — the entire Academy product deployed campus-wide. Faculty can set curriculum requirements, track student progress, and integrate LegalErrand clinics into formal course credit. Launched in partnership with UNILAG and Babcock in Year 1.</div>
+    </div>
+  </div>
+</div>
+
+<!-- F21: INTERNATIONALISATION -->
+<div class="prd-section section-anchor" id="intl">
+  <div class="section-header">
+    <div class="section-num">F21</div>
+    <div>
+      <h2 class="section-title"><em>Internationalisation</em> engine</h2>
+      <p class="section-desc">LegalErrand is built to be a global company from day one. The architecture, data models, and AI infrastructure are all designed to support new countries and jurisdictions without rebuilding core systems.</p>
+    </div>
+  </div>
+  <div class="fw-block">
+    <div class="fw-header">
+      <div class="fw-icon icon-teal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" style="width:20px;height:20px"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 014 10 15.3 15.3 0 01-4 10 15.3 15.3 0 01-4-10 15.3 15.3 0 014-10z"/></svg></div>
+      <div class="fw-title">Market expansion sequence</div>
+    </div>
+    <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:4px">
+      <div style="background:var(--g50);border:1px solid var(--g100);border-radius:var(--r8);padding:14px">
+        <div style="font-size:11px;font-weight:700;color:var(--g700);margin-bottom:6px">Phase 1 — Lagos (2026)</div>
+        <div style="font-size:12px;color:var(--ink3)">Nigeria launch. Full product. NBA verified. Paystack/Flutterwave payments.</div>
+      </div>
+      <div style="background:var(--g50);border:1px solid var(--g100);border-radius:var(--r8);padding:14px">
+        <div style="font-size:11px;font-weight:700;color:var(--g700);margin-bottom:6px">Phase 2 — W. Africa (2026–27)</div>
+        <div style="font-size:12px;color:var(--ink3)">Ghana, Senegal, Côte d'Ivoire. French-language UI. GBA integration. Mobile money.</div>
+      </div>
+      <div style="background:var(--au50);border:1px solid var(--au100);border-radius:var(--r8);padding:14px">
+        <div style="font-size:11px;font-weight:700;color:var(--au700);margin-bottom:6px">Phase 3 — E+S Africa (2027)</div>
+        <div style="font-size:12px;color:var(--ink3)">Kenya, South Africa, Uganda. M-Pesa integration. LSK, LSSA bar verification.</div>
+      </div>
+      <div style="background:var(--au50);border:1px solid var(--au100);border-radius:var(--r8);padding:14px">
+        <div style="font-size:11px;font-weight:700;color:var(--au700);margin-bottom:6px">Phase 4 — Global (2027–28)</div>
+        <div style="font-size:12px;color:var(--ink3)">UK (diaspora + SQE), UAE (DIFC), Canada (diaspora). Stripe payments. Full multi-currency.</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<hr class="divider-heavy">
+
+<!-- ROADMAP -->
+<div class="prd-section section-anchor" id="roadmap">
+  <div class="section-header">
+    <div class="section-num">—</div>
+    <div>
+      <h2 class="section-title">Build <em>roadmap</em></h2>
+      <p class="section-desc">What gets built when, in priority order. Every decision is driven by: does this help us get to 100 active lawyers and 1,000 clients as fast as possible?</p>
+    </div>
+  </div>
+  <div class="timeline">
+    <div class="tl-item">
+      <div class="tl-dot-wrap"><div class="tl-dot" style="background:var(--g50);border-color:var(--g300);color:var(--g700)">1</div></div>
+      <div class="tl-content">
+        <div class="tl-phase" style="color:var(--g600)">Months 1–3 — Foundation</div>
+        <div class="tl-title">Core platform, auth, profiles, and marketplace v1</div>
+        <div class="tl-desc">Build the essential trust infrastructure. Lawyer onboarding with NBA verification. Client account creation with BVN KYC. Basic lawyer profiles. Simple marketplace discovery. Paystack escrow payment flow. Secure messaging per matter. This is the "functional minimum" that lets the first 20 lawyers and 100 clients transact.</div>
+        <div class="tl-chips">
+          <span class="tl-chip">F01 — Profile system</span><span class="tl-chip">F07 — Marketplace basic</span>
+          <span class="tl-chip">F08 — Escrow payments</span><span class="tl-chip">F17 — KYC/identity</span>
+          <span class="tl-chip">F18 — Messaging basic</span>
+        </div>
+      </div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-dot-wrap"><div class="tl-dot" style="background:var(--g50);border-color:var(--g300);color:var(--g700)">2</div></div>
+      <div class="tl-content">
+        <div class="tl-phase" style="color:var(--g600)">Months 4–6 — AI Core</div>
+        <div class="tl-title">AI workspace v1 and client triage</div>
+        <div class="tl-desc">Launch the AI features that deliver immediate, obvious value. Contract drafting for 10 document types. Document review and risk flagging. Client AI triage. Document explainer for clients. Self-service document templates (10 types). These features drive the "aha moment" for both lawyers and clients and turn signups into weekly active users.</div>
+        <div class="tl-chips">
+          <span class="tl-chip">F02 — AI workspace v1</span><span class="tl-chip">F06 — AI triage</span>
+          <span class="tl-chip">F09 — Document portal</span><span class="tl-chip">F10 — Self-service docs</span>
+          <span class="tl-chip">F16 — AI engine v1</span>
+        </div>
+      </div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-dot-wrap"><div class="tl-dot" style="background:var(--au50);border-color:var(--au300);color:var(--au700)">3</div></div>
+      <div class="tl-content">
+        <div class="tl-phase" style="color:var(--au600)">Months 7–9 — Practice Management + Academy Beta</div>
+        <div class="tl-title">Billing, analytics, and Academy launch with 50 students</div>
+        <div class="tl-desc">Lawyers need the practice management layer to make LegalErrand their primary tool — not just a client acquisition channel. Simultaneously, launch the Academy with 50 students from UNILAG. First 3 course tracks. First clinic matters. This proves the three-sided model and generates academy revenue.</div>
+        <div class="tl-chips">
+          <span class="tl-chip">F04 — Billing & practice mgmt</span><span class="tl-chip">F05 — Analytics</span>
+          <span class="tl-chip">F11 — Curriculum engine</span><span class="tl-chip">F12 — Clinic work</span>
+          <span class="tl-chip">F13 — AI tutor</span>
+        </div>
+      </div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-dot-wrap"><div class="tl-dot" style="background:var(--au50);border-color:var(--au300);color:var(--au700)">4</div></div>
+      <div class="tl-content">
+        <div class="tl-phase" style="color:var(--au600)">Months 10–12 — Mobile, Growth Features, Scale</div>
+        <div class="tl-title">iOS/Android app, bar prep, referral network, WhatsApp</div>
+        <div class="tl-desc">Ship the mobile app that 85% of Nigerian users need. Launch bar prep to capture law students before graduation. Build the referral and network features that make lawyers invite other lawyers. Add WhatsApp integration for both lawyers and clients. First 1,000 active clients. Close Series A.</div>
+        <div class="tl-chips">
+          <span class="tl-chip">F03 — Client acquisition engine</span><span class="tl-chip">F14 — Bar exam prep</span>
+          <span class="tl-chip">F15 — Job placement</span><span class="tl-chip">F19 — Mobile app</span>
+          <span class="tl-chip">F18 — WhatsApp integration</span>
+        </div>
+      </div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-dot-wrap"><div class="tl-dot" style="background:var(--cr2);border-color:var(--cr3);color:var(--ink4)">5</div></div>
+      <div class="tl-content">
+        <div class="tl-phase" style="color:var(--ink4)">Months 13–24 — Enterprise + West Africa</div>
+        <div class="tl-title">API, enterprise product, Ghana and Senegal markets</div>
+        <div class="tl-desc">Open the platform to enterprise clients and API customers. Launch white-label for 3 large law firms. Expand to Ghana and begin Senegal preparation. Add pleadings generator and regulatory alerts. Grow to 5,000 active lawyers across West Africa.</div>
+        <div class="tl-chips">
+          <span class="tl-chip">F20 — Enterprise & API</span><span class="tl-chip">F21 — Internationalisation</span>
+          <span class="tl-chip">F02 — Pleadings generator</span><span class="tl-chip">F02 — Regulatory alerts</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- METRICS -->
+<div class="prd-section section-anchor" id="metrics">
+  <div class="section-header">
+    <div class="section-num">—</div>
+    <div>
+      <h2 class="section-title">Success <em>metrics</em></h2>
+      <p class="section-desc">The numbers that matter. If these move, everything else follows.</p>
+    </div>
+  </div>
+  <div class="metrics-row">
+    <div class="metric-card">
+      <div class="metric-val">500<span>+</span></div>
+      <div class="metric-label">Active verified lawyers</div>
+      <div class="metric-sub">Target by month 6</div>
+    </div>
+    <div class="metric-card">
+      <div class="metric-val">5K<span>+</span></div>
+      <div class="metric-label">Paying clients</div>
+      <div class="metric-sub">Target by month 12</div>
+    </div>
+    <div class="metric-card">
+      <div class="metric-val">200<span>+</span></div>
+      <div class="metric-label">Academy students enrolled</div>
+      <div class="metric-sub">Target by month 9</div>
+    </div>
+    <div class="metric-card">
+      <div class="metric-val">₦500M<span>+</span></div>
+      <div class="metric-label">GMV transacted</div>
+      <div class="metric-sub">Target by month 12</div>
+    </div>
+  </div>
+  <table class="spec-table">
+    <thead><tr><th>Category</th><th>Metric</th><th>Year 1 Target</th><th>Why it matters</th></tr></thead>
+    <tbody>
+      <tr><td class="td-label">Marketplace</td><td>Lawyer-client match rate</td><td>75%+ of requests matched in 24hrs</td><td>Proves the matching engine works and platform has sufficient lawyer supply</td></tr>
+      <tr><td class="td-label">Trust</td><td>Escrow dispute rate</td><td>Under 3% of completed matters</td><td>Proves the delivery quality and trust infrastructure are working</td></tr>
+      <tr><td class="td-label">AI</td><td>AI workspace daily active use</td><td>60%+ of Pro lawyers use AI daily</td><td>Proves the workspace creates lock-in, not just sign-ups</td></tr>
+      <tr><td class="td-label">Retention</td><td>Client repeat rate</td><td>35%+ return for a second matter within 6 months</td><td>The best indicator of genuine trust and product-market fit</td></tr>
+      <tr><td class="td-label">Academy</td><td>Clinic work completion rate</td><td>80%+ of assigned tasks completed on time</td><td>Proves students are reliable and the supervision model works</td></tr>
+      <tr><td class="td-label">Revenue</td><td>Take rate (commission)</td><td>10–12% of GMV</td><td>Unit economics viability — at 10% take rate on ₦500M GMV = ₦50M revenue</td></tr>
+      <tr><td class="td-label">NPS</td><td>Lawyer NPS</td><td>50+</td><td>Lawyers who love the product refer other lawyers — the primary acquisition channel</td></tr>
+      <tr><td class="td-label">NPS</td><td>Client NPS</td><td>55+</td><td>Legal services NPS average in Nigeria is sub-20 — 55+ is a massive trust signal</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<!-- RISKS -->
+<div class="prd-section section-anchor" id="risks">
+  <div class="section-header">
+    <div class="section-num">—</div>
+    <div>
+      <h2 class="section-title">Risks & <em>mitigations</em></h2>
+      <p class="section-desc">Every risk is known. The question is whether we've thought through it harder than the problem will.</p>
+    </div>
+  </div>
+  <div style="background:#fff;border:1px solid var(--cr3);border-radius:var(--r16);overflow:hidden">
+    <div style="display:grid;grid-template-columns:1fr 80px 80px 1fr;gap:0;padding:12px 16px;background:var(--cr2);border-bottom:1px solid var(--cr3)">
+      <div style="font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.07em;color:var(--ink4)">Risk</div>
+      <div style="font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.07em;color:var(--ink4);text-align:center">Likelihood</div>
+      <div style="font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.07em;color:var(--ink4);text-align:center">Impact</div>
+      <div style="font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.07em;color:var(--ink4)">Mitigation</div>
+    </div>
+    <div class="risk-row">
+      <div><div class="risk-name">NBA regulatory pushback</div><div class="risk-desc">Nigerian Bar Association views platform as competing with lawyers or enabling unauthorised legal practice</div></div>
+      <div style="text-align:center"><span class="risk-badge risk-m">Medium</span></div>
+      <div style="text-align:center"><span class="risk-badge risk-h">High</span></div>
+      <div class="risk-mit">Proactively engage NBA from day one. Position as infrastructure for lawyers, not a replacement. Appoint a senior NBA figure to advisory board. Share revenue data showing lawyer income growth. Draft NBA partnership MOU before launch.</div>
+    </div>
+    <div class="risk-row">
+      <div><div class="risk-name">AI hallucination in legal output</div><div class="risk-desc">AI produces incorrect legal content that reaches a client, causing harm and reputational damage</div></div>
+      <div style="text-align:center"><span class="risk-badge risk-m">Medium</span></div>
+      <div style="text-align:center"><span class="risk-badge risk-h">High</span></div>
+      <div class="risk-mit">Mandatory human lawyer review before any AI output reaches a client. Citation verification pipeline. Clear disclaimers on all AI outputs. Confidence scoring with hard thresholds for auto-flagging. Lawyer feedback loop for model improvement.</div>
+    </div>
+    <div class="risk-row">
+      <div><div class="risk-name">Escrow fraud / payment abuse</div><div class="risk-desc">Bad actors create fake matters, fund escrow, and attempt to extract funds through collusion</div></div>
+      <div style="text-align:center"><span class="risk-badge risk-l">Low</span></div>
+      <div style="text-align:center"><span class="risk-badge risk-h">High</span></div>
+      <div class="risk-mit">KYC for all parties. Transaction velocity monitoring. Minimum matter age before release. Fraud detection AI on payment patterns. Human review trigger for first 3 transactions by any new lawyer. Partnership with Paystack fraud intelligence team.</div>
+    </div>
+    <div class="risk-row">
+      <div><div class="risk-name">Lawyer supply shortage</div><div class="risk-desc">Insufficient verified lawyers to meet client demand, destroying marketplace credibility in first 90 days</div></div>
+      <div style="text-align:center"><span class="risk-badge risk-m">Medium</span></div>
+      <div style="text-align:center"><span class="risk-badge risk-m">Medium</span></div>
+      <div class="risk-mit">Pre-launch lawyer recruitment: sign 100 verified lawyers before accepting first client. Lawyer ambassador programme with founding member benefits. Partner with 3 Lagos law school alumni networks. Direct outreach to NBA Young Lawyers Committee.</div>
+    </div>
+    <div class="risk-row">
+      <div><div class="risk-name">Low-bandwidth infrastructure failure</div><div class="risk-desc">Platform becomes unusable on typical Nigerian mobile connections, destroying adoption</div></div>
+      <div style="text-align:center"><span class="risk-badge risk-m">Medium</span></div>
+      <div style="text-align:center"><span class="risk-badge risk-m">Medium</span></div>
+      <div class="risk-mit">Performance budget enforced from day one. AWS Lagos region (af-south-1). CDN for all static assets. API response time target under 800ms on 3G. Offline-first mobile architecture. USSD fallback for critical payment actions.</div>
+    </div>
+    <div class="risk-row">
+      <div><div class="risk-name">NDPR / data compliance failure</div><div class="risk-desc">Platform mishandles personal data, triggering NITDA enforcement and reputational damage</div></div>
+      <div style="text-align:center"><span class="risk-badge risk-l">Low</span></div>
+      <div style="text-align:center"><span class="risk-badge risk-h">High</span></div>
+      <div class="risk-mit">NDPR Data Protection Officer appointed before launch. Privacy by design in all data flows. No biometric storage. Data Processing Agreements with all third parties. Annual NDPR compliance audit. NITDA registration completed in month 1.</div>
+    </div>
+  </div>
+</div>
+
+<!-- TECH STACK -->
+<div class="prd-section section-anchor" id="tech-stack">
+  <div class="section-header">
+    <div class="section-num">—</div>
+    <div>
+      <h2 class="section-title">Recommended <em>tech stack</em></h2>
+      <p class="section-desc">Chosen for speed to market, Nigerian infrastructure realities, team talent availability, and long-term scalability.</p>
+    </div>
+  </div>
+  <div class="terminal">
+    <div class="terminal-bar">
+      <div class="t-dot" style="background:#E24B4A"></div>
+      <div class="t-dot" style="background:#EF9F27"></div>
+      <div class="t-dot" style="background:#639922"></div>
+      <div class="terminal-label-text">tech-stack.json — LegalErrand v1.0</div>
+    </div>
+    <div class="terminal-body">
+<span class="t-comment">// Frontend</span>
+<br><span class="t-key">"web"</span>: <span class="t-val">"Next.js 14"</span>, <span class="t-dim">// SSR for SEO on lawyer profiles, fast routing</span>
+<br><span class="t-key">"mobile"</span>: <span class="t-val">"React Native + Expo"</span>, <span class="t-dim">// iOS + Android from one codebase</span>
+<br><span class="t-key">"styling"</span>: <span class="t-val">"Tailwind CSS + Radix UI"</span>,
+<br><br><span class="t-comment">// Backend</span>
+<br><span class="t-key">"api"</span>: <span class="t-val">"Node.js + Express"</span>, <span class="t-dim">// Fast, widely understood in Lagos dev community</span>
+<br><span class="t-key">"database"</span>: <span class="t-val">"PostgreSQL (Supabase)"</span>, <span class="t-dim">// Relational for legal data integrity, RLS for access control</span>
+<br><span class="t-key">"cache"</span>: <span class="t-val">"Redis"</span>, <span class="t-dim">// Session management, rate limiting, real-time features</span>
+<br><span class="t-key">"storage"</span>: <span class="t-val">"AWS S3 (af-south-1)"</span>, <span class="t-dim">// Lagos region — low latency, NDPR compliant data residency</span>
+<br><br><span class="t-comment">// AI</span>
+<br><span class="t-key">"foundation_model"</span>: <span class="t-val">"Anthropic Claude API"</span>, <span class="t-dim">// Legal reasoning quality, low hallucination</span>
+<br><span class="t-key">"embeddings"</span>: <span class="t-val">"OpenAI text-embedding-3-small"</span>,
+<br><span class="t-key">"vector_db"</span>: <span class="t-val">"Pinecone"</span>, <span class="t-dim">// RAG pipeline — Nigerian legal corpus</span>
+<br><span class="t-key">"fine_tuning"</span>: <span class="t-val">"AWS SageMaker"</span>,
+<br><br><span class="t-comment">// Payments & Finance</span>
+<br><span class="t-key">"primary_payments"</span>: <span class="t-val">"Paystack"</span>, <span class="t-dim">// Best-in-class for Nigeria, card + bank + USSD</span>
+<br><span class="t-key">"cross_border"</span>: <span class="t-val">"Flutterwave"</span>,
+<br><span class="t-key">"escrow"</span>: <span class="t-val">"Custom (Paystack split payments + ledger)"</span>,
+<br><br><span class="t-comment">// Infrastructure</span>
+<br><span class="t-key">"hosting"</span>: <span class="t-val">"AWS (af-south-1 primary, eu-west-1 DR)"</span>,
+<br><span class="t-key">"cdn"</span>: <span class="t-val">"Cloudflare"</span>,
+<br><span class="t-key">"auth"</span>: <span class="t-val">"Supabase Auth"</span>, <span class="t-dim">// With custom BVN/NIN verification layer</span>
+<br><span class="t-key">"monitoring"</span>: <span class="t-val">"Sentry + Datadog"</span>,
+<br><span class="t-key">"ci_cd"</span>: <span class="t-val">"GitHub Actions → Vercel (web) + EAS (mobile)"</span>
+    </div>
+  </div>
+  <div class="callout callout-green" style="margin-top:20px">
+    <div class="callout-title">Engineering team structure (MVP)</div>
+    <div class="callout-body">1 CTO, 2 full-stack engineers (senior), 1 mobile engineer (React Native), 1 AI/ML engineer (LLM fine-tuning + RAG), 1 DevOps/infra engineer. Total: 6 engineers. This team can ship v1.0 in 90 days and v1.5 in 6 months with the right execution discipline. Lagos-based team preferred for timezone alignment and market understanding.</div>
+  </div>
+</div>
+
+</main>
+</div>
+
+<!-- EXPORT BAR -->
+<div class="export-bar">
+  <button class="export-btn secondary" onclick="window.print()">Print / PDF</button>
+  <button class="export-btn primary" onclick="alert('Share link copied to clipboard.')">Share PRD</button>
+</div>
+
+<script>
+const items = document.querySelectorAll('.sidebar-item');
+const sections = document.querySelectorAll('.section-anchor');
+
+function updateActive(){
+  let current='';
+  sections.forEach(s=>{
+    const r=s.getBoundingClientRect();
+    if(r.top<=100) current=s.id;
+  });
+  items.forEach(i=>{
+    i.classList.toggle('active', i.getAttribute('href')==='#'+current);
+  });
+}
+
+window.addEventListener('scroll',updateActive,{passive:true});
+updateActive();
+
+items.forEach(item=>{
+  item.addEventListener('click',function(e){
+    items.forEach(i=>i.classList.remove('active'));
+    this.classList.add('active');
+  });
+});
+</script>
+</body>
+</html>

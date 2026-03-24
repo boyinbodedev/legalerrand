@@ -1,0 +1,1934 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LegalErrand PRD — Part 2: Financial Model, GTM & Deep Specs</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400;1,600&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --g950:#0a1a0f;--g900:#0d2414;--g800:#122d1a;--g700:#1a4226;--g600:#1f5230;
+  --g500:#276640;--g400:#3a8a58;--g300:#5dac7a;--g200:#9fd4b4;--g100:#d4eddf;--g50:#edf7f1;
+  --au900:#3d2600;--au800:#6b4200;--au700:#8f5a00;--au600:#b37200;--au500:#cc8800;
+  --au400:#e6a020;--au300:#f5bc50;--au200:#fad68a;--au100:#fceec7;--au50:#fef9ed;
+  --cr:#faf8f3;--cr2:#f3f0e8;--cr3:#e8e4d8;
+  --ink:#0f1a13;--ink2:#2a3d2f;--ink3:#4a6050;--ink4:#7a9480;--ink5:#b0c4b8;
+  --fd:'Playfair Display',Georgia,serif;
+  --fb:'DM Sans',system-ui,sans-serif;
+  --fm:'DM Mono','Courier New',monospace;
+  --r4:4px;--r8:8px;--r12:12px;--r16:16px;--r24:24px;--rF:9999px;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:var(--fb);background:var(--cr);color:var(--ink);line-height:1.6;overflow-x:hidden}
+@keyframes fadeUp{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.4}}
+@keyframes countUp{from{opacity:0}to{opacity:1}}
+
+/* ── TOP NAV ── */
+.topnav{position:fixed;top:0;left:0;right:0;z-index:200;height:60px;display:flex;align-items:center;justify-content:space-between;padding:0 40px;background:rgba(250,248,243,0.95);backdrop-filter:blur(16px);border-bottom:1px solid var(--cr3)}
+.topnav-logo{font-family:var(--fd);font-size:20px;font-weight:700;color:var(--g800);letter-spacing:-.02em;text-decoration:none}
+.topnav-logo span{color:var(--au500)}
+.topnav-part{font-size:12px;color:var(--ink4)}
+.topnav-badge{display:inline-flex;align-items:center;gap:6px;background:var(--au50);border:1px solid var(--au200);padding:4px 12px;border-radius:var(--rF);font-size:11px;font-weight:600;color:var(--au700)}
+.au-dot{width:5px;height:5px;border-radius:50%;background:var(--au400);animation:pulse 2s infinite}
+
+/* ── SIDEBAR ── */
+.layout{display:flex;min-height:100vh;padding-top:60px}
+.sidebar{width:260px;flex-shrink:0;background:var(--g950);position:fixed;top:60px;left:0;bottom:0;overflow-y:auto;padding:24px 0 40px;scrollbar-width:thin;scrollbar-color:rgba(255,255,255,.1) transparent}
+.sidebar::-webkit-scrollbar{width:4px}
+.sidebar::-webkit-scrollbar-thumb{background:rgba(255,255,255,.08);border-radius:2px}
+.sb-section{padding:0 14px;margin-bottom:22px}
+.sb-label{font-size:9px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:rgba(255,255,255,.2);padding:0 8px;margin-bottom:8px}
+.sb-item{display:flex;align-items:center;gap:10px;padding:8px 10px;border-radius:var(--r8);font-size:12px;color:rgba(255,255,255,.5);cursor:pointer;transition:all .15s;text-decoration:none;border:1px solid transparent}
+.sb-item:hover{background:rgba(255,255,255,.06);color:rgba(255,255,255,.85)}
+.sb-item.active{background:rgba(230,160,32,.1);border-color:rgba(230,160,32,.2);color:var(--au200);font-weight:500}
+.sb-dot{width:5px;height:5px;border-radius:50%;flex-shrink:0;background:rgba(255,255,255,.15)}
+.sb-item.active .sb-dot{background:var(--au300)}
+.sb-badge{margin-left:auto;font-size:10px;font-weight:600;background:rgba(255,255,255,.07);padding:2px 7px;border-radius:var(--rF);color:rgba(255,255,255,.3)}
+.sb-item.active .sb-badge{background:rgba(230,160,32,.18);color:var(--au200)}
+
+/* ── MAIN ── */
+.main{margin-left:260px;flex:1;padding:48px 56px 100px;max-width:calc(100% - 260px)}
+
+/* ── COVER ── */
+.cover2{background:var(--au800);border-radius:var(--r24);padding:56px;margin-bottom:64px;position:relative;overflow:hidden}
+.cover2::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse 60% 80% at 80% 30%,rgba(245,188,80,.08) 0%,transparent 70%),radial-gradient(ellipse 40% 50% at 10% 80%,rgba(93,172,122,.06) 0%,transparent 70%);pointer-events:none}
+.cover2::after{content:'';position:absolute;top:0;right:0;width:50%;height:100%;background-image:repeating-linear-gradient(0deg,transparent,transparent 39px,rgba(245,188,80,.04) 40px),repeating-linear-gradient(90deg,transparent,transparent 39px,rgba(245,188,80,.04) 40px);pointer-events:none}
+.c2inner{position:relative;z-index:2}
+.c2tag{display:inline-flex;align-items:center;gap:8px;background:rgba(255,255,255,.08);border:1px solid rgba(245,188,80,.2);padding:5px 14px;border-radius:var(--rF);font-size:11px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--au200);margin-bottom:20px}
+.c2title{font-family:var(--fd);font-size:clamp(34px,4vw,52px);font-weight:700;line-height:1.1;letter-spacing:-.03em;color:#fff;margin-bottom:10px}
+.c2title span{color:var(--au300)}
+.c2sub{font-family:var(--fd);font-style:italic;font-size:18px;color:rgba(255,255,255,.4);margin-bottom:24px}
+.c2meta{display:flex;gap:32px;flex-wrap:wrap}
+.c2meta-item{font-size:13px;color:rgba(255,255,255,.35)}
+.c2meta-item strong{color:rgba(255,255,255,.7);font-weight:500}
+.c2stats{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:40px}
+.c2stat{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.08);border-radius:var(--r12);padding:16px}
+.c2stat-num{font-family:var(--fd);font-size:28px;font-weight:700;color:#fff;letter-spacing:-.02em;margin-bottom:4px}
+.c2stat-num span{color:var(--au300)}
+.c2stat-label{font-size:12px;color:rgba(255,255,255,.35)}
+
+/* ── SECTION ── */
+.prd-section{margin-bottom:72px}
+.s-anchor{scroll-margin-top:80px}
+.s-header{display:flex;align-items:flex-start;gap:20px;padding-bottom:24px;border-bottom:1px solid var(--cr3);margin-bottom:36px}
+.s-num{font-family:var(--fd);font-size:13px;font-weight:700;color:var(--au600);letter-spacing:.02em;flex-shrink:0;padding-top:6px}
+.s-title{font-family:var(--fd);font-size:clamp(26px,3vw,36px);font-weight:700;line-height:1.15;letter-spacing:-.025em;color:var(--g900)}
+.s-title em{font-style:italic;color:var(--au600)}
+.s-desc{font-size:15px;color:var(--ink3);line-height:1.75;max-width:700px;margin-top:10px}
+
+/* ── GRID ── */
+.g2{display:grid;grid-template-columns:repeat(2,1fr);gap:20px;margin-bottom:24px}
+.g3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-bottom:24px}
+.g4{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:24px}
+
+/* ── CARDS ── */
+.card{background:#fff;border:1px solid var(--cr3);border-radius:var(--r16);padding:28px;transition:all .2s}
+.card:hover{border-color:var(--g200);box-shadow:0 8px 32px rgba(10,26,15,.07);transform:translateY(-2px)}
+.card.dark{background:var(--g900);border-color:var(--g700)}
+.card.gold{background:var(--au50);border-color:var(--au200)}
+.card.surface{background:var(--cr2);border-color:var(--cr3)}
+.card-icon{width:44px;height:44px;border-radius:var(--r12);display:flex;align-items:center;justify-content:center;margin-bottom:16px}
+.card-icon svg{width:22px;height:22px}
+.ci-g{background:var(--g50);color:var(--g600)}
+.ci-au{background:var(--au100);color:var(--au700)}
+.ci-t{background:#e1f5ee;color:#085041}
+.ci-d{background:rgba(255,255,255,.08);color:var(--g200)}
+.card-tag{display:inline-block;font-size:10px;font-weight:600;letter-spacing:.05em;text-transform:uppercase;padding:2px 8px;border-radius:var(--rF);margin-bottom:8px}
+.tag-g{background:var(--g50);color:var(--g700)}
+.tag-au{background:var(--au100);color:var(--au700)}
+.tag-d{background:rgba(127,119,221,.12);color:#534AB7}
+.tag-r{background:#fce8e8;color:#a32d2d}
+.tag-b{background:#e6f1fb;color:#0c447c}
+.card-title{font-size:15px;font-weight:600;color:var(--g900);margin-bottom:8px}
+.card.dark .card-title{color:#fff}
+.card.gold .card-title{color:var(--au800)}
+.card-body{font-size:13px;color:var(--ink3);line-height:1.7;margin-bottom:14px}
+.card.dark .card-body{color:rgba(255,255,255,.5)}
+.card.gold .card-body{color:var(--au800)}
+.bullets{list-style:none;display:flex;flex-direction:column;gap:7px}
+.bullet{display:flex;gap:8px;font-size:12px;color:var(--ink3);align-items:flex-start;line-height:1.5}
+.card.dark .bullet{color:rgba(255,255,255,.45)}
+.bdot{width:4px;height:4px;border-radius:50%;background:var(--g400);flex-shrink:0;margin-top:6px}
+.card.dark .bdot{background:var(--g300)}
+.card.gold .bdot{background:var(--au500)}
+
+/* ── FINANCIAL TABLES ── */
+.fin-table{width:100%;border-collapse:collapse;font-size:13px;margin-bottom:24px}
+.fin-table th{text-align:left;font-size:11px;font-weight:600;letter-spacing:.07em;text-transform:uppercase;color:var(--ink4);padding:10px 14px;border-bottom:2px solid var(--cr3);background:var(--cr2)}
+.fin-table th:first-child{border-radius:var(--r8) 0 0 0}
+.fin-table th:last-child{border-radius:0 var(--r8) 0 0}
+.fin-table td{padding:12px 14px;border-bottom:1px solid var(--cr3);color:var(--ink2);vertical-align:top;line-height:1.5}
+.fin-table tr:hover td{background:var(--cr2)}
+.fin-table tr:last-child td{border-bottom:none}
+.fin-table .td-l{font-weight:600;color:var(--g700)}
+.fin-table .td-num{font-family:var(--fm);font-size:12px;text-align:right}
+.fin-table .td-pos{color:var(--g600);font-weight:600;font-family:var(--fm);font-size:12px;text-align:right}
+.fin-table .td-neg{color:#a32d2d;font-weight:500;font-family:var(--fm);font-size:12px;text-align:right}
+.fin-table .td-total{font-weight:700;font-size:14px;background:var(--g50)!important}
+.fin-table .td-total td{font-weight:700;color:var(--g800)}
+
+/* ── REVENUE STREAM CARDS ── */
+.rev-card{background:#fff;border:1px solid var(--cr3);border-radius:var(--r12);padding:20px;border-left:3px solid}
+.rev-card.rc1{border-left-color:var(--g400)}
+.rev-card.rc2{border-left-color:var(--au400)}
+.rev-card.rc3{border-left-color:var(--g300)}
+.rev-card.rc4{border-left-color:#7F77DD}
+.rev-card.rc5{border-left-color:#D4537E}
+.rev-title{font-size:14px;font-weight:600;color:var(--g900);margin-bottom:6px}
+.rev-desc{font-size:12px;color:var(--ink3);line-height:1.6;margin-bottom:10px}
+.rev-meta{display:flex;gap:12px;flex-wrap:wrap}
+.rev-chip{font-size:11px;padding:3px 10px;border-radius:var(--rF);background:var(--cr2);color:var(--ink3);border:1px solid var(--cr3)}
+
+/* ── COMPETITOR MATRIX ── */
+.comp-table{width:100%;border-collapse:collapse;font-size:12px;margin-bottom:24px}
+.comp-table th{padding:10px 14px;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;border-bottom:2px solid var(--cr3);background:var(--g900);color:rgba(255,255,255,.5)}
+.comp-table th:first-child{border-radius:var(--r8) 0 0 0;color:#fff}
+.comp-table th:last-child{border-radius:0 var(--r8) 0 0}
+.comp-table td{padding:12px 14px;border-bottom:1px solid var(--cr3);vertical-align:middle}
+.comp-table tr:hover td{background:var(--cr2)}
+.comp-table tr:last-child td{border-bottom:none}
+.comp-name{font-weight:600;font-size:13px;color:var(--ink)}
+.comp-region{font-size:11px;color:var(--ink4);margin-top:2px}
+.check-y{color:var(--g500);font-size:14px;font-weight:700}
+.check-n{color:#c0c0c0;font-size:14px}
+.check-p{color:var(--au500);font-size:14px}
+.check-le{background:var(--g900);color:var(--au300);font-size:11px;font-weight:700;padding:2px 8px;border-radius:var(--rF)}
+
+/* ── GTM CARDS ── */
+.gtm-phase{background:#fff;border:1px solid var(--cr3);border-radius:var(--r16);padding:28px;margin-bottom:16px;position:relative;overflow:hidden}
+.gtm-phase::before{content:'';position:absolute;top:0;left:0;right:0;height:3px}
+.gtm-p1::before{background:var(--g400)}
+.gtm-p2::before{background:var(--au400)}
+.gtm-p3::before{background:var(--g300)}
+.gtm-p4::before{background:#7F77DD}
+.gtm-header{display:flex;align-items:flex-start;gap:16px;margin-bottom:16px}
+.gtm-num{width:40px;height:40px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:700;flex-shrink:0;border:2px solid}
+.gn1{background:var(--g50);border-color:var(--g300);color:var(--g700)}
+.gn2{background:var(--au50);border-color:var(--au300);color:var(--au700)}
+.gn3{background:var(--g50);border-color:var(--g200);color:var(--g600)}
+.gn4{background:#EEEDFE;border-color:#AFA9EC;color:#534AB7}
+.gtm-meta{flex:1}
+.gtm-timeframe{font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.07em;color:var(--ink4);margin-bottom:4px}
+.gtm-title{font-size:18px;font-weight:600;color:var(--g900);margin-bottom:6px}
+.gtm-target{font-size:13px;color:var(--ink3)}
+.gtm-body{font-size:13px;color:var(--ink3);line-height:1.7;margin-bottom:16px}
+.gtm-tactics{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+.gtm-tactic{background:var(--cr);border:1px solid var(--cr3);border-radius:var(--r8);padding:12px}
+.gtm-tactic-title{font-size:12px;font-weight:600;color:var(--g800);margin-bottom:4px}
+.gtm-tactic-body{font-size:11px;color:var(--ink4);line-height:1.5}
+
+/* ── ORG CHART ── */
+.org-level{display:flex;justify-content:center;gap:16px;margin-bottom:8px;flex-wrap:wrap}
+.org-card{background:#fff;border:1px solid var(--cr3);border-radius:var(--r12);padding:14px 18px;text-align:center;min-width:140px;transition:all .2s}
+.org-card:hover{border-color:var(--g200);transform:translateY(-2px)}
+.org-card.ceo{background:var(--g900);border-color:var(--g700)}
+.org-card.vp{background:var(--cr2)}
+.org-role{font-size:12px;font-weight:600;color:var(--g900);margin-bottom:2px}
+.org-card.ceo .org-role{color:#fff}
+.org-desc{font-size:10px;color:var(--ink4)}
+.org-card.ceo .org-desc{color:rgba(255,255,255,.4)}
+.org-connector{display:flex;justify-content:center;margin:4px 0}
+.org-line{width:1px;height:16px;background:var(--cr3)}
+
+/* ── COMPLIANCE CARDS ── */
+.compliance-item{display:flex;gap:16px;padding:16px;background:#fff;border:1px solid var(--cr3);border-radius:var(--r12);margin-bottom:10px;align-items:flex-start}
+.ci-status{width:32px;height:32px;border-radius:50%;display:flex;align-items:center;justify-content:center;flex-shrink:0;font-size:14px;font-weight:700}
+.ci-req{background:var(--g50);color:var(--g700)}
+.ci-warn{background:var(--au100);color:var(--au700)}
+.ci-info{background:#e6f1fb;color:#0c447c}
+.ci-content{flex:1}
+.ci-label{font-size:12px;font-weight:600;color:var(--ink);margin-bottom:3px}
+.ci-body{font-size:12px;color:var(--ink3);line-height:1.5}
+.ci-tags{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}
+
+/* ── DATA SCHEMA VISUAL ── */
+.schema-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-bottom:24px}
+.schema-entity{background:#fff;border:1px solid var(--cr3);border-radius:var(--r12);overflow:hidden}
+.schema-header{background:var(--g900);padding:10px 14px;display:flex;align-items:center;justify-content:space-between}
+.schema-entity-name{font-size:12px;font-weight:700;color:#fff;font-family:var(--fm)}
+.schema-entity-tag{font-size:10px;color:rgba(255,255,255,.35);font-family:var(--fm)}
+.schema-fields{padding:8px 0}
+.schema-field{display:flex;align-items:center;gap:8px;padding:5px 14px;font-family:var(--fm);font-size:11px;border-bottom:1px solid var(--cr3)}
+.schema-field:last-child{border-bottom:none}
+.sf-name{color:var(--ink2);flex:1}
+.sf-type{color:var(--au600)}
+.sf-pk{background:var(--au100);color:var(--au700);font-size:9px;font-weight:700;padding:1px 5px;border-radius:3px}
+.sf-fk{background:#e6f1fb;color:#0c447c;font-size:9px;font-weight:700;padding:1px 5px;border-radius:3px}
+.sf-idx{background:var(--g50);color:var(--g700);font-size:9px;font-weight:700;padding:1px 5px;border-radius:3px}
+
+/* ── API ENDPOINT BLOCKS ── */
+.api-block{background:var(--g950);border:1px solid rgba(93,172,122,.15);border-radius:var(--r16);margin-bottom:16px;overflow:hidden}
+.api-header{background:rgba(255,255,255,.03);padding:12px 16px;border-bottom:1px solid rgba(255,255,255,.05);display:flex;align-items:center;gap:12px}
+.api-method{font-size:11px;font-weight:700;padding:3px 10px;border-radius:4px;font-family:var(--fm)}
+.m-get{background:rgba(99,153,34,.2);color:#97C459}
+.m-post{background:rgba(93,172,122,.2);color:var(--g200)}
+.m-put{background:rgba(230,160,32,.2);color:var(--au300)}
+.m-del{background:rgba(226,75,74,.2);color:#F09595}
+.api-path{font-family:var(--fm);font-size:13px;color:rgba(255,255,255,.85)}
+.api-desc{font-size:11px;color:rgba(255,255,255,.35);margin-left:auto}
+.api-body{padding:16px;font-family:var(--fm);font-size:11px;line-height:1.8}
+.a-key{color:var(--g300)}
+.a-val{color:var(--au300)}
+.a-str{color:rgba(255,255,255,.7)}
+.a-comment{color:rgba(255,255,255,.2)}
+.a-req{color:#F09595;font-size:10px;font-weight:600}
+.a-opt{color:rgba(255,255,255,.25);font-size:10px}
+
+/* ── CALLOUT ── */
+.callout{border-left:3px solid;border-radius:0 var(--r8) var(--r8) 0;padding:14px 18px;margin:16px 0}
+.co-g{border-color:var(--g400);background:var(--g50)}
+.co-au{border-color:var(--au400);background:var(--au50)}
+.co-r{border-color:#E24B4A;background:#FCEBEB}
+.co-b{border-color:#378ADD;background:#E6F1FB}
+.co-title{font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;margin-bottom:4px}
+.co-g .co-title{color:var(--g600)}
+.co-au .co-title{color:var(--au600)}
+.co-r .co-title{color:#A32D2D}
+.co-b .co-title{color:#185FA5}
+.co-body{font-size:13px;line-height:1.6}
+.co-g .co-body{color:var(--g800)}
+.co-au .co-body{color:var(--au800)}
+.co-r .co-body{color:#501313}
+.co-b .co-body{color:#042C53}
+
+/* ── TERMINAL ── */
+.terminal{background:var(--g950);border:1px solid rgba(93,172,122,.2);border-radius:var(--r16);overflow:hidden;margin-bottom:20px}
+.term-bar{display:flex;align-items:center;gap:8px;padding:10px 16px;border-bottom:1px solid rgba(255,255,255,.05);background:rgba(255,255,255,.02)}
+.t-dot{width:10px;height:10px;border-radius:50%}
+.term-lbl{font-size:11px;color:rgba(255,255,255,.25);font-family:var(--fm);margin-left:4px}
+.term-body{padding:20px;font-family:var(--fm);font-size:12px;line-height:1.75}
+.t-k{color:var(--g300)}.t-v{color:var(--au300)}.t-s{color:rgba(255,255,255,.7)}.t-c{color:rgba(255,255,255,.2)}.t-d{color:rgba(255,255,255,.25)}.t-p{color:rgba(255,255,255,.4)}
+
+/* ── DIVIDERS ── */
+.divider{border:none;border-top:1px solid var(--cr3);margin:40px 0}
+.divider-heavy{border-top-width:2px;border-color:var(--g900)}
+.section-flag{font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;margin-bottom:16px}
+
+/* ── UNIT ECON ── */
+.ue-block{background:var(--g900);border-radius:var(--r16);padding:32px;margin-bottom:24px;position:relative;overflow:hidden}
+.ue-block::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse 60% 80% at 70% 30%,rgba(93,172,122,.07) 0%,transparent 70%)}
+.ue-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;position:relative;z-index:2}
+.ue-item{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.07);border-radius:var(--r12);padding:20px}
+.ue-label{font-size:11px;color:rgba(255,255,255,.35);margin-bottom:6px;text-transform:uppercase;letter-spacing:.06em;font-weight:600}
+.ue-val{font-family:var(--fd);font-size:28px;font-weight:700;color:#fff;letter-spacing:-.02em;margin-bottom:4px}
+.ue-val.green{color:var(--g300)}
+.ue-val.gold{color:var(--au300)}
+.ue-val.red{color:#F09595}
+.ue-note{font-size:11px;color:rgba(255,255,255,.3);line-height:1.5}
+
+/* ── INVESTOR SECTION ── */
+.inv-card{background:var(--g900);border:1px solid var(--g700);border-radius:var(--r16);padding:32px;position:relative;overflow:hidden}
+.inv-card::after{content:'\201C';position:absolute;top:-10px;left:24px;font-family:var(--fd);font-size:120px;color:rgba(255,255,255,.03);line-height:1}
+.inv-quote{font-family:var(--fd);font-size:22px;font-weight:600;font-style:italic;color:#fff;line-height:1.4;margin-bottom:12px;position:relative;z-index:2}
+.inv-quote span{color:var(--au300)}
+.inv-attr{font-size:13px;color:rgba(255,255,255,.4);position:relative;z-index:2}
+
+/* ── RAISE TABLE ── */
+.raise-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-bottom:24px}
+.raise-card{background:#fff;border:1px solid var(--cr3);border-radius:var(--r16);padding:28px}
+.raise-title{font-family:var(--fd);font-size:20px;font-weight:700;color:var(--g900);margin-bottom:6px}
+.raise-amt{font-family:var(--fd);font-size:36px;font-weight:700;color:var(--g700);letter-spacing:-.02em;margin-bottom:4px}
+.raise-amt span{color:var(--au500)}
+.raise-use{margin-top:16px}
+.raise-use-title{font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.07em;color:var(--ink4);margin-bottom:10px}
+.use-bar{display:flex;align-items:center;gap:10px;margin-bottom:8px}
+.use-label{font-size:12px;color:var(--ink2);width:140px;flex-shrink:0}
+.use-track{flex:1;height:6px;background:var(--cr3);border-radius:3px;overflow:hidden}
+.use-fill{height:100%;border-radius:3px}
+.use-pct{font-size:11px;font-weight:600;color:var(--ink4);width:32px;text-align:right}
+
+/* ── DESIGN SYSTEM ── */
+.ds-swatch-row{display:flex;gap:6px;margin-bottom:12px}
+.ds-swatch{height:48px;border-radius:var(--r8);flex:1;position:relative;cursor:pointer;transition:transform .2s}
+.ds-swatch:hover{transform:scaleY(1.15)}
+.ds-swatch-label{position:absolute;bottom:4px;left:0;right:0;font-size:9px;text-align:center;font-weight:600;font-family:var(--fm)}
+.ds-type-row{background:#fff;border:1px solid var(--cr3);border-radius:var(--r12);padding:20px;margin-bottom:12px}
+.ds-type-sample{font-family:var(--fd);font-size:32px;font-weight:700;color:var(--g900);line-height:1.1;margin-bottom:4px}
+.ds-type-sample em{font-style:italic;color:var(--au600)}
+.ds-type-meta{font-size:11px;color:var(--ink4)}
+.ds-spacing{display:flex;align-items:flex-end;gap:8px;margin-bottom:16px}
+.ds-space-item{display:flex;flex-direction:column;align-items:center;gap:4px}
+.ds-space-block{background:var(--g200);border-radius:2px;width:20px}
+.ds-space-label{font-size:9px;color:var(--ink4);font-family:var(--fm)}
+.ds-comp{background:#fff;border:1px solid var(--cr3);border-radius:var(--r12);padding:16px;margin-bottom:10px}
+.ds-comp-label{font-size:10px;font-weight:600;text-transform:uppercase;letter-spacing:.07em;color:var(--ink4);margin-bottom:10px}
+.ds-btn-row{display:flex;gap:8px;flex-wrap:wrap}
+.ds-btn{display:inline-flex;align-items:center;gap:6px;padding:9px 18px;border-radius:var(--rF);font-size:13px;font-weight:500;font-family:var(--fb);cursor:pointer;border:none;transition:all .2s}
+.dsb-primary{background:var(--g700);color:#fff}
+.dsb-primary:hover{background:var(--g800)}
+.dsb-secondary{background:transparent;color:var(--ink2);border:1px solid var(--cr3)}
+.dsb-gold{background:var(--au500);color:var(--au900);font-weight:600}
+.dsb-danger{background:#FCEBEB;color:#A32D2D;border:1px solid #F7C1C1}
+.dsb-ghost{background:transparent;color:var(--g600);border:1px solid var(--g100)}
+.ds-input-row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.ds-input{height:40px;border-radius:var(--r8);border:1px solid var(--cr3);padding:0 12px;font-size:13px;font-family:var(--fb);color:var(--ink);background:#fff;outline:none;transition:border .15s}
+.ds-input:focus{border-color:var(--g400);box-shadow:0 0 0 3px rgba(58,138,88,.12)}
+.ds-badge-row{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}
+.ds-badge{font-size:11px;font-weight:600;padding:3px 10px;border-radius:var(--rF)}
+.db-g{background:var(--g50);color:var(--g700);border:1px solid var(--g100)}
+.db-au{background:var(--au100);color:var(--au700)}
+.db-r{background:#FCEBEB;color:#A32D2D}
+.db-b{background:#e6f1fb;color:#0c447c}
+.db-p{background:#EEEDFE;color:#3C3489}
+.db-gray{background:var(--cr2);color:var(--ink3);border:1px solid var(--cr3)}
+
+/* ── EXPORT ── */
+.export-bar{position:fixed;bottom:24px;right:24px;display:flex;gap:8px;z-index:300}
+.export-btn{display:flex;align-items:center;gap:6px;padding:10px 18px;border-radius:var(--rF);font-size:13px;font-weight:600;cursor:pointer;border:none;font-family:var(--fb);transition:all .2s}
+.eb-primary{background:var(--au600);color:#fff}
+.eb-primary:hover{background:var(--au700)}
+.eb-sec{background:#fff;color:var(--ink2);border:1px solid var(--cr3)}
+.eb-sec:hover{border-color:var(--ink5)}
+
+/* ── RESPONSIVE ── */
+@media(max-width:900px){
+  .sidebar{display:none}
+  .main{margin-left:0;padding:32px 20px 80px;max-width:100%}
+  .g2,.g3,.g4{grid-template-columns:1fr}
+  .c2stats{grid-template-columns:repeat(2,1fr)}
+  .ue-grid{grid-template-columns:1fr}
+  .schema-grid{grid-template-columns:1fr}
+  .raise-grid{grid-template-columns:1fr}
+  .gtm-tactics{grid-template-columns:1fr}
+}
+@media print{.sidebar,.topnav,.export-bar{display:none}.main{margin-left:0;padding:20px}}
+</style>
+</head>
+<body>
+
+<nav class="topnav">
+  <a href="#" class="topnav-logo">Legal<span>E</span>rrand</a>
+  <span class="topnav-part">PRD Part 2 — Financial Model, GTM, Design System & Deep Specs</span>
+  <div class="topnav-badge"><span class="au-dot"></span>Confidential · v1.0</div>
+</nav>
+
+<div class="layout">
+
+<!-- SIDEBAR -->
+<aside class="sidebar">
+  <div class="sb-section">
+    <div class="sb-label">Financial model</div>
+    <a href="#revenue" class="sb-item active"><span class="sb-dot"></span>Revenue streams<span class="sb-badge">R01</span></a>
+    <a href="#unit-econ" class="sb-item"><span class="sb-dot"></span>Unit economics<span class="sb-badge">R02</span></a>
+    <a href="#projections" class="sb-item"><span class="sb-dot"></span>5-year projections<span class="sb-badge">R03</span></a>
+    <a href="#raise" class="sb-item"><span class="sb-dot"></span>Fundraising strategy<span class="sb-badge">R04</span></a>
+  </div>
+  <div class="sb-section">
+    <div class="sb-label">Market & competition</div>
+    <a href="#market-size" class="sb-item"><span class="sb-dot"></span>Market sizing<span class="sb-badge">M01</span></a>
+    <a href="#competitive" class="sb-item"><span class="sb-dot"></span>Competitive matrix<span class="sb-badge">M02</span></a>
+    <a href="#moats" class="sb-item"><span class="sb-dot"></span>Defensibility<span class="sb-badge">M03</span></a>
+  </div>
+  <div class="sb-section">
+    <div class="sb-label">Go-to-market</div>
+    <a href="#gtm-strategy" class="sb-item"><span class="sb-dot"></span>GTM strategy<span class="sb-badge">G01</span></a>
+    <a href="#channels" class="sb-item"><span class="sb-dot"></span>Acquisition channels<span class="sb-badge">G02</span></a>
+    <a href="#partnerships" class="sb-item"><span class="sb-dot"></span>Strategic partnerships<span class="sb-badge">G03</span></a>
+    <a href="#pricing-strategy" class="sb-item"><span class="sb-dot"></span>Pricing psychology<span class="sb-badge">G04</span></a>
+  </div>
+  <div class="sb-section">
+    <div class="sb-label">Team & organisation</div>
+    <a href="#founders" class="sb-item"><span class="sb-dot"></span>Founding team<span class="sb-badge">T01</span></a>
+    <a href="#org-structure" class="sb-item"><span class="sb-dot"></span>Org structure<span class="sb-badge">T02</span></a>
+    <a href="#hiring" class="sb-item"><span class="sb-dot"></span>Hiring roadmap<span class="sb-badge">T03</span></a>
+    <a href="#culture" class="sb-item"><span class="sb-dot"></span>Culture & values<span class="sb-badge">T04</span></a>
+  </div>
+  <div class="sb-section">
+    <div class="sb-label">Legal & compliance</div>
+    <a href="#legal-structure" class="sb-item"><span class="sb-dot"></span>Corporate structure<span class="sb-badge">L01</span></a>
+    <a href="#compliance" class="sb-item"><span class="sb-dot"></span>Regulatory compliance<span class="sb-badge">L02</span></a>
+    <a href="#ip" class="sb-item"><span class="sb-dot"></span>IP strategy<span class="sb-badge">L03</span></a>
+  </div>
+  <div class="sb-section">
+    <div class="sb-label">Technical deep dives</div>
+    <a href="#data-arch" class="sb-item"><span class="sb-dot"></span>Data architecture<span class="sb-badge">D01</span></a>
+    <a href="#api-spec" class="sb-item"><span class="sb-dot"></span>API specification<span class="sb-badge">D02</span></a>
+    <a href="#security" class="sb-item"><span class="sb-dot"></span>Security framework<span class="sb-badge">D03</span></a>
+    <a href="#ai-ops" class="sb-item"><span class="sb-dot"></span>AI ops & MLOps<span class="sb-badge">D04</span></a>
+  </div>
+  <div class="sb-section">
+    <div class="sb-label">Design & UX</div>
+    <a href="#design-system" class="sb-item"><span class="sb-dot"></span>Design system<span class="sb-badge">X01</span></a>
+    <a href="#ux-principles" class="sb-item"><span class="sb-dot"></span>UX principles<span class="sb-badge">X02</span></a>
+    <a href="#accessibility" class="sb-item"><span class="sb-dot"></span>Accessibility<span class="sb-badge">X03</span></a>
+  </div>
+  <div class="sb-section">
+    <div class="sb-label">Investor narrative</div>
+    <a href="#pitch" class="sb-item"><span class="sb-dot"></span>Investor thesis<span class="sb-badge">I01</span></a>
+    <a href="#why-now" class="sb-item"><span class="sb-dot"></span>Why now<span class="sb-badge">I02</span></a>
+    <a href="#ask" class="sb-item"><span class="sb-dot"></span>The ask<span class="sb-badge">I03</span></a>
+  </div>
+</aside>
+
+<!-- MAIN -->
+<main class="main">
+
+<!-- COVER -->
+<div class="cover2" id="top">
+  <div class="c2inner">
+    <div class="c2tag"><span class="au-dot"></span>Part 2 of 2 — Financial Model, GTM & Deep Specs</div>
+    <h1 class="c2title">Building the<br><span>business model</span></h1>
+    <p class="c2sub">"The numbers that prove this is worth building."</p>
+    <div class="c2meta">
+      <div class="c2meta-item"><strong>Continues from:</strong> PRD Part 1 — Features & Architecture</div>
+      <div class="c2meta-item"><strong>Covers:</strong> Financial model · GTM · Org design · Compliance · Data arch · Design system</div>
+    </div>
+    <div class="c2stats">
+      <div class="c2stat"><div class="c2stat-num">7<span> sections</span></div><div class="c2stat-label">Financial to investor narrative</div></div>
+      <div class="c2stat"><div class="c2stat-num">₦50M<span>+</span></div><div class="c2stat-label">Year 1 revenue target</div></div>
+      <div class="c2stat"><div class="c2stat-num">$2.5M<span></span></div><div class="c2stat-label">Seed round target</div></div>
+      <div class="c2stat"><div class="c2stat-num">36<span> months</span></div><div class="c2stat-label">To Series A profitability path</div></div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ FINANCIAL MODEL ═══ -->
+<div class="section-flag" style="color:var(--g600)">Financial model</div>
+
+<!-- R01: REVENUE STREAMS -->
+<div class="prd-section s-anchor" id="revenue">
+  <div class="s-header">
+    <div class="s-num">R01</div>
+    <div>
+      <h2 class="s-title">Revenue <em>streams</em></h2>
+      <p class="s-desc">LegalErrand has five distinct revenue streams that activate at different stages of the company's growth. This diversification is a strength — no single stream represents more than 40% of total revenue at scale.</p>
+    </div>
+  </div>
+
+  <div style="display:flex;flex-direction:column;gap:14px;margin-bottom:32px">
+    <div class="rev-card rc1">
+      <div class="rev-title">Stream 1 — Marketplace commission (primary engine)</div>
+      <div class="rev-desc">Every client-to-lawyer transaction on the platform generates a commission. Commission rates decrease as lawyers upgrade their subscription tier — creating a natural upsell lever. This is the primary revenue engine at launch and remains the largest stream through Year 2.</div>
+      <div class="rev-meta">
+        <span class="rev-chip">Free tier: 12% commission</span>
+        <span class="rev-chip">Pro tier: 8% commission</span>
+        <span class="rev-chip">Firm tier: 5% commission</span>
+        <span class="rev-chip">Year 1 target: ₦500M GMV × 10% avg = ₦50M</span>
+        <span class="rev-chip">Year 3 target: ₦5B GMV × 9% avg = ₦450M</span>
+      </div>
+    </div>
+    <div class="rev-card rc2">
+      <div class="rev-title">Stream 2 — Subscription revenue (recurring, predictable)</div>
+      <div class="rev-desc">Monthly and annual subscriptions from lawyers and law firms for the Pro and Firm tiers. This is the most valuable revenue type — high margin, predictable, and an indicator of genuine product engagement. The goal is to move 40% of active lawyers to paid tiers within 12 months.</div>
+      <div class="rev-meta">
+        <span class="rev-chip">Pro: ₦35,000/month or ₦315,000/year</span>
+        <span class="rev-chip">Firm: ₦120,000/month or ₦1,080,000/year</span>
+        <span class="rev-chip">Academy student: ₦15,000/month</span>
+        <span class="rev-chip">Target 500 Pro subscribers @ Y1 = ₦210M ARR</span>
+      </div>
+    </div>
+    <div class="rev-card rc3">
+      <div class="rev-title">Stream 3 — Academy & placement fees</div>
+      <div class="rev-desc">Student subscriptions, employer placement fees (15% of first-year salary on confirmed hire), law school institutional licensing, and bar prep subscription. Academy revenue grows as student count grows — and placement fees are high-value, low-frequency events that compound over time.</div>
+      <div class="rev-meta">
+        <span class="rev-chip">Student subscription: ₦15,000/month</span>
+        <span class="rev-chip">Placement fee: 15% of first-year salary (~₦270,000–₦450,000 per placement)</span>
+        <span class="rev-chip">Law school license: ₦5M/year per institution</span>
+        <span class="rev-chip">Target 200 students Y1 = ₦36M ARR</span>
+      </div>
+    </div>
+    <div class="rev-card rc4">
+      <div class="rev-title">Stream 4 — Self-service document sales</div>
+      <div class="rev-desc">Per-document revenue from template purchases and lawyer review add-ons. High-volume, low-touch, and purely digital. Gross margin on template sales approaches 95%. This stream scales with SEO traffic and brand awareness — not headcount.</div>
+      <div class="rev-meta">
+        <span class="rev-chip">Template: ₦5,000–₦25,000 per document</span>
+        <span class="rev-chip">Lawyer review add-on: ₦20,000–₦45,000 per review</span>
+        <span class="rev-chip">Target 500 template sales/month @ avg ₦12,000 = ₦6M/month</span>
+        <span class="rev-chip">Gross margin: ~92%</span>
+      </div>
+    </div>
+    <div class="rev-card rc5">
+      <div class="rev-title">Stream 5 — Enterprise & API licensing (Year 2+)</div>
+      <div class="rev-desc">White-label deployment for law firms, API licensing for legaltech companies and banks, corporate legal department hub subscriptions, and bulk law school licensing. This is the B2B layer that significantly increases revenue per account. Target 10 enterprise accounts in Year 2.</div>
+      <div class="rev-meta">
+        <span class="rev-chip">White-label per seat: ₦25,000/month</span>
+        <span class="rev-chip">API access: $500–$5,000/month (USD)</span>
+        <span class="rev-chip">Corporate legal hub: ₦500,000–₦2,000,000/month</span>
+        <span class="rev-chip">Target 10 enterprise accounts Y2 = ₦180M ARR</span>
+      </div>
+    </div>
+  </div>
+
+  <table class="fin-table">
+    <thead><tr><th>Revenue stream</th><th>Year 1 (₦M)</th><th>Year 2 (₦M)</th><th>Year 3 (₦M)</th><th>Gross margin</th></tr></thead>
+    <tbody>
+      <tr><td class="td-l">Marketplace commission</td><td class="td-pos">50</td><td class="td-pos">180</td><td class="td-pos">450</td><td class="td-num">88%</td></tr>
+      <tr><td class="td-l">Subscriptions (Pro + Firm)</td><td class="td-pos">42</td><td class="td-pos">210</td><td class="td-pos">620</td><td class="td-num">82%</td></tr>
+      <tr><td class="td-l">Academy (subscriptions + placement)</td><td class="td-pos">18</td><td class="td-pos">95</td><td class="td-pos">290</td><td class="td-num">75%</td></tr>
+      <tr><td class="td-l">Self-service documents</td><td class="td-pos">12</td><td class="td-pos">48</td><td class="td-pos">110</td><td class="td-num">92%</td></tr>
+      <tr><td class="td-l">Enterprise & API</td><td class="td-pos">0</td><td class="td-pos">80</td><td class="td-pos">320</td><td class="td-num">78%</td></tr>
+      <tr class="td-total"><td class="td-l" style="color:var(--g800)">Total revenue</td><td class="td-pos" style="font-size:14px;font-weight:700">₦122M</td><td class="td-pos" style="font-size:14px;font-weight:700">₦613M</td><td class="td-pos" style="font-size:14px;font-weight:700">₦1.79B</td><td class="td-num" style="font-weight:700">~84%</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<!-- R02: UNIT ECONOMICS -->
+<div class="prd-section s-anchor" id="unit-econ">
+  <div class="s-header">
+    <div class="s-num">R02</div>
+    <div>
+      <h2 class="s-title">Unit <em>economics</em></h2>
+      <p class="s-desc">The numbers that tell you whether the business is worth building at scale. LegalErrand's unit economics are strong — particularly on the lawyer side, where a single Pro subscriber pays back their acquisition cost in under 3 months.</p>
+    </div>
+  </div>
+  <div class="ue-block">
+    <div class="ue-grid">
+      <div class="ue-item">
+        <div class="ue-label">Lawyer CAC</div>
+        <div class="ue-val gold">₦8,200</div>
+        <div class="ue-note">Cost to acquire a verified lawyer on platform. Driven primarily by NBA referral programme and content marketing. Equivalent to ~$5 USD at current rates.</div>
+      </div>
+      <div class="ue-item">
+        <div class="ue-label">Lawyer LTV (Pro tier, 24mo)</div>
+        <div class="ue-val green">₦1.26M</div>
+        <div class="ue-note">₦35K/month subscription × 24 months + avg ₦400K in commission revenue brought to platform per year = ₦1.26M over 24 months. LTV:CAC ratio = 153:1.</div>
+      </div>
+      <div class="ue-item">
+        <div class="ue-label">Lawyer payback period</div>
+        <div class="ue-val green">2.8 months</div>
+        <div class="ue-note">Time to recover lawyer CAC from subscription revenue alone. Does not include commission revenue, which accelerates this further.</div>
+      </div>
+      <div class="ue-item">
+        <div class="ue-label">Client CAC</div>
+        <div class="ue-val gold">₦3,400</div>
+        <div class="ue-note">Cost to acquire a paying client. Low due to SEO-driven AI triage entry point and lawyer referrals (lawyers share their profile URL). Equivalent to ~$2 USD.</div>
+      </div>
+      <div class="ue-item">
+        <div class="ue-label">Client LTV (2-year)</div>
+        <div class="ue-val green">₦68,000</div>
+        <div class="ue-note">Avg client transacts ₦120K in legal services over 2 years × 10% avg take rate + 2 template purchases × ₦12K. Assumes 35% repeat rate confirmed by retention data.</div>
+      </div>
+      <div class="ue-item">
+        <div class="ue-label">Academy student LTV</div>
+        <div class="ue-val green">₦350,000</div>
+        <div class="ue-note">₦15K/month × 12 months + 1 placement event @ ₦270K avg = ₦450K gross. Minus content delivery cost = ~₦350K net over 18 months per student. Highest-margin user type.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="g2">
+    <div class="card">
+      <div class="card-tag tag-g">Blended economics</div>
+      <div class="card-title">Contribution margin per active lawyer (Pro tier)</div>
+      <table class="fin-table" style="margin-bottom:0">
+        <tbody>
+          <tr><td class="td-l">Monthly subscription</td><td class="td-pos">+₦35,000</td></tr>
+          <tr><td class="td-l">Avg commission rev (lawyer brings ₦400K/month)</td><td class="td-pos">+₦32,000</td></tr>
+          <tr><td class="td-l">AI compute cost (per lawyer/month)</td><td class="td-neg">-₦4,200</td></tr>
+          <tr><td class="td-l">Support & infra cost</td><td class="td-neg">-₦1,800</td></tr>
+          <tr><td class="td-l">Payment processing (Paystack)</td><td class="td-neg">-₦2,100</td></tr>
+          <tr class="td-total"><td style="font-weight:700">Monthly contribution margin</td><td class="td-pos" style="font-weight:700;font-size:14px">₦58,900</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="card">
+      <div class="card-tag tag-au">Cost structure (Year 1)</div>
+      <div class="card-title">Where the money goes</div>
+      <table class="fin-table" style="margin-bottom:0">
+        <tbody>
+          <tr><td class="td-l">Engineering & product (6 people)</td><td class="td-neg">₦72M (59%)</td></tr>
+          <tr><td class="td-l">AI/ML compute & API costs</td><td class="td-neg">₦18M (15%)</td></tr>
+          <tr><td class="td-l">Marketing & growth</td><td class="td-neg">₦12M (10%)</td></tr>
+          <tr><td class="td-l">Operations & compliance</td><td class="td-neg">₦8M (7%)</td></tr>
+          <tr><td class="td-l">Legal, finance, admin</td><td class="td-neg">₦6M (5%)</td></tr>
+          <tr><td class="td-l">Infrastructure (AWS, tools)</td><td class="td-neg">₦6M (5%)</td></tr>
+          <tr class="td-total"><td style="font-weight:700">Total OpEx Year 1</td><td class="td-neg" style="font-weight:700;font-size:14px">₦122M</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="callout co-g">
+    <div class="co-title">The burn rate story</div>
+    <div class="co-body">Year 1 OpEx = ₦122M. Year 1 Revenue target = ₦122M. This means LegalErrand reaches near break-even by end of Year 1 — extraordinary for an early-stage marketplace. The path to profitability doesn't require a Series B to sustain operations. Every ₦ of Series A extends runway and accelerates, not sustains.</div>
+  </div>
+</div>
+
+<!-- R03: PROJECTIONS -->
+<div class="prd-section s-anchor" id="projections">
+  <div class="s-header">
+    <div class="s-num">R03</div>
+    <div>
+      <h2 class="s-title">5-year <em>financial projections</em></h2>
+      <p class="s-desc">Conservative base case. The model does not assume viral growth or market leadership — it assumes competent execution of the GTM plan with 60% of stated targets achieved.</p>
+    </div>
+  </div>
+  <table class="fin-table">
+    <thead><tr><th>Metric</th><th>Y1 (2026)</th><th>Y2 (2027)</th><th>Y3 (2028)</th><th>Y4 (2029)</th><th>Y5 (2030)</th></tr></thead>
+    <tbody>
+      <tr><td class="td-l">Active verified lawyers</td><td class="td-num">500</td><td class="td-num">2,200</td><td class="td-num">7,500</td><td class="td-num">18,000</td><td class="td-num">40,000</td></tr>
+      <tr><td class="td-l">Paying clients (transacting)</td><td class="td-num">5,000</td><td class="td-num">28,000</td><td class="td-num">110,000</td><td class="td-num">380,000</td><td class="td-num">1.2M</td></tr>
+      <tr><td class="td-l">Academy students enrolled</td><td class="td-num">200</td><td class="td-num">1,200</td><td class="td-num">5,000</td><td class="td-num">15,000</td><td class="td-num">40,000</td></tr>
+      <tr><td class="td-l">Countries live</td><td class="td-num">1 (NG)</td><td class="td-num">3 (NG+GH+KE)</td><td class="td-num">6</td><td class="td-num">10</td><td class="td-num">15+</td></tr>
+      <tr><td class="td-l">GMV (₦B)</td><td class="td-num">₦0.5B</td><td class="td-num">₦2.1B</td><td class="td-num">₦6.8B</td><td class="td-num">₦18B</td><td class="td-num">₦48B</td></tr>
+      <tr><td class="td-l">Total revenue (₦M)</td><td class="td-pos">₦122M</td><td class="td-pos">₦613M</td><td class="td-pos">₦1,790M</td><td class="td-pos">₦4,200M</td><td class="td-pos">₦9,800M</td></tr>
+      <tr><td class="td-l">EBITDA (₦M)</td><td class="td-neg">-₦0M</td><td class="td-pos">₦82M</td><td class="td-pos">₦520M</td><td class="td-pos">₦1,600M</td><td class="td-pos">₦4,200M</td></tr>
+      <tr class="td-total"><td style="font-weight:700">EBITDA margin</td><td class="td-num">~0%</td><td class="td-pos">13%</td><td class="td-pos">29%</td><td class="td-pos">38%</td><td class="td-pos">43%</td></tr>
+    </tbody>
+  </table>
+
+  <div class="callout co-au">
+    <div class="co-title">Revenue per lawyer benchmark</div>
+    <div class="co-body">By Year 5, LegalErrand targets ₦245,000 in annual platform revenue per active lawyer (subscriptions + commission). This is modest compared to Clio's $12,000/lawyer ARR in North America — suggesting significant headroom as Nigerian legal market matures and pricing power increases.</div>
+  </div>
+</div>
+
+<!-- R04: FUNDRAISING -->
+<div class="prd-section s-anchor" id="raise">
+  <div class="s-header">
+    <div class="s-num">R04</div>
+    <div>
+      <h2 class="s-title">Fundraising <em>strategy</em></h2>
+      <p class="s-desc">A disciplined, milestone-gated capital strategy. Raise the minimum needed to prove each phase before asking for more. Every round should come with dramatically more leverage than the last.</p>
+    </div>
+  </div>
+  <div class="raise-grid">
+    <div class="raise-card">
+      <div class="card-tag tag-g" style="display:inline-block;margin-bottom:12px">Pre-seed · Raising now</div>
+      <div class="raise-title">Pre-seed round</div>
+      <div class="raise-amt">$300<span>K</span></div>
+      <div style="font-size:13px;color:var(--ink3);margin-bottom:16px">Founder + friends & family + angel investors in Lagos legal/tech community</div>
+      <div class="raise-use">
+        <div class="raise-use-title">Use of funds</div>
+        <div class="use-bar"><span class="use-label">MVP development</span><div class="use-track"><div class="use-fill" style="width:55%;background:var(--g400)"></div></div><span class="use-pct">55%</span></div>
+        <div class="use-bar"><span class="use-label">Lawyer recruitment</span><div class="use-track"><div class="use-fill" style="width:20%;background:var(--au400)"></div></div><span class="use-pct">20%</span></div>
+        <div class="use-bar"><span class="use-label">Legal structure & compliance</span><div class="use-track"><div class="use-fill" style="width:15%;background:var(--g300)"></div></div><span class="use-pct">15%</span></div>
+        <div class="use-bar"><span class="use-label">Operating expenses</span><div class="use-track"><div class="use-fill" style="width:10%;background:var(--cr3)"></div></div><span class="use-pct">10%</span></div>
+      </div>
+      <div class="callout co-g" style="margin-top:16px;margin-bottom:0">
+        <div class="co-title">Milestone unlocked</div>
+        <div class="co-body">Launch MVP. 100 verified lawyers. First 500 client transactions. ₦5M revenue. Sufficient to raise Seed.</div>
+      </div>
+    </div>
+    <div class="raise-card" style="border-color:var(--au200);background:var(--au50)">
+      <div class="card-tag tag-au" style="display:inline-block;margin-bottom:12px">Seed · Month 9–12</div>
+      <div class="raise-title">Seed round</div>
+      <div class="raise-amt" style="color:var(--au700)">$2.5<span style="color:var(--g500)">M</span></div>
+      <div style="font-size:13px;color:var(--au800);margin-bottom:16px">African-focused VC funds: Ventures Platform, Microtraction, TLcom, CcHub; + strategic angels in UK & US legal/tech</div>
+      <div class="raise-use">
+        <div class="raise-use-title" style="color:var(--au700)">Use of funds</div>
+        <div class="use-bar"><span class="use-label">Engineering team (×3)</span><div class="use-track"><div class="use-fill" style="width:40%;background:var(--au400)"></div></div><span class="use-pct">40%</span></div>
+        <div class="use-bar"><span class="use-label">AI/ML fine-tuning</span><div class="use-track"><div class="use-fill" style="width:20%;background:var(--g400)"></div></div><span class="use-pct">20%</span></div>
+        <div class="use-bar"><span class="use-label">Marketing & growth</span><div class="use-track"><div class="use-fill" style="width:18%;background:var(--au300)"></div></div><span class="use-pct">18%</span></div>
+        <div class="use-bar"><span class="use-label">Academy launch</span><div class="use-track"><div class="use-fill" style="width:12%;background:var(--g300)"></div></div><span class="use-pct">12%</span></div>
+        <div class="use-bar"><span class="use-label">Working capital</span><div class="use-track"><div class="use-fill" style="width:10%;background:var(--cr3)"></div></div><span class="use-pct">10%</span></div>
+      </div>
+      <div class="callout co-au" style="margin-top:16px;margin-bottom:0">
+        <div class="co-title">Milestone unlocked</div>
+        <div class="co-body">500 active lawyers. 5,000 clients. ₦122M ARR. 3 countries. Academy live. Series A from Partech, Helios, or global VC.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card surface">
+    <div class="card-tag tag-b" style="display:inline-block;margin-bottom:12px">Series A — Year 2</div>
+    <div class="card-title">Series A — $10–15M at ₦613M ARR</div>
+    <div class="card-body">By the time of the Series A, LegalErrand has proof of all three pillars, multi-country traction, and a clear path to continental leadership. Target investors: Partech Africa, Norrsken VC, Flourish Ventures, QED Investors. The Series A funds continental expansion (East Africa + South Africa), enterprise product, and a senior leadership team build-out.</div>
+    <ul class="bullets">
+      <li class="bullet"><span class="bdot"></span>Term sheet triggers: ₦613M ARR, 2,200+ lawyers, 28,000+ clients, 3+ countries</li>
+      <li class="bullet"><span class="bdot"></span>Target valuation: 8–12× ARR = ₦5B–₦7.4B ($3M–$4.5M USD at scale rates)</li>
+      <li class="bullet"><span class="bdot"></span>Post Series A: 18-month runway to first EBITDA-positive quarter</li>
+    </ul>
+  </div>
+</div>
+
+<hr class="divider-heavy">
+
+<!-- ═══ MARKET & COMPETITION ═══ -->
+<div class="section-flag" style="color:var(--au600)">Market & competition</div>
+
+<!-- M01: MARKET SIZE -->
+<div class="prd-section s-anchor" id="market-size">
+  <div class="s-header">
+    <div class="s-num">M01</div>
+    <div>
+      <h2 class="s-title">Market <em>sizing</em></h2>
+      <p class="s-desc">The opportunity is massive at every level of analysis — global, African, and Nigerian. LegalErrand doesn't need to capture 1% of the global market to be a billion-dollar company.</p>
+    </div>
+  </div>
+  <div class="g3">
+    <div class="card dark">
+      <div class="card-tag tag-d" style="display:inline-block;margin-bottom:10px">TAM — Global</div>
+      <div style="font-family:var(--fd);font-size:40px;font-weight:700;color:var(--au300);letter-spacing:-.02em;margin-bottom:6px">$1.4T</div>
+      <div style="font-size:14px;color:rgba(255,255,255,.5);margin-bottom:12px">Global legal services market (2025). Growing at 4.2% CAGR. AI-addressable portion estimated at $320B by 2030 — legal research, drafting, and triage automation alone.</div>
+      <ul class="bullets">
+        <li class="bullet"><span class="bdot"></span>Legal AI market alone: $27B by 2030 (24% CAGR)</li>
+        <li class="bullet"><span class="bdot"></span>Legaltech total market: $35B+ by 2027</li>
+      </ul>
+    </div>
+    <div class="card gold">
+      <div class="card-tag tag-au" style="display:inline-block;margin-bottom:10px">SAM — Africa</div>
+      <div style="font-family:var(--fd);font-size:40px;font-weight:700;color:var(--au700);letter-spacing:-.02em;margin-bottom:6px">$8.4B</div>
+      <div style="font-size:13px;color:var(--au800);margin-bottom:12px">African legal services market. Under-served, under-digitised, high-growth. 54 countries, 1.4B people. Nigeria ($2.1B), South Africa ($2.8B), Egypt ($1.2B) are the top three.</div>
+      <ul class="bullets">
+        <li class="bullet"><span class="bdot" style="background:var(--au500)"></span>0.3% of African legal market currently digitised</li>
+        <li class="bullet"><span class="bdot" style="background:var(--au500)"></span>Fastest-growing legal market globally by volume</li>
+      </ul>
+    </div>
+    <div class="card">
+      <div class="card-tag tag-g" style="display:inline-block;margin-bottom:10px">SOM — Nigeria</div>
+      <div style="font-family:var(--fd);font-size:40px;font-weight:700;color:var(--g700);letter-spacing:-.02em;margin-bottom:6px">₦2.1T</div>
+      <div style="font-size:13px;color:var(--ink3);margin-bottom:12px">Nigerian legal services market. 120,000 registered lawyers. 220M people. 200,000+ SMEs in Lagos alone needing legal help. Massive unmet demand and almost zero existing digital infrastructure.</div>
+      <ul class="bullets">
+        <li class="bullet"><span class="bdot"></span>LegalErrand 5-yr serviceable: ₦200B (10% of market)</li>
+        <li class="bullet"><span class="bdot"></span>Year 1 realistic: ₦0.5B GMV (0.025% of market)</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<!-- M02: COMPETITIVE MATRIX -->
+<div class="prd-section s-anchor" id="competitive">
+  <div class="s-header">
+    <div class="s-num">M02</div>
+    <div>
+      <h2 class="s-title">Competitive <em>matrix</em></h2>
+      <p class="s-desc">LegalErrand does not have a direct competitor. This is both a risk (no playbook to copy) and an advantage (no incumbent to fight). The closest analogues are point solutions from other markets — none of which have all three pillars.</p>
+    </div>
+  </div>
+  <table class="comp-table">
+    <thead>
+      <tr>
+        <th>Company</th>
+        <th>AI drafting</th>
+        <th>Marketplace</th>
+        <th>Escrow</th>
+        <th>Academy</th>
+        <th>Africa focus</th>
+        <th>Integrated</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><div class="comp-name">LegalErrand</div><div class="comp-region">Nigeria · Africa · Global</div></td>
+        <td><span class="check-le">✓ LE</span></td>
+        <td><span class="check-le">✓ LE</span></td>
+        <td><span class="check-le">✓ LE</span></td>
+        <td><span class="check-le">✓ LE</span></td>
+        <td><span class="check-le">✓ LE</span></td>
+        <td><span class="check-le">✓ LE</span></td>
+      </tr>
+      <tr>
+        <td><div class="comp-name">Clio</div><div class="comp-region">USA / Canada</div></td>
+        <td><span class="check-p">~</span></td>
+        <td><span class="check-n">✗</span></td>
+        <td><span class="check-n">✗</span></td>
+        <td><span class="check-n">✗</span></td>
+        <td><span class="check-n">✗</span></td>
+        <td><span class="check-n">✗</span></td>
+      </tr>
+      <tr>
+        <td><div class="comp-name">Harvey AI</div><div class="comp-region">USA / UK</div></td>
+        <td><span class="check-y">✓</span></td>
+        <td><span class="check-n">✗</span></td>
+        <td><span class="check-n">✗</span></td>
+        <td><span class="check-n">✗</span></td>
+        <td><span class="check-n">✗</span></td>
+        <td><span class="check-n">✗</span></td>
+      </tr>
+      <tr>
+        <td><div class="comp-name">Rocket Lawyer</div><div class="comp-region">USA / UK</div></td>
+        <td><span class="check-p">~</span></td>
+        <td><span class="check-y">✓</span></td>
+        <td><span class="check-n">✗</span></td>
+        <td><span class="check-n">✗</span></td>
+        <td><span class="check-n">✗</span></td>
+        <td><span class="check-n">✗</span></td>
+      </tr>
+      <tr>
+        <td><div class="comp-name">LawPavilion</div><div class="comp-region">Nigeria</div></td>
+        <td><span class="check-n">✗</span></td>
+        <td><span class="check-n">✗</span></td>
+        <td><span class="check-n">✗</span></td>
+        <td><span class="check-n">✗</span></td>
+        <td><span class="check-y">✓</span></td>
+        <td><span class="check-n">✗</span></td>
+      </tr>
+      <tr>
+        <td><div class="comp-name">Lawma (Nigeria)</div><div class="comp-region">Nigeria</div></td>
+        <td><span class="check-n">✗</span></td>
+        <td><span class="check-p">~</span></td>
+        <td><span class="check-n">✗</span></td>
+        <td><span class="check-n">✗</span></td>
+        <td><span class="check-y">✓</span></td>
+        <td><span class="check-n">✗</span></td>
+      </tr>
+      <tr>
+        <td><div class="comp-name">UpCounsel</div><div class="comp-region">USA</div></td>
+        <td><span class="check-n">✗</span></td>
+        <td><span class="check-y">✓</span></td>
+        <td><span class="check-p">~</span></td>
+        <td><span class="check-n">✗</span></td>
+        <td><span class="check-n">✗</span></td>
+        <td><span class="check-n">✗</span></td>
+      </tr>
+      <tr>
+        <td><div class="comp-name">Legalist / Lawpath</div><div class="comp-region">Australia</div></td>
+        <td><span class="check-p">~</span></td>
+        <td><span class="check-y">✓</span></td>
+        <td><span class="check-n">✗</span></td>
+        <td><span class="check-n">✗</span></td>
+        <td><span class="check-n">✗</span></td>
+        <td><span class="check-n">✗</span></td>
+      </tr>
+    </tbody>
+  </table>
+  <div style="font-size:12px;color:var(--ink4);margin-top:-16px;margin-bottom:24px">✓ = Full feature present · ~ = Partial / limited version · ✗ = Not available · LE = LegalErrand's version (most comprehensive in category)</div>
+</div>
+
+<!-- M03: MOATS -->
+<div class="prd-section s-anchor" id="moats">
+  <div class="s-header">
+    <div class="s-num">M03</div>
+    <div>
+      <h2 class="s-title">Defensibility & <em>moats</em></h2>
+      <p class="s-desc">What makes LegalErrand genuinely hard to copy — not just different today, but harder to displace over time.</p>
+    </div>
+  </div>
+  <div class="g2">
+    <div class="card dark">
+      <div class="card-tag tag-d">Data moat</div>
+      <div class="card-title">The AI gets smarter with every transaction</div>
+      <div class="card-body">Every document drafted, every research query run, every clause flagged by a lawyer, every client triage completed — all of it trains the Nigerian-law AI to be better. A competitor starting in Year 3 starts with zero of this data. LegalErrand's AI will be 3 years ahead and pulling further away every month.</div>
+      <ul class="bullets">
+        <li class="bullet"><span class="bdot"></span>Lawyer feedback loops on AI output quality are proprietary training signal</li>
+        <li class="bullet"><span class="bdot"></span>Anonymised matter data creates the richest Nigerian legal dataset in existence</li>
+        <li class="bullet"><span class="bdot"></span>Academy student performance data improves the AI tutor in ways no competitor can replicate without students</li>
+      </ul>
+    </div>
+    <div class="card">
+      <div class="card-tag tag-g">Network moat</div>
+      <div class="card-title">Both sides of the market lock each other in</div>
+      <div class="card-body">A lawyer with 30 reviews, a full matter history, and a trained student assistant cannot easily recreate this profile on a competing platform. A client who has used LegalErrand for 3 matters has a complete legal file history that lives in our vault. Switching costs grow with usage.</div>
+      <ul class="bullets">
+        <li class="bullet"><span class="bdot"></span>Verified reviews are non-transferable — tied to escrow-confirmed transactions on this platform only</li>
+        <li class="bullet"><span class="bdot"></span>Client document vault creates deep switching cost — all their legal history is here</li>
+        <li class="bullet"><span class="bdot"></span>Referral relationships between lawyers are platform-mediated — follow the network</li>
+      </ul>
+    </div>
+    <div class="card gold">
+      <div class="card-tag tag-au">Talent pipeline moat</div>
+      <div class="card-title">LegalErrand owns the next generation of Nigerian lawyers</div>
+      <div class="card-body">In 5 years, the best-trained junior lawyers in West Africa will have learned on LegalErrand. Law firms will come to the platform to hire them. That relationship — Academy → Clinic → Placement → Lawyer subscriber — is a multi-year compounding asset that no competitor can build quickly.</div>
+      <ul class="bullets">
+        <li class="bullet" style="color:var(--au800)"><span class="bdot" style="background:var(--au500)"></span>Students trained on LegalErrand tools become lawyers who use LegalErrand tools</li>
+        <li class="bullet" style="color:var(--au800)"><span class="bdot" style="background:var(--au500)"></span>Firms that sponsor students are locked in as placement customers for years</li>
+      </ul>
+    </div>
+    <div class="card">
+      <div class="card-tag tag-b">Regulatory moat</div>
+      <div class="card-title">NBA partnership creates a permission barrier</div>
+      <div class="card-body">The NBA verification integration, if formalised into a partnership MOU, gives LegalErrand exclusive or preferred access to the bar's member data. A new competitor would need to negotiate their own NBA relationship — which takes years, relationships, and credibility that LegalErrand will have already built.</div>
+    </div>
+  </div>
+</div>
+
+<hr class="divider-heavy">
+
+<!-- ═══ GO-TO-MARKET ═══ -->
+<div class="section-flag" style="color:var(--g600)">Go-to-market</div>
+
+<!-- G01: GTM STRATEGY -->
+<div class="prd-section s-anchor" id="gtm-strategy">
+  <div class="s-header">
+    <div class="s-num">G01</div>
+    <div>
+      <h2 class="s-title">GTM <em>strategy</em></h2>
+      <p class="s-desc">Supply-first marketplace expansion. Build the lawyer supply before the client demand. A lawyer who finds their first client through LegalErrand becomes an ambassador. Every lawyer's profile URL is an acquisition channel for the client side.</p>
+    </div>
+  </div>
+
+  <div class="callout co-g">
+    <div class="co-title">The core GTM insight</div>
+    <div class="co-body">Lawyers have clients. If you make a lawyer's professional life dramatically better, they will bring their existing clients onto the platform. Every Pro lawyer subscriber is a channel to their entire client base. LegalErrand's lawyer acquisition strategy is simultaneously a client acquisition strategy.</div>
+  </div>
+
+  <div class="gtm-phase gtm-p1">
+    <div class="gtm-header">
+      <div class="gtm-num gn1">1</div>
+      <div class="gtm-meta">
+        <div class="gtm-timeframe">Months 1–3 · Pre-launch</div>
+        <div class="gtm-title">Seed the supply: 100 verified lawyers before Day 1</div>
+        <div class="gtm-target">Target: 100 verified Lagos lawyers, 0 clients, first 10 Academy students signed</div>
+      </div>
+    </div>
+    <div class="gtm-body">Launch is meaningless without supply. The 60 days before public launch are spent entirely on lawyer recruitment — using personal networks, NBA relationships, Abuja and Lagos law school alumni networks, and direct outreach to young lawyers who are most open to technology. Each founding lawyer gets lifetime "Founding Member" status and perks (no commission forever, premium profile badge, direct access to founders).</div>
+    <div class="gtm-tactics">
+      <div class="gtm-tactic"><div class="gtm-tactic-title">NBA Young Lawyers Committee</div><div class="gtm-tactic-body">Direct partnership with the YLC to host 3 recruitment events at NBA branches across Lagos. Position as a tool for young lawyers to compete with established firms. Target: 40 lawyers from this channel alone.</div></div>
+      <div class="gtm-tactic"><div class="gtm-tactic-title">Law school alumni networks</div><div class="gtm-tactic-body">UNILAG, Lagos State University, Babcock — each has a dedicated alumni WhatsApp community. One well-placed message from a credible lawyer ambassador generates 10–20 signups. Target: 30 lawyers from alumni channels.</div></div>
+      <div class="gtm-tactic"><div class="gtm-tactic-title">Content-led recruitment</div><div class="gtm-tactic-body">"Free AI contract review" — invite lawyers to try the AI workspace with no signup required. Converts trial into profile creation. Simple LinkedIn + WhatsApp content campaign. Target: 20 lawyers from direct content.</div></div>
+      <div class="gtm-tactic"><div class="gtm-tactic-title">Founding Member incentives</div><div class="gtm-tactic-body">First 100 lawyers: lifetime 0% commission, permanent "Founding Member" badge, direct WhatsApp line to CEO, monthly product roadmap calls. These perks cost little but create fierce loyalty and powerful word-of-mouth.</div></div>
+    </div>
+  </div>
+
+  <div class="gtm-phase gtm-p2">
+    <div class="gtm-header">
+      <div class="gtm-num gn2">2</div>
+      <div class="gtm-meta">
+        <div class="gtm-timeframe">Months 3–6 · Client acquisition</div>
+        <div class="gtm-title">SEO-driven client growth through AI triage</div>
+        <div class="gtm-target">Target: 1,000 clients, 200 completed matters, ₦12M GMV</div>
+      </div>
+    </div>
+    <div class="gtm-body">The AI triage is the primary client acquisition tool. "What should I do if my landlord won't return my deposit?" ranks on Google. Client lands on LegalErrand, gets a free triage, understands their situation, and hires a lawyer. The content strategy is SEO-first legal answers — 500 targeted articles answering the exact legal questions Nigerians are searching for.</div>
+    <div class="gtm-tactics">
+      <div class="gtm-tactic"><div class="gtm-tactic-title">SEO content machine</div><div class="gtm-tactic-body">200 long-form articles targeting "how to [legal action] in Nigeria" queries. Each article ends with a free AI triage CTA. Target: 50,000 monthly organic visitors within 6 months. Low-cost, high-conversion.</div></div>
+      <div class="gtm-tactic"><div class="gtm-tactic-title">Startup community penetration</div><div class="gtm-tactic-body">Techpoint, Ingressive, CCHub, Ventures Platform portfolio — every Lagos startup needs legal help. Attend 4 events/month. Offer free SHA template to any startup that signs up. Target: 200 startup clients in first 6 months.</div></div>
+      <div class="gtm-tactic"><div class="gtm-tactic-title">Lawyer-led client referrals</div><div class="gtm-tactic-body">Each lawyer gets a unique referral link. When their existing client signs up via the link, lawyer gets reduced commission for life on that client. Creates powerful incentive for lawyers to migrate their existing book of business to the platform.</div></div>
+      <div class="gtm-tactic"><div class="gtm-tactic-title">WhatsApp broadcast communities</div><div class="gtm-tactic-body">Nigeria's legal information travels via WhatsApp. Build a "LegalErrand Legal Tips" broadcast channel with 10,000+ subscribers within 60 days. Each tip ends with a relevant CTA. Near-zero cost, high-engagement channel.</div></div>
+    </div>
+  </div>
+
+  <div class="gtm-phase gtm-p3">
+    <div class="gtm-header">
+      <div class="gtm-num gn3">3</div>
+      <div class="gtm-meta">
+        <div class="gtm-timeframe">Months 7–12 · Compounding growth</div>
+        <div class="gtm-title">Reviews + Academy + mobile unlock the flywheel</div>
+        <div class="gtm-target">Target: 500 lawyers, 5,000 clients, 200 Academy students, ₦122M ARR</div>
+      </div>
+    </div>
+    <div class="gtm-body">By Month 7, the platform has enough verified reviews, completed matters, and social proof to unlock word-of-mouth as a primary channel. Academy students begin clinic work and become an organic marketing force — every student talks about LegalErrand to their peer network. Mobile app launch expands reach to users who don't start on desktop.</div>
+    <div class="gtm-tactics">
+      <div class="gtm-tactic"><div class="gtm-tactic-title">Review-driven social proof</div><div class="gtm-tactic-body">Email every satisfied client after matter close: "Your review helps another Nigerian get the legal help they need." Target 500 reviews within 12 months — each one is content that drives future client trust and conversion.</div></div>
+      <div class="gtm-tactic"><div class="gtm-tactic-title">University campus ambassador programme</div><div class="gtm-tactic-body">1 paid campus ambassador at each of the 5 target law schools. They recruit students, run Academy info sessions, and share content. ₦15,000/month stipend each. 5 ambassadors = ₦75,000/month for 50+ student leads.</div></div>
+    </div>
+  </div>
+
+  <div class="gtm-phase gtm-p4">
+    <div class="gtm-header">
+      <div class="gtm-num gn4">4</div>
+      <div class="gtm-meta">
+        <div class="gtm-timeframe">Year 2 · West Africa expansion</div>
+        <div class="gtm-title">Ghana, Senegal, Kenya — replicate the Lagos playbook</div>
+        <div class="gtm-target">Target: 2,200 lawyers across 3 countries, ₦613M ARR</div>
+      </div>
+    </div>
+    <div class="gtm-body">The Lagos playbook is documented, tested, and repeatable. Enter Ghana with the same supply-first approach — recruit 50 verified Ghanaian lawyers before launch, build GBA relationships, launch with Ghanaian law fine-tuning. Each new country adds a new revenue stream with marginal additional infrastructure cost.</div>
+  </div>
+</div>
+
+<!-- G02: ACQUISITION CHANNELS -->
+<div class="prd-section s-anchor" id="channels">
+  <div class="s-header">
+    <div class="s-num">G02</div>
+    <div>
+      <h2 class="s-title">Acquisition <em>channels</em></h2>
+      <p class="s-desc">Ranked by expected CAC and conversion quality. LegalErrand optimises for low-CAC, high-intent channels first.</p>
+    </div>
+  </div>
+  <table class="fin-table">
+    <thead><tr><th>Channel</th><th>User type</th><th>Estimated CAC</th><th>Quality</th><th>Scalability</th><th>Priority</th></tr></thead>
+    <tbody>
+      <tr><td class="td-l">Organic SEO (legal FAQs)</td><td>Clients</td><td class="td-pos">₦800</td><td>High intent</td><td>Compounds over time</td><td><span class="check-le">Tier 1</span></td></tr>
+      <tr><td class="td-l">Lawyer referral programme</td><td>Clients</td><td class="td-pos">₦1,200</td><td>Very high — referred</td><td>Scales with lawyer base</td><td><span class="check-le">Tier 1</span></td></tr>
+      <tr><td class="td-l">NBA events & community</td><td>Lawyers</td><td class="td-pos">₦4,500</td><td>High — qualified</td><td>Limited by events</td><td><span class="check-le">Tier 1</span></td></tr>
+      <tr><td class="td-l">WhatsApp broadcast communities</td><td>Both</td><td class="td-pos">₦600</td><td>Medium</td><td>High — near zero cost</td><td><span class="check-le">Tier 1</span></td></tr>
+      <tr><td class="td-l">Startup community partnerships</td><td>Clients</td><td class="td-num">₦2,800</td><td>High — B2B intent</td><td>Medium</td><td>Tier 2</td></tr>
+      <tr><td class="td-l">University campus ambassadors</td><td>Students</td><td class="td-num">₦1,500</td><td>High</td><td>Scales with schools</td><td>Tier 2</td></tr>
+      <tr><td class="td-l">Paid social (LinkedIn, IG)</td><td>Lawyers</td><td class="td-num">₦12,000</td><td>Medium</td><td>High</td><td>Tier 2</td></tr>
+      <tr><td class="td-l">Google Search (PPC)</td><td>Clients</td><td class="td-num">₦8,500</td><td>High intent</td><td>High but expensive</td><td>Tier 3</td></tr>
+      <tr><td class="td-l">PR & media coverage</td><td>Both</td><td class="td-pos">₦0</td><td>Variable</td><td>Limited</td><td>Tier 2</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<!-- G03: PARTNERSHIPS -->
+<div class="prd-section s-anchor" id="partnerships">
+  <div class="s-header">
+    <div class="s-num">G03</div>
+    <div>
+      <h2 class="s-title">Strategic <em>partnerships</em></h2>
+      <p class="s-desc">Partnerships are not PR exercises. Every partnership must directly drive user acquisition, trust, or product capability. These are the must-have partnerships for Year 1.</p>
+    </div>
+  </div>
+  <div class="g2">
+    <div class="card">
+      <div class="card-tag tag-g">Critical — Y1</div>
+      <div class="card-title">Nigerian Bar Association (NBA)</div>
+      <div class="card-body">The foundational credibility partner. A formal MOU with the NBA grants: access to member database for verification, NBA endorsement for lawyer recruitment, and joint educational events. In exchange, LegalErrand provides NBA with analytics on how their members use the platform and contributes to the NBA's legal education mandate.</div>
+      <ul class="bullets">
+        <li class="bullet"><span class="bdot"></span>Deliverable: NBA verification API + NBA "trusted platform" badge</li>
+        <li class="bullet"><span class="bdot"></span>Negotiation approach: position as NBA's own digital infrastructure, not a third party</li>
+        <li class="bullet"><span class="bdot"></span>Timeline: MOU signed before public launch</li>
+      </ul>
+    </div>
+    <div class="card gold">
+      <div class="card-tag tag-au">Critical — Y1</div>
+      <div class="card-title">Paystack (Stripe subsidiary)</div>
+      <div class="card-body">Paystack is not just a payment gateway — it is a strategic partner. Paystack's Identity API powers BVN verification. Their escrow functionality underpins the payment flow. Their Merchants team has access to 1,000+ Nigerian businesses who need legal help. A co-marketing arrangement with Paystack gives LegalErrand access to their SME customer base.</div>
+      <ul class="bullets">
+        <li class="bullet" style="color:var(--au800)"><span class="bdot" style="background:var(--au500)"></span>API partnership for BVN verification + split payment escrow</li>
+        <li class="bullet" style="color:var(--au800)"><span class="bdot" style="background:var(--au500)"></span>Co-marketing to Paystack's merchant base: "your lawyer is on LegalErrand"</li>
+        <li class="bullet" style="color:var(--au800)"><span class="bdot" style="background:var(--au500)"></span>Preferential processing rates for LegalErrand transactions (negotiate at launch)</li>
+      </ul>
+    </div>
+    <div class="card">
+      <div class="card-tag tag-g">Important — Y1</div>
+      <div class="card-title">University of Lagos Law Faculty + 4 others</div>
+      <div class="card-body">Partnership with UNILAG, Babcock, LASU, UI, and ABU Zaria. Academy content is co-developed with faculty. Student enrolment comes via university referral. LegalErrand clinic work earns formal course credits. Each university becomes a recruitment channel with hundreds of high-quality students per year.</div>
+    </div>
+    <div class="card">
+      <div class="card-tag tag-b">Strategic — Y2</div>
+      <div class="card-title">LawPavilion (data partnership)</div>
+      <div class="card-body">LawPavilion has the most comprehensive Nigerian case law database. A data licensing agreement gives LegalErrand's AI access to this database via API — dramatically improving the quality of legal research and citation verification. In exchange, LawPavilion gets distribution through LegalErrand's growing lawyer base.</div>
+    </div>
+  </div>
+</div>
+
+<!-- G04: PRICING PSYCHOLOGY -->
+<div class="prd-section s-anchor" id="pricing-strategy">
+  <div class="s-header">
+    <div class="s-num">G04</div>
+    <div>
+      <h2 class="s-title">Pricing <em>psychology</em></h2>
+      <p class="s-desc">Every pricing decision is a behavioural choice, not just a financial one. The price architecture must make the right tier feel obvious, the free tier feel insufficient, and the upgrade feel inevitable.</p>
+    </div>
+  </div>
+  <div class="g3">
+    <div class="card surface">
+      <div class="card-tag tag-g">Free tier psychology</div>
+      <div class="card-title">The deliberate frustration tier</div>
+      <div class="card-body">5 AI documents/month is enough to prove value but not enough to run a practice. Every lawyer who uses all 5 documents hits the limit and sees the Pro upgrade prompt. The limit is designed to create the "aha moment" and the friction in the same session.</div>
+    </div>
+    <div class="card">
+      <div class="card-tag tag-au">Pro tier psychology</div>
+      <div class="card-title">The obvious upgrade</div>
+      <div class="card-body">₦35,000/month sounds large until you calculate that one additional matter worth ₦70,000 pays for the subscription twice over. The Pro tier pricing page shows this calculation explicitly: "One matter a month pays for this subscription." The ROI is immediate and concrete.</div>
+    </div>
+    <div class="card surface">
+      <div class="card-tag tag-b">Annual billing psychology</div>
+      <div class="card-title">The 25% anchor</div>
+      <div class="card-body">The annual plan is presented first, not the monthly. The monthly is the "downgrade." This anchoring makes the monthly feel like the expensive, wasteful option and the annual feel like the smart choice. Annual billing also dramatically reduces churn and improves LTV predictability.</div>
+    </div>
+  </div>
+</div>
+
+<hr class="divider-heavy">
+
+<!-- ═══ TEAM & ORGANISATION ═══ -->
+<div class="section-flag" style="color:var(--au600)">Team & organisation</div>
+
+<!-- T01: FOUNDERS -->
+<div class="prd-section s-anchor" id="founders">
+  <div class="s-header">
+    <div class="s-num">T01</div>
+    <div>
+      <h2 class="s-title">Founding <em>team requirements</em></h2>
+      <p class="s-desc">LegalErrand's founding team must be a rare combination: deeply credible in Nigerian legal culture, technically sophisticated in AI and marketplace products, and ambitious enough to build a global company from Lagos. This is the profile we are building towards.</p>
+    </div>
+  </div>
+  <div class="g2">
+    <div class="card dark">
+      <div class="card-tag tag-d">Co-founder 1</div>
+      <div class="card-title">CEO — Legal domain + commercial vision</div>
+      <div class="card-body">Called to the Nigerian bar (or UK/US equivalent). Deep understanding of how lawyers think, what they fear, and what they want. Commercial instincts — has either built something before or worked in legal tech / startup ecosystem. The face of LegalErrand in the Nigerian legal community. NBA relationships are valuable but not required on Day 1.</div>
+      <ul class="bullets">
+        <li class="bullet"><span class="bdot"></span>Required: Legal qualification + 2–5 years practice experience</li>
+        <li class="bullet"><span class="bdot"></span>Required: Business and product thinking — able to write a PRD, talk to investors, set OKRs</li>
+        <li class="bullet"><span class="bdot"></span>Valuable: Experience in legal tech, fintech, or marketplace startup</li>
+      </ul>
+    </div>
+    <div class="card dark">
+      <div class="card-tag tag-d">Co-founder 2</div>
+      <div class="card-title">CTO — AI/ML + marketplace engineering</div>
+      <div class="card-body">Technical depth in LLMs, RAG architecture, and production AI systems. Marketplace experience — understands the double-sided matching and trust infrastructure problems. Has shipped and scaled products in Nigeria or comparable low-infrastructure environments.</div>
+      <ul class="bullets">
+        <li class="bullet"><span class="bdot"></span>Required: 5+ years software engineering, 2+ years in AI/ML</li>
+        <li class="bullet"><span class="bdot"></span>Required: Experience with payments infrastructure (Paystack, Flutterwave)</li>
+        <li class="bullet"><span class="bdot"></span>Valuable: Open source contributions, Nigerian fintech background</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<!-- T02: ORG STRUCTURE -->
+<div class="prd-section s-anchor" id="org-structure">
+  <div class="s-header">
+    <div class="s-num">T02</div>
+    <div>
+      <h2 class="s-title">Organisation <em>structure</em></h2>
+      <p class="s-desc">Flat at seed. Functional at Series A. The org structure should never be more complex than the company's problems require.</p>
+    </div>
+  </div>
+
+  <div style="margin-bottom:32px">
+    <div style="font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.07em;color:var(--ink4);margin-bottom:16px">Seed stage — 8–12 people</div>
+    <div class="org-level">
+      <div class="org-card ceo" style="min-width:200px">
+        <div class="org-role">CEO / Co-founder</div>
+        <div class="org-desc">Product · Legal · Commercial · Fundraising</div>
+      </div>
+      <div class="org-card ceo" style="min-width:200px;margin-left:16px">
+        <div class="org-role">CTO / Co-founder</div>
+        <div class="org-desc">Engineering · AI/ML · Infrastructure</div>
+      </div>
+    </div>
+    <div class="org-connector"><div class="org-line"></div></div>
+    <div class="org-level">
+      <div class="org-card vp">
+        <div class="org-role">Head of Product</div>
+        <div class="org-desc">PRD execution · Design · User research</div>
+      </div>
+      <div class="org-card vp">
+        <div class="org-role">Head of Growth</div>
+        <div class="org-desc">Lawyer acq · Client acq · SEO · Partnerships</div>
+      </div>
+      <div class="org-card vp">
+        <div class="org-role">Head of Legal Ops</div>
+        <div class="org-desc">NBA relations · Compliance · Dispute reso</div>
+      </div>
+      <div class="org-card vp">
+        <div class="org-role">Lead AI/ML Eng</div>
+        <div class="org-desc">LLM fine-tuning · RAG · Evals</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- T03: HIRING -->
+<div class="prd-section s-anchor" id="hiring">
+  <div class="s-header">
+    <div class="s-num">T03</div>
+    <div>
+      <h2 class="s-title">Hiring <em>roadmap</em></h2>
+    </div>
+  </div>
+  <table class="fin-table">
+    <thead><tr><th>Role</th><th>When</th><th>Priority</th><th>Where to find them</th></tr></thead>
+    <tbody>
+      <tr><td class="td-l">Senior Full-Stack Engineer (×2)</td><td>Month 1</td><td><span class="check-le">Critical</span></td><td>Ingressive For Good network, Andela alumni, Zuri graduates</td></tr>
+      <tr><td class="td-l">AI/ML Engineer</td><td>Month 1</td><td><span class="check-le">Critical</span></td><td>Deep Learning Indaba alumni, Masakhane community, Nigerian AI researchers returning from UK/Canada</td></tr>
+      <tr><td class="td-l">Head of Legal Operations</td><td>Month 2</td><td><span class="check-le">Critical</span></td><td>Senior associate at a Lagos firm who understands tech; or LegalTech Africa network</td></tr>
+      <tr><td class="td-l">Head of Growth</td><td>Month 3</td><td>Important</td><td>Former growth lead at Piggyvest, Cowrywise, or Flutterwave</td></tr>
+      <tr><td class="td-l">Product Designer (UX/UI)</td><td>Month 3</td><td>Important</td><td>Lagos design community; designers with marketplace product experience</td></tr>
+      <tr><td class="td-l">Academy Content Lead</td><td>Month 6</td><td>Important</td><td>Lawyer with teaching experience + content creation ability; NLS lecturer</td></tr>
+      <tr><td class="td-l">Mobile Engineer (React Native)</td><td>Month 9</td><td>Important</td><td>Community.co, Devcenter Square, Lagos React Native community</td></tr>
+      <tr><td class="td-l">Head of Enterprise Sales</td><td>Month 12</td><td>Series A</td><td>Enterprise SaaS background in Africa — Salesforce, Zoho, or African SaaS company</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<!-- T04: CULTURE -->
+<div class="prd-section s-anchor" id="culture">
+  <div class="s-header">
+    <div class="s-num">T04</div>
+    <div>
+      <h2 class="s-title">Culture & <em>values</em></h2>
+    </div>
+  </div>
+  <div class="g2">
+    <div style="display:flex;flex-direction:column;gap:12px">
+      <div class="card surface"><div class="card-title" style="margin-bottom:6px">Access is a right, not a privilege</div><div class="card-body" style="margin-bottom:0">Every product decision must pass this test: does this make legal help more accessible, or less? We optimise for reach, not just revenue. The access to justice tier is not a charity — it is the clearest expression of why we exist.</div></div>
+      <div class="card surface"><div class="card-title" style="margin-bottom:6px">Speed is a moral value</div><div class="card-body" style="margin-bottom:0">Every week we don't ship is a week where someone in Lagos can't afford legal help they need. Urgency is not anxiety — it is purpose made operational. Ship, learn, iterate. The perfect product ships never.</div></div>
+      <div class="card surface"><div class="card-title" style="margin-bottom:6px">Truth over comfort</div><div class="card-body" style="margin-bottom:0">We work in a profession built on precision. Intellectual honesty — admitting when the AI is wrong, when the product isn't working, when a metric isn't moving — is the foundation of trust with lawyers, clients, and each other.</div></div>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:12px">
+      <div class="card surface"><div class="card-title" style="margin-bottom:6px">African excellence, global standard</div><div class="card-body" style="margin-bottom:0">We are building from Nigeria, not despite it. The ambition is global but the soul is African. We celebrate our context as a source of competitive advantage, not a constraint to apologise for. Lagos-built. World-class.</div></div>
+      <div class="card surface"><div class="card-title" style="margin-bottom:6px">Lawyer-first, always</div><div class="card-body" style="margin-bottom:0">We succeed when lawyers succeed. Every feature decision starts with: "does this make a lawyer's professional life meaningfully better?" Not marginally. Meaningfully. If the answer is no, we don't build it.</div></div>
+      <div class="card surface"><div class="card-title" style="margin-bottom:6px">Compound, don't sprint</div><div class="card-body" style="margin-bottom:0">LegalErrand is a 10-year company. We make decisions that create compounding value — data, relationships, trust, talent — over decisions that create short-term revenue at the expense of long-term position.</div></div>
+    </div>
+  </div>
+</div>
+
+<hr class="divider-heavy">
+
+<!-- ═══ LEGAL & COMPLIANCE ═══ -->
+<div class="section-flag" style="color:var(--g600)">Legal & compliance</div>
+
+<!-- L01: CORPORATE STRUCTURE -->
+<div class="prd-section s-anchor" id="legal-structure">
+  <div class="s-header">
+    <div class="s-num">L01</div>
+    <div>
+      <h2 class="s-title">Corporate <em>structure</em></h2>
+    </div>
+  </div>
+  <div class="g2">
+    <div class="card">
+      <div class="card-title">Nigerian operating entity</div>
+      <div class="card-body"><strong>LegalErrand Technologies Ltd</strong> — registered with the Corporate Affairs Commission (CAC) as a Private Limited Company. RC number obtained on Day 1. This is the entity that employs Nigerian staff, holds the NBA partnership agreement, and processes NGN payments via Paystack.</div>
+      <ul class="bullets">
+        <li class="bullet"><span class="bdot"></span>CAC registration — Private Limited Company, minimum ₦100,000 share capital</li>
+        <li class="bullet"><span class="bdot"></span>FIRS registration — TIN and VAT registration for ₦25M+ annual revenue threshold</li>
+        <li class="bullet"><span class="bdot"></span>NITDA registration — required for technology companies providing data services</li>
+        <li class="bullet"><span class="bdot"></span>NDPR compliance — appoint Data Protection Officer, file annual data audit</li>
+      </ul>
+    </div>
+    <div class="card">
+      <div class="card-title">International holding structure</div>
+      <div class="card-body"><strong>LegalErrand Inc.</strong> — Delaware C-Corp for international investors, US-based fundraising, and future expansion. The Nigerian entity is a wholly-owned subsidiary. This is standard for African startups raising institutional capital — investors expect a Delaware holdco.</div>
+      <ul class="bullets">
+        <li class="bullet"><span class="bdot"></span>Delaware C-Corp incorporation — standard for VC fundraising</li>
+        <li class="bullet"><span class="bdot"></span>Proper IP assignment — all code and IP owned by Delaware entity, licensed to Nigerian entity</li>
+        <li class="bullet"><span class="bdot"></span>Option pool — 15% ESOP reserve at incorporation for future team equity</li>
+        <li class="bullet"><span class="bdot"></span>Transfer pricing policy — intercompany service agreement between entities</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<!-- L02: COMPLIANCE -->
+<div class="prd-section s-anchor" id="compliance">
+  <div class="s-header">
+    <div class="s-num">L02</div>
+    <div>
+      <h2 class="s-title">Regulatory <em>compliance framework</em></h2>
+    </div>
+  </div>
+  <div style="display:flex;flex-direction:column;gap:8px">
+    <div class="compliance-item">
+      <div class="ci-status ci-req">✓</div>
+      <div class="ci-content">
+        <div class="ci-label">Nigeria Data Protection Regulation (NDPR) 2019 + NDPA 2023</div>
+        <div class="ci-body">LegalErrand processes personal data (names, BVN, legal matter details) and must comply with NDPR and the newer Nigeria Data Protection Act. Key requirements: lawful basis for processing, data subject rights (access, deletion, portability), Data Protection Impact Assessment for high-risk processing, and a licensed Data Protection Compliance Organisation (DPCO) as DPO.</div>
+        <div class="ci-tags"><span class="rev-chip">DPO appointed</span><span class="rev-chip">Privacy policy published</span><span class="rev-chip">Annual DPIA</span><span class="rev-chip">Breach notification within 72hrs</span></div>
+      </div>
+    </div>
+    <div class="compliance-item">
+      <div class="ci-status ci-req">✓</div>
+      <div class="ci-content">
+        <div class="ci-label">Legal Professional Rules — Unauthorised Legal Practice</div>
+        <div class="ci-body">LegalErrand must not engage in legal practice. The AI drafts documents as a tool for lawyers, not as a lawyer. Platform terms clearly state that AI outputs are not legal advice. Only verified, called lawyers may provide legal advice on the platform. This distinction is legally critical and must be reflected in all product copy, disclaimers, and user flows.</div>
+        <div class="ci-tags"><span class="rev-chip">AI disclaimer on every output</span><span class="rev-chip">"Not legal advice" notice</span><span class="rev-chip">Lawyers own all client advice</span></div>
+      </div>
+    </div>
+    <div class="compliance-item">
+      <div class="ci-status ci-warn">!</div>
+      <div class="ci-content">
+        <div class="ci-label">Financial Services Regulation — Escrow Operations</div>
+        <div class="ci-body">Holding client funds in escrow may require CBN authorisation depending on structure and volume. The recommended approach is to use a licensed Payment Service Provider (Paystack) to hold the escrow, rather than LegalErrand holding funds directly. This structures LegalErrand as a marketplace facilitating payments, not a financial institution. Legal counsel required before scale.</div>
+        <div class="ci-tags"><span class="rev-chip">Paystack as escrow holder</span><span class="rev-chip">Legal opinion required by Month 3</span><span class="rev-chip">CBN watch list monitored</span></div>
+      </div>
+    </div>
+    <div class="compliance-item">
+      <div class="ci-status ci-info">i</div>
+      <div class="ci-content">
+        <div class="ci-label">Electronic Transactions Act 2011 — E-signature validity</div>
+        <div class="ci-body">Electronic signatures on LegalErrand are valid under the Nigerian Electronic Transactions Act 2011 for most document types. Exceptions: land transfer instruments (must use wet ink), wills (must be witnessed in person), and powers of attorney. Platform clearly flags document types that cannot be e-signed under Nigerian law.</div>
+        <div class="ci-tags"><span class="rev-chip">E-sign valid for: contracts, NDAs, employment</span><span class="rev-chip">Not valid for: land instruments, wills</span></div>
+      </div>
+    </div>
+    <div class="compliance-item">
+      <div class="ci-status ci-info">i</div>
+      <div class="ci-content">
+        <div class="ci-label">Legal Practitioners Act — Bar Verification Obligation</div>
+        <div class="ci-body">Only lawyers on the Roll of Legal Practitioners maintained by the Supreme Court may practise law in Nigeria. LegalErrand's NBA verification serves this compliance need — but must be re-verified annually as lawyers can be suspended or struck off. Automated suspension detection is a compliance requirement, not just a product feature.</div>
+        <div class="ci-tags"><span class="rev-chip">Annual re-verification</span><span class="rev-chip">Auto-suspension on lapse</span><span class="rev-chip">Real-time NBA API integration</span></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- L03: IP -->
+<div class="prd-section s-anchor" id="ip">
+  <div class="s-header">
+    <div class="s-num">L03</div>
+    <div>
+      <h2 class="s-title">Intellectual property <em>strategy</em></h2>
+    </div>
+  </div>
+  <div class="g2">
+    <div class="card">
+      <div class="card-title">Trademarks to register</div>
+      <ul class="bullets" style="margin-top:8px">
+        <li class="bullet"><span class="bdot"></span><strong>LegalErrand</strong> word mark — Class 45 (legal services) + Class 42 (technology services). File in Nigeria first, then UK and USA under Madrid Protocol.</li>
+        <li class="bullet"><span class="bdot"></span><strong>LegalErrand Academy</strong> word mark — Class 41 (education services)</li>
+        <li class="bullet"><span class="bdot"></span>Logo mark — the "LE" typographic device in gold</li>
+        <li class="bullet"><span class="bdot"></span>Slogan: "Your legal life, handled." — file in Nigeria</li>
+      </ul>
+    </div>
+    <div class="card">
+      <div class="card-title">Code & data ownership</div>
+      <ul class="bullets" style="margin-top:8px">
+        <li class="bullet"><span class="bdot"></span>All codebase IP owned by LegalErrand Inc. (Delaware). Employment agreements include IP assignment clauses for all engineers.</li>
+        <li class="bullet"><span class="bdot"></span>The Nigerian legal corpus used for fine-tuning is built from licensed data (LawPavilion) and publicly available statutes — ownership of the model weights is LegalErrand's.</li>
+        <li class="bullet"><span class="bdot"></span>User-generated content (lawyer profiles, client reviews) — platform has licence to use for improving AI models per ToS. Lawyers and clients own their content.</li>
+        <li class="bullet"><span class="bdot"></span>No open-sourcing of core AI models. Documentation and non-sensitive tooling can be open-sourced for developer community credibility.</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<hr class="divider-heavy">
+
+<!-- ═══ TECHNICAL DEEP DIVES ═══ -->
+<div class="section-flag" style="color:var(--g600)">Technical deep dives</div>
+
+<!-- D01: DATA ARCHITECTURE -->
+<div class="prd-section s-anchor" id="data-arch">
+  <div class="s-header">
+    <div class="s-num">D01</div>
+    <div>
+      <h2 class="s-title">Data <em>architecture</em></h2>
+      <p class="s-desc">The core data entities that power the entire platform. Designed for legal data integrity — strict access control, immutable audit trails, and full normalisation where data consistency is critical.</p>
+    </div>
+  </div>
+  <div class="schema-grid">
+    <div class="schema-entity">
+      <div class="schema-header"><span class="schema-entity-name">users</span><span class="schema-entity-tag">core identity</span></div>
+      <div class="schema-fields">
+        <div class="schema-field"><span class="sf-name">id</span><span class="sf-type">uuid</span><span class="sf-pk">PK</span></div>
+        <div class="schema-field"><span class="sf-name">email</span><span class="sf-type">text</span><span class="sf-idx">idx</span></div>
+        <div class="schema-field"><span class="sf-name">user_type</span><span class="sf-type">enum</span></div>
+        <div class="schema-field"><span class="sf-name">kyc_status</span><span class="sf-type">enum</span></div>
+        <div class="schema-field"><span class="sf-name">bvn_hash</span><span class="sf-type">text</span></div>
+        <div class="schema-field"><span class="sf-name">created_at</span><span class="sf-type">timestamptz</span></div>
+        <div class="schema-field"><span class="sf-name">last_active</span><span class="sf-type">timestamptz</span></div>
+      </div>
+    </div>
+    <div class="schema-entity">
+      <div class="schema-header"><span class="schema-entity-name">lawyers</span><span class="schema-entity-tag">extends users</span></div>
+      <div class="schema-fields">
+        <div class="schema-field"><span class="sf-name">user_id</span><span class="sf-type">uuid</span><span class="sf-fk">FK</span></div>
+        <div class="schema-field"><span class="sf-name">bar_number</span><span class="sf-type">text</span><span class="sf-idx">idx</span></div>
+        <div class="schema-field"><span class="sf-name">bar_verified</span><span class="sf-type">boolean</span></div>
+        <div class="schema-field"><span class="sf-name">call_year</span><span class="sf-type">integer</span></div>
+        <div class="schema-field"><span class="sf-name">practice_areas</span><span class="sf-type">text[]</span></div>
+        <div class="schema-field"><span class="sf-name">jurisdictions</span><span class="sf-type">text[]</span></div>
+        <div class="schema-field"><span class="sf-name">subscription_tier</span><span class="sf-type">enum</span></div>
+        <div class="schema-field"><span class="sf-name">avg_rating</span><span class="sf-type">numeric(3,2)</span></div>
+      </div>
+    </div>
+    <div class="schema-entity">
+      <div class="schema-header"><span class="schema-entity-name">matters</span><span class="schema-entity-tag">core transaction</span></div>
+      <div class="schema-fields">
+        <div class="schema-field"><span class="sf-name">id</span><span class="sf-type">uuid</span><span class="sf-pk">PK</span></div>
+        <div class="schema-field"><span class="sf-name">lawyer_id</span><span class="sf-type">uuid</span><span class="sf-fk">FK</span></div>
+        <div class="schema-field"><span class="sf-name">client_id</span><span class="sf-type">uuid</span><span class="sf-fk">FK</span></div>
+        <div class="schema-field"><span class="sf-name">status</span><span class="sf-type">enum</span></div>
+        <div class="schema-field"><span class="sf-name">agreed_fee</span><span class="sf-type">numeric(12,2)</span></div>
+        <div class="schema-field"><span class="sf-name">currency</span><span class="sf-type">char(3)</span></div>
+        <div class="schema-field"><span class="sf-name">escrow_ref</span><span class="sf-type">text</span></div>
+        <div class="schema-field"><span class="sf-name">jurisdiction</span><span class="sf-type">char(2)</span></div>
+      </div>
+    </div>
+    <div class="schema-entity">
+      <div class="schema-header"><span class="schema-entity-name">documents</span><span class="schema-entity-tag">vault + drafts</span></div>
+      <div class="schema-fields">
+        <div class="schema-field"><span class="sf-name">id</span><span class="sf-type">uuid</span><span class="sf-pk">PK</span></div>
+        <div class="schema-field"><span class="sf-name">matter_id</span><span class="sf-type">uuid</span><span class="sf-fk">FK</span></div>
+        <div class="schema-field"><span class="sf-name">doc_type</span><span class="sf-type">enum</span></div>
+        <div class="schema-field"><span class="sf-name">s3_key</span><span class="sf-type">text</span></div>
+        <div class="schema-field"><span class="sf-name">hash_sha256</span><span class="sf-type">text</span></div>
+        <div class="schema-field"><span class="sf-name">version</span><span class="sf-type">integer</span></div>
+        <div class="schema-field"><span class="sf-name">signed_at</span><span class="sf-type">timestamptz</span></div>
+        <div class="schema-field"><span class="sf-name">ai_generated</span><span class="sf-type">boolean</span></div>
+      </div>
+    </div>
+    <div class="schema-entity">
+      <div class="schema-header"><span class="schema-entity-name">ai_sessions</span><span class="schema-entity-tag">workspace logs</span></div>
+      <div class="schema-fields">
+        <div class="schema-field"><span class="sf-name">id</span><span class="sf-type">uuid</span><span class="sf-pk">PK</span></div>
+        <div class="schema-field"><span class="sf-name">user_id</span><span class="sf-type">uuid</span><span class="sf-fk">FK</span></div>
+        <div class="schema-field"><span class="sf-name">session_type</span><span class="sf-type">enum</span></div>
+        <div class="schema-field"><span class="sf-name">model_used</span><span class="sf-type">text</span></div>
+        <div class="schema-field"><span class="sf-name">jurisdiction</span><span class="sf-type">char(2)</span></div>
+        <div class="schema-field"><span class="sf-name">tokens_in</span><span class="sf-type">integer</span></div>
+        <div class="schema-field"><span class="sf-name">tokens_out</span><span class="sf-type">integer</span></div>
+        <div class="schema-field"><span class="sf-name">lawyer_rating</span><span class="sf-type">smallint</span></div>
+      </div>
+    </div>
+    <div class="schema-entity">
+      <div class="schema-header"><span class="schema-entity-name">payments</span><span class="schema-entity-tag">financial ledger</span></div>
+      <div class="schema-fields">
+        <div class="schema-field"><span class="sf-name">id</span><span class="sf-type">uuid</span><span class="sf-pk">PK</span></div>
+        <div class="schema-field"><span class="sf-name">matter_id</span><span class="sf-type">uuid</span><span class="sf-fk">FK</span></div>
+        <div class="schema-field"><span class="sf-name">paystack_ref</span><span class="sf-type">text</span><span class="sf-idx">idx</span></div>
+        <div class="schema-field"><span class="sf-name">amount</span><span class="sf-type">numeric(12,2)</span></div>
+        <div class="schema-field"><span class="sf-name">direction</span><span class="sf-type">enum</span></div>
+        <div class="schema-field"><span class="sf-name">status</span><span class="sf-type">enum</span></div>
+        <div class="schema-field"><span class="sf-name">escrow_held_at</span><span class="sf-type">timestamptz</span></div>
+        <div class="schema-field"><span class="sf-name">released_at</span><span class="sf-type">timestamptz</span></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- D02: API SPEC -->
+<div class="prd-section s-anchor" id="api-spec">
+  <div class="s-header">
+    <div class="s-num">D02</div>
+    <div>
+      <h2 class="s-title">API <em>specification</em></h2>
+      <p class="s-desc">Core REST API endpoints. All responses are JSON. Authentication via Bearer JWT. Rate limiting via API key tier.</p>
+    </div>
+  </div>
+
+  <div class="api-block">
+    <div class="api-header">
+      <span class="api-method m-post">POST</span>
+      <span class="api-path">/api/v1/ai/draft</span>
+      <span class="api-desc">Generate a legal document draft</span>
+    </div>
+    <div class="api-body">
+<span class="a-comment">// Request body</span>
+<br>{
+<br>&nbsp;&nbsp;<span class="a-key">"type"</span>: <span class="a-str">"shareholders_agreement"</span>, <span class="a-req">REQUIRED</span> <span class="a-comment">// enum: sha | nda | employment | lease | supply | jv | loan | demand_letter</span>
+<br>&nbsp;&nbsp;<span class="a-key">"jurisdiction"</span>: <span class="a-str">"NG"</span>, <span class="a-req">REQUIRED</span> <span class="a-comment">// ISO 3166-1 alpha-2</span>
+<br>&nbsp;&nbsp;<span class="a-key">"instructions"</span>: <span class="a-str">"string"</span>, <span class="a-req">REQUIRED</span> <span class="a-comment">// plain English instructions, max 2000 chars</span>
+<br>&nbsp;&nbsp;<span class="a-key">"representing"</span>: <span class="a-str">"party_a"</span>, <span class="a-opt">optional</span> <span class="a-comment">// which party the lawyer represents — affects protective language</span>
+<br>&nbsp;&nbsp;<span class="a-key">"tone"</span>: <span class="a-str">"balanced"</span>, <span class="a-opt">optional</span> <span class="a-comment">// balanced | protective | commercial</span>
+<br>&nbsp;&nbsp;<span class="a-key">"matter_id"</span>: <span class="a-str">"uuid"</span>, <span class="a-opt">optional</span> <span class="a-comment">// attach draft to a matter</span>
+<br>}
+<br><br><span class="a-comment">// Response 200</span>
+<br>{
+<br>&nbsp;&nbsp;<span class="a-key">"draft_id"</span>: <span class="a-v">"uuid"</span>,
+<br>&nbsp;&nbsp;<span class="a-key">"document_url"</span>: <span class="a-str">"https://app.legalerrand.com/docs/{id}"</span>,
+<br>&nbsp;&nbsp;<span class="a-key">"compliance_ref"</span>: <span class="a-str">"CAMA 2020, Companies Regs 2021"</span>,
+<br>&nbsp;&nbsp;<span class="a-key">"clause_count"</span>: <span class="a-v">22</span>,
+<br>&nbsp;&nbsp;<span class="a-key">"risk_score"</span>: <span class="a-str">"low"</span>, <span class="a-comment">// low | medium | high</span>
+<br>&nbsp;&nbsp;<span class="a-key">"tokens_used"</span>: <span class="a-v">3840</span>,
+<br>&nbsp;&nbsp;<span class="a-key">"generation_ms"</span>: <span class="a-v">8420</span>
+<br>}
+    </div>
+  </div>
+
+  <div class="api-block">
+    <div class="api-header">
+      <span class="api-method m-post">POST</span>
+      <span class="api-path">/api/v1/ai/review</span>
+      <span class="api-desc">Review and risk-flag an uploaded document</span>
+    </div>
+    <div class="api-body">
+<span class="a-comment">// Request body (multipart/form-data)</span>
+<br>{
+<br>&nbsp;&nbsp;<span class="a-key">"document"</span>: <span class="a-str">file</span>, <span class="a-req">REQUIRED</span> <span class="a-comment">// PDF or .docx, max 10MB</span>
+<br>&nbsp;&nbsp;<span class="a-key">"jurisdiction"</span>: <span class="a-str">"NG"</span>, <span class="a-req">REQUIRED</span>
+<br>&nbsp;&nbsp;<span class="a-key">"representing"</span>: <span class="a-str">"party_a"</span>, <span class="a-opt">optional</span>
+<br>&nbsp;&nbsp;<span class="a-key">"focus_areas"</span>: <span class="a-str">["payment_terms","termination","ip"]</span>, <span class="a-opt">optional</span>
+<br>}
+<br><br><span class="a-comment">// Response 200</span>
+<br>{
+<br>&nbsp;&nbsp;<span class="a-key">"review_id"</span>: <span class="a-v">"uuid"</span>,
+<br>&nbsp;&nbsp;<span class="a-key">"overall_risk"</span>: <span class="a-str">"medium"</span>,
+<br>&nbsp;&nbsp;<span class="a-key">"risk_score"</span>: <span class="a-v">62</span>, <span class="a-comment">// 0-100, lower = lower risk</span>
+<br>&nbsp;&nbsp;<span class="a-key">"flagged_clauses"</span>: [
+<br>&nbsp;&nbsp;&nbsp;&nbsp;{ <span class="a-key">"clause_num"</span>: <span class="a-v">8</span>, <span class="a-key">"risk"</span>: <span class="a-str">"high"</span>, <span class="a-key">"issue"</span>: <span class="a-str">"Unlimited liability — unenforceable under s.22 CAMA"</span>, <span class="a-key">"suggestion"</span>: <span class="a-str">"Cap liability at total contract value"</span> }
+<br>&nbsp;&nbsp;],
+<br>&nbsp;&nbsp;<span class="a-key">"missing_clauses"</span>: <span class="a-str">["dispute_resolution","governing_law","force_majeure"]</span>,
+<br>&nbsp;&nbsp;<span class="a-key">"redline_url"</span>: <span class="a-str">"https://app.legalerrand.com/docs/{id}/redline"</span>
+<br>}
+    </div>
+  </div>
+
+  <div class="api-block">
+    <div class="api-header">
+      <span class="api-method m-get">GET</span>
+      <span class="api-path">/api/v1/lawyers</span>
+      <span class="api-desc">Search and filter verified lawyers</span>
+    </div>
+    <div class="api-body">
+<span class="a-comment">// Query parameters</span>
+<br><span class="a-key">?practice_area</span>=<span class="a-str">corporate</span> <span class="a-opt">optional</span>
+<br><span class="a-key">&jurisdiction</span>=<span class="a-str">NG</span> <span class="a-opt">optional</span>
+<br><span class="a-key">&min_rating</span>=<span class="a-v">4.0</span> <span class="a-opt">optional</span>
+<br><span class="a-key">&max_hourly_ngn</span>=<span class="a-v">50000</span> <span class="a-opt">optional</span>
+<br><span class="a-key">&available</span>=<span class="a-str">true</span> <span class="a-opt">optional</span>
+<br><span class="a-key">&verified_only</span>=<span class="a-str">true</span> <span class="a-opt">optional</span>
+<br><span class="a-key">&sort</span>=<span class="a-str">best_match|rating|response_time|price_asc</span> <span class="a-opt">optional</span>
+<br><span class="a-key">&limit</span>=<span class="a-v">20</span>&<span class="a-key">offset</span>=<span class="a-v">0</span>
+<br><br><span class="a-comment">// Response 200 — array of lawyer profiles</span>
+<br>[{ <span class="a-key">"id"</span>: <span class="a-v">"uuid"</span>, <span class="a-key">"name"</span>: <span class="a-str">"string"</span>, <span class="a-key">"bar_verified"</span>: <span class="a-str">true</span>, <span class="a-key">"avg_rating"</span>: <span class="a-v">4.9</span>, <span class="a-key">"response_time_hrs"</span>: <span class="a-v">1.8</span>, <span class="a-key">"match_score"</span>: <span class="a-v">0.94</span> }]
+    </div>
+  </div>
+
+  <div class="api-block">
+    <div class="api-header">
+      <span class="api-method m-post">POST</span>
+      <span class="api-path">/api/v1/matters/{id}/escrow/fund</span>
+      <span class="api-desc">Initiate escrow funding for a matter</span>
+    </div>
+    <div class="api-body">
+<span class="a-comment">// Triggers Paystack payment initialisation</span>
+<br>{
+<br>&nbsp;&nbsp;<span class="a-key">"amount_ngn"</span>: <span class="a-v">65000</span>, <span class="a-req">REQUIRED</span>
+<br>&nbsp;&nbsp;<span class="a-key">"payment_method"</span>: <span class="a-str">"card|bank_transfer|ussd|mobile_money"</span>, <span class="a-req">REQUIRED</span>
+<br>&nbsp;&nbsp;<span class="a-key">"client_email"</span>: <span class="a-str">"string"</span> <span class="a-req">REQUIRED</span>
+<br>}
+<br><br><span class="a-comment">// Response — Paystack checkout URL</span>
+<br>{ <span class="a-key">"payment_url"</span>: <span class="a-str">"https://checkout.paystack.com/..."</span>, <span class="a-key">"escrow_ref"</span>: <span class="a-str">"LE-2026-XXXXX"</span> }
+    </div>
+  </div>
+</div>
+
+<!-- D03: SECURITY -->
+<div class="prd-section s-anchor" id="security">
+  <div class="s-header">
+    <div class="s-num">D03</div>
+    <div>
+      <h2 class="s-title">Security <em>framework</em></h2>
+    </div>
+  </div>
+  <div class="g2">
+    <div class="card">
+      <div class="card-title">Application security</div>
+      <ul class="bullets" style="margin-top:8px">
+        <li class="bullet"><span class="bdot"></span><strong>Authentication:</strong> Supabase Auth with custom BVN layer. JWTs with 15-minute expiry. Refresh token rotation on every use.</li>
+        <li class="bullet"><span class="bdot"></span><strong>Authorisation:</strong> Row-Level Security (RLS) in PostgreSQL — lawyers can only see their own matters; clients can only see their own documents. No client-side permission checks.</li>
+        <li class="bullet"><span class="bdot"></span><strong>API security:</strong> Rate limiting (100 req/min default). API key management for third-party integrations. OWASP Top 10 mitigation in all endpoints.</li>
+        <li class="bullet"><span class="bdot"></span><strong>Input validation:</strong> All user input sanitised. SQL injection prevented by parameterised queries via Supabase. File uploads scanned via ClamAV before storage.</li>
+        <li class="bullet"><span class="bdot"></span><strong>Secrets management:</strong> AWS Secrets Manager for all API keys. No secrets in environment variables in production. Vault rotation every 90 days.</li>
+      </ul>
+    </div>
+    <div class="card">
+      <div class="card-title">Data security</div>
+      <ul class="bullets" style="margin-top:8px">
+        <li class="bullet"><span class="bdot"></span><strong>Encryption at rest:</strong> AES-256 for all stored documents. BVN hashes never stored in plaintext — one-way hash with salt.</li>
+        <li class="bullet"><span class="bdot"></span><strong>Encryption in transit:</strong> TLS 1.3 enforced. HSTS preloaded. Certificate pinning in mobile apps.</li>
+        <li class="bullet"><span class="bdot"></span><strong>Document vault:</strong> Each document has a unique S3 key with a SHA-256 integrity hash stored in the database. Any tampering is detectable.</li>
+        <li class="bullet"><span class="bdot"></span><strong>Audit logs:</strong> Every data access, modification, and deletion is logged immutably in a separate append-only audit table. Accessible to admins only.</li>
+        <li class="bullet"><span class="bdot"></span><strong>Penetration testing:</strong> Annual external pentest. Bug bounty programme launched with first public release.</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<!-- D04: AI OPS -->
+<div class="prd-section s-anchor" id="ai-ops">
+  <div class="s-header">
+    <div class="s-num">D04</div>
+    <div>
+      <h2 class="s-title">AI ops & <em>MLOps</em></h2>
+      <p class="s-desc">How LegalErrand trains, deploys, monitors, and improves its AI models continuously — without shipping hallucinations to lawyers and clients.</p>
+    </div>
+  </div>
+  <div class="terminal">
+    <div class="term-bar">
+      <div class="t-dot" style="background:#E24B4A"></div>
+      <div class="t-dot" style="background:#EF9F27"></div>
+      <div class="t-dot" style="background:#639922"></div>
+      <div class="term-lbl">mlops-pipeline.yml — LegalErrand AI</div>
+    </div>
+    <div class="term-body">
+<span class="t-c">## AI Quality Gates — every output must pass before delivery</span>
+<br><br><span class="t-k">citation_verification</span>:
+<br>&nbsp;&nbsp;<span class="t-k">check</span>: <span class="t-s">every case citation exists in LawPavilion + Gazette index</span>
+<br>&nbsp;&nbsp;<span class="t-k">action_on_fail</span>: <span class="t-v">strip_citation_and_flag_for_review</span>
+<br>&nbsp;&nbsp;<span class="t-k">tolerance</span>: <span class="t-v">zero</span> <span class="t-c"># no hallucinated citations ever reach a lawyer</span>
+<br><br><span class="t-k">confidence_gate</span>:
+<br>&nbsp;&nbsp;<span class="t-k">threshold</span>: <span class="t-v">0.82</span> <span class="t-c"># below this, output flagged for human review</span>
+<br>&nbsp;&nbsp;<span class="t-k">high_risk_types</span>: [<span class="t-s">pleadings</span>, <span class="t-s">regulatory_analysis</span>, <span class="t-s">ip_advice</span>]
+<br>&nbsp;&nbsp;<span class="t-k">threshold_high_risk</span>: <span class="t-v">0.91</span>
+<br><br><span class="t-k">feedback_loop</span>:
+<br>&nbsp;&nbsp;<span class="t-k">lawyer_ratings</span>: <span class="t-s">collect 1-5 stars + comment on every AI output</span>
+<br>&nbsp;&nbsp;<span class="t-k">low_rating_threshold</span>: <span class="t-v">3</span> <span class="t-c"># triggers immediate ML team review</span>
+<br>&nbsp;&nbsp;<span class="t-k">retraining_trigger</span>: <span class="t-s">weekly batch if avg rating drops below 4.1</span>
+<br><br><span class="t-k">model_versioning</span>:
+<br>&nbsp;&nbsp;<span class="t-k">strategy</span>: <span class="t-s">blue_green</span> <span class="t-c"># new model deployed to 10% of requests first</span>
+<br>&nbsp;&nbsp;<span class="t-k">eval_period</span>: <span class="t-v">72h</span>
+<br>&nbsp;&nbsp;<span class="t-k">promotion_threshold</span>: <span class="t-s">new model must beat incumbent on all 5 legal evals</span>
+<br>&nbsp;&nbsp;<span class="t-k">rollback_trigger</span>: <span class="t-s">any eval regression > 2% triggers immediate rollback</span>
+<br><br><span class="t-k">corpus_updates</span>:
+<br>&nbsp;&nbsp;<span class="t-k">frequency</span>: <span class="t-v">quarterly</span>
+<br>&nbsp;&nbsp;<span class="t-k">sources</span>: [<span class="t-s">lawpavilion_api</span>, <span class="t-s">ng_federal_gazette</span>, <span class="t-s">cac_regulations</span>, <span class="t-s">cbn_circulars</span>]
+<br>&nbsp;&nbsp;<span class="t-k">human_review</span>: <span class="t-s">all new training data reviewed by qualified lawyer before inclusion</span>
+    </div>
+  </div>
+</div>
+
+<hr class="divider-heavy">
+
+<!-- ═══ DESIGN SYSTEM ═══ -->
+<div class="section-flag" style="color:var(--g600)">Design & UX</div>
+
+<!-- X01: DESIGN SYSTEM -->
+<div class="prd-section s-anchor" id="design-system">
+  <div class="s-header">
+    <div class="s-num">X01</div>
+    <div>
+      <h2 class="s-title">Design <em>system</em></h2>
+      <p class="s-desc">Every pixel of LegalErrand communicates trust, authority, and warmth. The design system ensures this is consistent across every screen, platform, and interaction — built to scale from 10 to 10 million users without redesigning.</p>
+    </div>
+  </div>
+
+  <!-- Colour system -->
+  <div style="margin-bottom:28px">
+    <div style="font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.08em;color:var(--ink4);margin-bottom:12px">Colour system</div>
+    <div class="ds-swatch-row">
+      <div class="ds-swatch" style="background:#0d2414" title="Green 900"><div class="ds-swatch-label" style="color:var(--g200)">G900</div></div>
+      <div class="ds-swatch" style="background:#122d1a"><div class="ds-swatch-label" style="color:var(--g200)">G800</div></div>
+      <div class="ds-swatch" style="background:#1a4226"><div class="ds-swatch-label" style="color:var(--g200)">G700</div></div>
+      <div class="ds-swatch" style="background:#1f5230"><div class="ds-swatch-label" style="color:#fff">G600</div></div>
+      <div class="ds-swatch" style="background:#276640"><div class="ds-swatch-label" style="color:#fff">G500</div></div>
+      <div class="ds-swatch" style="background:#3a8a58"><div class="ds-swatch-label" style="color:#fff">G400</div></div>
+      <div class="ds-swatch" style="background:#5dac7a"><div class="ds-swatch-label" style="color:#fff">G300</div></div>
+      <div class="ds-swatch" style="background:#9fd4b4"><div class="ds-swatch-label" style="color:var(--g800)">G200</div></div>
+      <div class="ds-swatch" style="background:#d4eddf"><div class="ds-swatch-label" style="color:var(--g800)">G100</div></div>
+      <div class="ds-swatch" style="background:#edf7f1"><div class="ds-swatch-label" style="color:var(--g800)">G50</div></div>
+    </div>
+    <div class="ds-swatch-row">
+      <div class="ds-swatch" style="background:#3d2600"><div class="ds-swatch-label" style="color:var(--au200)">A900</div></div>
+      <div class="ds-swatch" style="background:#6b4200"><div class="ds-swatch-label" style="color:var(--au200)">A800</div></div>
+      <div class="ds-swatch" style="background:#8f5a00"><div class="ds-swatch-label" style="color:#fff">A700</div></div>
+      <div class="ds-swatch" style="background:#b37200"><div class="ds-swatch-label" style="color:#fff">A600</div></div>
+      <div class="ds-swatch" style="background:#cc8800"><div class="ds-swatch-label" style="color:#fff">A500</div></div>
+      <div class="ds-swatch" style="background:#e6a020"><div class="ds-swatch-label" style="color:#fff">A400</div></div>
+      <div class="ds-swatch" style="background:#f5bc50"><div class="ds-swatch-label" style="color:var(--au900)">A300</div></div>
+      <div class="ds-swatch" style="background:#fad68a"><div class="ds-swatch-label" style="color:var(--au900)">A200</div></div>
+      <div class="ds-swatch" style="background:#fceec7"><div class="ds-swatch-label" style="color:var(--au900)">A100</div></div>
+      <div class="ds-swatch" style="background:#fef9ed"><div class="ds-swatch-label" style="color:var(--au900)">A50</div></div>
+    </div>
+    <div class="ds-swatch-row">
+      <div class="ds-swatch" style="background:#0f1a13"><div class="ds-swatch-label" style="color:rgba(255,255,255,.5)">Ink</div></div>
+      <div class="ds-swatch" style="background:#2a3d2f"><div class="ds-swatch-label" style="color:rgba(255,255,255,.5)">Ink2</div></div>
+      <div class="ds-swatch" style="background:#4a6050"><div class="ds-swatch-label" style="color:#fff">Ink3</div></div>
+      <div class="ds-swatch" style="background:#7a9480"><div class="ds-swatch-label" style="color:#fff">Ink4</div></div>
+      <div class="ds-swatch" style="background:#b0c4b8"><div class="ds-swatch-label" style="color:var(--ink)">Ink5</div></div>
+      <div class="ds-swatch" style="background:#faf8f3"><div class="ds-swatch-label" style="color:var(--ink3)">Cream</div></div>
+      <div class="ds-swatch" style="background:#f3f0e8"><div class="ds-swatch-label" style="color:var(--ink3)">Cream2</div></div>
+      <div class="ds-swatch" style="background:#e8e4d8"><div class="ds-swatch-label" style="color:var(--ink3)">Cream3</div></div>
+    </div>
+  </div>
+
+  <!-- Typography -->
+  <div style="margin-bottom:28px">
+    <div style="font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.08em;color:var(--ink4);margin-bottom:12px">Typography</div>
+    <div class="g2">
+      <div class="ds-type-row">
+        <div class="ds-type-sample">Legal<em>Errand</em></div>
+        <div style="font-family:var(--fd);font-size:20px;color:var(--ink3);font-style:italic;margin-bottom:4px">"Your legal life, handled."</div>
+        <div class="ds-type-meta">Playfair Display — Display font. Used for: headlines, logo, hero text, pull quotes, section headers. Weights: 400 (regular + italic), 600, 700.</div>
+      </div>
+      <div class="ds-type-row">
+        <div style="font-size:28px;font-weight:500;color:var(--ink);margin-bottom:4px">LegalErrand Platform</div>
+        <div style="font-size:16px;color:var(--ink3);margin-bottom:4px">The operating system for the legal profession — connecting lawyers, clients, and students.</div>
+        <div style="font-size:13px;color:var(--ink4);font-family:var(--fm);margin-bottom:4px">const matter = await getLegalHelp();</div>
+        <div class="ds-type-meta">DM Sans — UI font. Used for: all interface text, body copy, labels. DM Mono — code and data display only. Weights: 300 light, 400 regular, 500 medium (no bold).</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Spacing -->
+  <div style="margin-bottom:28px">
+    <div style="font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.08em;color:var(--ink4);margin-bottom:12px">Spacing scale (4px base)</div>
+    <div class="ds-spacing">
+      <div class="ds-space-item"><div class="ds-space-block" style="height:4px"></div><div class="ds-space-label">4px</div></div>
+      <div class="ds-space-item"><div class="ds-space-block" style="height:8px"></div><div class="ds-space-label">8px</div></div>
+      <div class="ds-space-item"><div class="ds-space-block" style="height:12px"></div><div class="ds-space-label">12px</div></div>
+      <div class="ds-space-item"><div class="ds-space-block" style="height:16px"></div><div class="ds-space-label">16px</div></div>
+      <div class="ds-space-item"><div class="ds-space-block" style="height:24px"></div><div class="ds-space-label">24px</div></div>
+      <div class="ds-space-item"><div class="ds-space-block" style="height:32px"></div><div class="ds-space-label">32px</div></div>
+      <div class="ds-space-item"><div class="ds-space-block" style="height:48px"></div><div class="ds-space-label">48px</div></div>
+      <div class="ds-space-item"><div class="ds-space-block" style="height:64px"></div><div class="ds-space-label">64px</div></div>
+      <div class="ds-space-item"><div class="ds-space-block" style="height:96px"></div><div class="ds-space-label">96px</div></div>
+    </div>
+  </div>
+
+  <!-- Components -->
+  <div style="font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.08em;color:var(--ink4);margin-bottom:12px">Component library</div>
+  <div class="g2">
+    <div>
+      <div class="ds-comp">
+        <div class="ds-comp-label">Buttons</div>
+        <div class="ds-btn-row">
+          <button class="ds-btn dsb-primary">Get started →</button>
+          <button class="ds-btn dsb-gold">Find a lawyer</button>
+          <button class="ds-btn dsb-secondary">Sign in</button>
+          <button class="ds-btn dsb-ghost">Learn more</button>
+          <button class="ds-btn dsb-danger">Delete matter</button>
+        </div>
+      </div>
+      <div class="ds-comp">
+        <div class="ds-comp-label">Form inputs</div>
+        <div class="ds-input-row">
+          <input class="ds-input" placeholder="Search for a lawyer..." style="flex:1">
+          <input class="ds-input" placeholder="Practice area" style="width:160px">
+        </div>
+      </div>
+      <div class="ds-comp">
+        <div class="ds-comp-label">Badges & status pills</div>
+        <div class="ds-badge-row">
+          <span class="ds-badge db-g">NBA Verified</span>
+          <span class="ds-badge db-au">Escrow active</span>
+          <span class="ds-badge db-r">Overdue</span>
+          <span class="ds-badge db-b">In review</span>
+          <span class="ds-badge db-p">AI draft</span>
+          <span class="ds-badge db-gray">Draft</span>
+        </div>
+      </div>
+    </div>
+    <div>
+      <div class="ds-comp">
+        <div class="ds-comp-label">Border radius tokens</div>
+        <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">
+          <div style="width:40px;height:40px;background:var(--g100);border-radius:4px;display:flex;align-items:center;justify-content:center;font-size:9px;color:var(--g700);font-family:var(--fm)">r4</div>
+          <div style="width:40px;height:40px;background:var(--g100);border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:9px;color:var(--g700);font-family:var(--fm)">r8</div>
+          <div style="width:40px;height:40px;background:var(--g100);border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:9px;color:var(--g700);font-family:var(--fm)">r12</div>
+          <div style="width:40px;height:40px;background:var(--g100);border-radius:16px;display:flex;align-items:center;justify-content:center;font-size:9px;color:var(--g700);font-family:var(--fm)">r16</div>
+          <div style="width:40px;height:40px;background:var(--g100);border-radius:24px;display:flex;align-items:center;justify-content:center;font-size:9px;color:var(--g700);font-family:var(--fm)">r24</div>
+          <div style="width:60px;height:40px;background:var(--g100);border-radius:9999px;display:flex;align-items:center;justify-content:center;font-size:9px;color:var(--g700);font-family:var(--fm)">rFull</div>
+        </div>
+      </div>
+      <div class="ds-comp">
+        <div class="ds-comp-label">Motion principles</div>
+        <div style="font-size:12px;color:var(--ink3);line-height:1.65">All transitions: <code style="font-family:var(--fm);background:var(--cr2);padding:1px 5px;border-radius:3px">200ms ease</code>. Hover states: <code style="font-family:var(--fm);background:var(--cr2);padding:1px 5px;border-radius:3px">translateY(-2px)</code> on cards. Page transitions: <code style="font-family:var(--fm);background:var(--cr2);padding:1px 5px;border-radius:3px">fadeUp 0.5s</code> staggered at 100ms per element. Never use animations > 500ms except for page load sequences. Respect prefers-reduced-motion.</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- X02: UX PRINCIPLES -->
+<div class="prd-section s-anchor" id="ux-principles">
+  <div class="s-header">
+    <div class="s-num">X02</div>
+    <div>
+      <h2 class="s-title">UX <em>principles</em></h2>
+    </div>
+  </div>
+  <div class="g3">
+    <div class="card surface"><div class="card-title" style="margin-bottom:6px">Zero legal literacy required</div><div class="card-body" style="margin-bottom:0">Every client-facing interface assumes the user knows nothing about law. No jargon, no forms with legal terminology, no "select your cause of action." Plain English everywhere. If a 22-year-old who has never interacted with a lawyer can complete the flow, the UX is working.</div></div>
+    <div class="card surface"><div class="card-title" style="margin-bottom:6px">Trust signals at every decision point</div><div class="card-body" style="margin-bottom:0">Every moment a user might hesitate — entering payment details, sharing a sensitive document, committing to a lawyer — there must be a visible trust signal nearby. Verified badge, escrow explanation, review count, dispute guarantee. Trust is not assumed; it is earned in each moment.</div></div>
+    <div class="card surface"><div class="card-title" style="margin-bottom:6px">One decision per screen</div><div class="card-body" style="margin-bottom:0">Clients making legal decisions are often stressed. The UX must never present more than one significant choice at a time. Each screen has one primary action. Clarity over completeness at every point of the funnel. Complexity is progressive — only reveal options when the user is ready for them.</div></div>
+    <div class="card surface"><div class="card-title" style="margin-bottom:6px">Lawyers are professionals, not users</div><div class="card-body" style="margin-bottom:0">The lawyer workspace is dense, powerful, and efficient. Lawyers are not fragile new users who need hand-holding. They are professionals who will master the tool quickly and expect it to respect their intelligence. Power user features are visible; not buried. Keyboard shortcuts work.</div></div>
+    <div class="card surface"><div class="card-title" style="margin-bottom:6px">Mobile-first, truly</div><div class="card-body" style="margin-bottom:0">Not responsive desktop design shrunk to mobile. Every flow is designed for a thumb on a 6-inch screen first. The desktop is the expansion, not the origin. This is non-negotiable for a Nigerian product where 85% of users are on mobile.</div></div>
+    <div class="card surface"><div class="card-title" style="margin-bottom:6px">Error states are human moments</div><div class="card-body" style="margin-bottom:0">When something goes wrong — payment fails, verification is pending, AI is unavailable — the error state should feel like a trusted colleague saying "hang on, let me sort this" rather than a machine showing a stack trace. Every error message is copy, not code.</div></div>
+  </div>
+</div>
+
+<!-- X03: ACCESSIBILITY -->
+<div class="prd-section s-anchor" id="accessibility">
+  <div class="s-header">
+    <div class="s-num">X03</div>
+    <div>
+      <h2 class="s-title"><em>Accessibility</em></h2>
+    </div>
+  </div>
+  <div class="card">
+    <div class="card-title">WCAG 2.1 AA compliance — minimum standard</div>
+    <div class="card-body">LegalErrand serves users who may have visual, motor, or cognitive differences. More importantly, it serves users who are stressed, in crisis (arrested, being evicted), or unfamiliar with digital interfaces. Accessibility is not a compliance exercise — it is a product quality standard.</div>
+    <div style="display:grid;grid-template-columns:repeat(2,1fr);gap:16px;margin-top:16px">
+      <ul class="bullets">
+        <li class="bullet"><span class="bdot"></span>All interactive elements keyboard navigable</li>
+        <li class="bullet"><span class="bdot"></span>Minimum 4.5:1 contrast ratio on all text</li>
+        <li class="bullet"><span class="bdot"></span>Screen reader compatibility (VoiceOver, TalkBack)</li>
+        <li class="bullet"><span class="bdot"></span>Focus indicators visible on all focusable elements</li>
+        <li class="bullet"><span class="bdot"></span>prefers-reduced-motion respected throughout</li>
+      </ul>
+      <ul class="bullets">
+        <li class="bullet"><span class="bdot"></span>No colour as the only signal (red = error also needs icon + text)</li>
+        <li class="bullet"><span class="bdot"></span>All images have descriptive alt text</li>
+        <li class="bullet"><span class="bdot"></span>Touch targets minimum 44×44px on mobile</li>
+        <li class="bullet"><span class="bdot"></span>Text resizeable to 200% without horizontal scroll</li>
+        <li class="bullet"><span class="bdot"></span>Low-literacy mode: simplified language toggle for client-facing AI output</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<hr class="divider-heavy">
+
+<!-- ═══ INVESTOR NARRATIVE ═══ -->
+<div class="section-flag" style="color:var(--au600)">Investor narrative</div>
+
+<!-- I01: INVESTOR THESIS -->
+<div class="prd-section s-anchor" id="pitch">
+  <div class="s-header">
+    <div class="s-num">I01</div>
+    <div>
+      <h2 class="s-title">Investor <em>thesis</em></h2>
+    </div>
+  </div>
+  <div class="inv-card">
+    <div class="inv-quote">
+      "The legal profession in Africa is a $8B market that runs on WhatsApp and hustle. 
+      <span>LegalErrand is building the infrastructure layer</span> that turns 120,000 skilled Nigerian lawyers into 
+      a digitally-organised, AI-augmented professional force — while simultaneously making legal help 
+      accessible to 220 million people who currently cannot afford it."
+    </div>
+    <div class="inv-attr">The LegalErrand investment thesis — Seed deck, 2026</div>
+  </div>
+
+  <div class="g2" style="margin-top:24px">
+    <div class="card gold">
+      <div class="card-tag tag-au">Why this company</div>
+      <div class="card-title">Three-sided marketplace with AI at the core</div>
+      <div class="card-body">Most legal marketplaces are two-sided (lawyer + client). LegalErrand is three-sided — adding law students as a third user type that lowers cost, builds talent supply, and creates a flywheel no competitor has. The AI layer creates daily usage that transforms the platform from a referral service into a practice management system.</div>
+    </div>
+    <div class="card">
+      <div class="card-tag tag-g">Why Nigeria</div>
+      <div class="card-title">Largest legal profession in Africa, zero incumbents</div>
+      <div class="card-body">120,000 lawyers. 220 million people. ₦2.1T legal services market. Zero serious legaltech competitors. Growing startup ecosystem creating first-generation SME legal demand. Young, digitally-native population. NBA open to technology. This is the Stripe-for-Africa moment for legal services.</div>
+    </div>
+    <div class="card">
+      <div class="card-tag tag-b">Why now</div>
+      <div class="card-title">GenAI finally makes legal AI trustworthy</div>
+      <div class="card-body">Legal AI has been promised for 20 years. The first generation failed (expert systems were too rigid). The second generation failed (machine learning couldn't reason about law). The third generation — LLMs with RAG, trained on jurisdiction-specific corpora — actually works. 2025–2026 is the first moment this product is technically possible to build responsibly.</div>
+    </div>
+    <div class="card dark">
+      <div class="card-tag tag-d">Why this team</div>
+      <div class="card-title">Rare combination: legal credibility + technical depth</div>
+      <div class="card-body">The founding team must be deeply credible in Nigerian legal culture (lawyers trust other lawyers first) and technically sophisticated enough to build and ship an AI-powered marketplace. Most legal founders can't build. Most technical founders can't sell to lawyers. LegalErrand needs both in the same founding team.</div>
+    </div>
+  </div>
+</div>
+
+<!-- I02: WHY NOW -->
+<div class="prd-section s-anchor" id="why-now">
+  <div class="s-header">
+    <div class="s-num">I02</div>
+    <div>
+      <h2 class="s-title">Why <em>now</em></h2>
+      <p class="s-desc">Five converging forces that make 2026 the right moment to build LegalErrand — and make any earlier or later timing worse.</p>
+    </div>
+  </div>
+  <div class="g2" style="gap:12px">
+    <div class="card surface"><div style="font-size:32px;font-weight:700;font-family:var(--fd);color:var(--g700);margin-bottom:8px">01.</div><div class="card-title" style="margin-bottom:6px">GenAI legal reasoning is finally trustworthy</div><div class="card-body" style="margin-bottom:0">Claude, GPT-4, and Gemini can now reason about law in ways that make AI-assisted legal drafting safe for professional use. This wasn't true in 2022. The technology window is open — and first-movers in vertical AI will be very hard to displace.</div></div>
+    <div class="card surface"><div style="font-size:32px;font-weight:700;font-family:var(--fd);color:var(--au600);margin-bottom:8px">02.</div><div class="card-title" style="margin-bottom:6px">Nigeria's SME boom is creating massive unmet legal demand</div><div class="card-body" style="margin-bottom:0">Nigeria has 40M+ SMEs, a rapidly growing startup ecosystem, and a CAMA 2020 reform that simplified company registration. These businesses need legal infrastructure — contracts, employment law, data protection compliance — and they can't afford big firms.</div></div>
+    <div class="card surface"><div style="font-size:32px;font-weight:700;font-family:var(--fd);color:var(--g700);margin-bottom:8px">03.</div><div class="card-title" style="margin-bottom:6px">Paystack, Flutterwave, and BVN make trust infrastructure possible</div><div class="card-body" style="margin-bottom:0">Three years ago, building an escrow system in Nigeria required a CBN licence and millions in compliance spend. Today, Paystack's split payment API handles it. BVN verification via API makes KYC instant. The financial infrastructure that LegalErrand depends on didn't exist at scale until 2022–2024.</div></div>
+    <div class="card surface"><div style="font-size:32px;font-weight:700;font-family:var(--fd);color:var(--au600);margin-bottom:8px">04.</div><div class="card-title" style="margin-bottom:6px">Young Nigerian lawyers are desperate for a better path</div><div class="card-body" style="margin-bottom:0">The 2020–2024 cohort of Nigerian lawyers has watched the Andela generation, the Cowrywise generation, and the Flutterwave generation build global tech companies from Lagos. They want the same for legal. The cultural permission to be a "tech lawyer" has never been higher.</div></div>
+  </div>
+</div>
+
+<!-- I03: THE ASK -->
+<div class="prd-section s-anchor" id="ask">
+  <div class="s-header">
+    <div class="s-num">I03</div>
+    <div>
+      <h2 class="s-title">The <em>ask</em></h2>
+    </div>
+  </div>
+  <div class="inv-card" style="background:var(--au800)">
+    <div class="inv-quote" style="font-size:24px">
+      We are raising <span>$2.5M seed</span> to build the MVP, recruit 500 verified lawyers, 
+      launch LegalErrand Academy with 200 students, and reach ₦122M ARR within 12 months. 
+      <span>We are building Africa's legal infrastructure.</span> We want investors who understand 
+      that this is a 10-year company with a $500M+ outcome, not a feature looking for an exit.
+    </div>
+    <div class="inv-attr">Raise structure: $2.5M on a SAFE with $15M cap, no discount. Lead investor gets board observer seat.</div>
+  </div>
+
+  <div class="g3" style="margin-top:24px">
+    <div class="card surface">
+      <div class="card-title">What we need from investors beyond capital</div>
+      <ul class="bullets" style="margin-top:8px">
+        <li class="bullet"><span class="bdot"></span>Introductions to 3–5 large Nigerian law firms for first enterprise pilots</li>
+        <li class="bullet"><span class="bdot"></span>NBA council relationships at governance level</li>
+        <li class="bullet"><span class="bdot"></span>Portfolio company referrals as first clients</li>
+        <li class="bullet"><span class="bdot"></span>Connections to UK/US legal tech ecosystem for Series A positioning</li>
+      </ul>
+    </div>
+    <div class="card surface">
+      <div class="card-title">Target investor profile</div>
+      <ul class="bullets" style="margin-top:8px">
+        <li class="bullet"><span class="bdot"></span>Africa-focused VC with Nigeria portfolio (Ventures Platform, Microtraction, TLcom)</li>
+        <li class="bullet"><span class="bdot"></span>Legal tech specialist investors globally (Legaltech Fund, QED legal portfolio)</li>
+        <li class="bullet"><span class="bdot"></span>Strategic angels: senior Nigerian lawyers, fintech founders, diaspora professionals</li>
+        <li class="bullet"><span class="bdot"></span>Not: generic AI VCs with no Africa context or legal domain understanding</li>
+      </ul>
+    </div>
+    <div class="card surface">
+      <div class="card-title">Deal terms</div>
+      <ul class="bullets" style="margin-top:8px">
+        <li class="bullet"><span class="bdot"></span>Instrument: YC-standard SAFE</li>
+        <li class="bullet"><span class="bdot"></span>Valuation cap: $15M</li>
+        <li class="bullet"><span class="bdot"></span>No discount (clean terms)</li>
+        <li class="bullet"><span class="bdot"></span>Lead investor: board observer seat</li>
+        <li class="bullet"><span class="bdot"></span>Pro-rata rights for follow-on for $500K+ investors</li>
+        <li class="bullet"><span class="bdot"></span>Monthly investor updates via Visible.vc</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="callout co-au" style="margin-top:32px">
+    <div class="co-title">The final word</div>
+    <div class="co-body">LegalErrand is not an app. It is a movement. The legal profession in Nigeria — and across Africa — is one of the last major economic sectors that has not been transformed by technology. We are building the company that changes that. We are building for Adaeze, who is brilliant and drowning. For Emeka, who is afraid. For Fatima, who is ready. And for the 220 million Nigerians who deserve access to justice. The window is open. The team is ready. The time is now.</div>
+  </div>
+</div>
+
+</main>
+</div>
+
+<!-- EXPORT BAR -->
+<div class="export-bar">
+  <button class="export-btn eb-sec" onclick="window.print()">Print / PDF</button>
+  <button class="export-btn eb-primary" onclick="alert('Link copied.')">Share</button>
+</div>
+
+<script>
+const items = document.querySelectorAll('.sb-item');
+const sections = document.querySelectorAll('.s-anchor');
+function updateActive(){
+  let current='';
+  sections.forEach(s=>{
+    const r=s.getBoundingClientRect();
+    if(r.top<=100) current=s.id;
+  });
+  items.forEach(i=>{
+    i.classList.toggle('active', i.getAttribute('href')==='#'+current);
+  });
+}
+window.addEventListener('scroll',updateActive,{passive:true});
+updateActive();
+items.forEach(item=>{
+  item.addEventListener('click',function(){
+    items.forEach(i=>i.classList.remove('active'));
+    this.classList.add('active');
+  });
+});
+</script>
+</body>
+</html>

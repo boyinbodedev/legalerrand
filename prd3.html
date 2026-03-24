@@ -1,0 +1,3742 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LegalErrand — Law Firm Practice Management Suite PRD</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400;1,600&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300&family=DM+Mono:wght@400;500&display=swap"
+        rel="stylesheet">
+    <style>
+        :root {
+            --g950: #0a1a0f;
+            --g900: #0d2414;
+            --g800: #122d1a;
+            --g700: #1a4226;
+            --g600: #1f5230;
+            --g500: #276640;
+            --g400: #3a8a58;
+            --g300: #5dac7a;
+            --g200: #9fd4b4;
+            --g100: #d4eddf;
+            --g50: #edf7f1;
+            --au900: #3d2600;
+            --au800: #6b4200;
+            --au700: #8f5a00;
+            --au600: #b37200;
+            --au500: #cc8800;
+            --au400: #e6a020;
+            --au300: #f5bc50;
+            --au200: #fad68a;
+            --au100: #fceec7;
+            --au50: #fef9ed;
+            --cr: #faf8f3;
+            --cr2: #f3f0e8;
+            --cr3: #e8e4d8;
+            --ink: #0f1a13;
+            --ink2: #2a3d2f;
+            --ink3: #4a6050;
+            --ink4: #7a9480;
+            --fd: 'Playfair Display', Georgia, serif;
+            --fb: 'DM Sans', system-ui, sans-serif;
+            --fm: 'DM Mono', 'Courier New', monospace;
+            --r8: 8px;
+            --r12: 12px;
+            --r16: 16px;
+            --r24: 24px;
+            --rF: 9999px;
+        }
+
+        *,
+        *::before,
+        *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0
+        }
+
+        html {
+            scroll-behavior: smooth
+        }
+
+        body {
+            font-family: var(--fb);
+            background: var(--cr);
+            color: var(--ink);
+            line-height: 1.6;
+            overflow-x: hidden
+        }
+
+        @keyframes fadeUp {
+            from {
+                opacity: 0;
+                transform: translateY(18px)
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0)
+            }
+        }
+
+        @keyframes pulse {
+
+            0%,
+            100% {
+                opacity: 1
+            }
+
+            50% {
+                opacity: .4
+            }
+        }
+
+        @keyframes shimmer {
+            0% {
+                opacity: .6
+            }
+
+            50% {
+                opacity: 1
+            }
+
+            100% {
+                opacity: .6
+            }
+        }
+
+        /* ── NAV ── */
+        .topnav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 200;
+            height: 62px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 40px;
+            background: rgba(10, 26, 15, 0.97);
+            backdrop-filter: blur(16px);
+            border-bottom: 1px solid rgba(93, 172, 122, .15)
+        }
+
+        .nav-logo {
+            font-family: var(--fd);
+            font-size: 20px;
+            font-weight: 700;
+            color: #fff;
+            letter-spacing: -.02em;
+            text-decoration: none
+        }
+
+        .nav-logo span {
+            color: var(--au300)
+        }
+
+        .nav-label {
+            font-size: 12px;
+            color: rgba(255, 255, 255, .35)
+        }
+
+        .nav-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            background: rgba(93, 172, 122, .12);
+            border: 1px solid rgba(93, 172, 122, .25);
+            padding: 5px 14px;
+            border-radius: var(--rF);
+            font-size: 11px;
+            font-weight: 600;
+            color: var(--g200);
+            letter-spacing: .04em
+        }
+
+        .npulse {
+            width: 5px;
+            height: 5px;
+            border-radius: 50%;
+            background: var(--g300);
+            animation: pulse 2s infinite
+        }
+
+        /* ── LAYOUT ── */
+        .layout {
+            display: flex;
+            min-height: 100vh;
+            padding-top: 62px
+        }
+
+        /* ── SIDEBAR ── */
+        .sidebar {
+            width: 268px;
+            flex-shrink: 0;
+            background: var(--g950);
+            position: fixed;
+            top: 62px;
+            left: 0;
+            bottom: 0;
+            overflow-y: auto;
+            padding: 20px 0 60px;
+            scrollbar-width: thin;
+            scrollbar-color: rgba(255, 255, 255, .08) transparent
+        }
+
+        .sidebar::-webkit-scrollbar {
+            width: 3px
+        }
+
+        .sidebar::-webkit-scrollbar-thumb {
+            background: rgba(255, 255, 255, .08);
+            border-radius: 2px
+        }
+
+        .sg {
+            padding: 0 12px;
+            margin-bottom: 20px
+        }
+
+        .sg-lbl {
+            font-size: 9px;
+            font-weight: 700;
+            letter-spacing: .14em;
+            text-transform: uppercase;
+            color: rgba(255, 255, 255, .18);
+            padding: 0 8px;
+            margin-bottom: 6px
+        }
+
+        .si {
+            display: flex;
+            align-items: center;
+            gap: 9px;
+            padding: 7px 10px;
+            border-radius: var(--r8);
+            font-size: 12px;
+            color: rgba(255, 255, 255, .45);
+            cursor: pointer;
+            transition: all .15s;
+            text-decoration: none;
+            border: 1px solid transparent
+        }
+
+        .si:hover {
+            background: rgba(255, 255, 255, .05);
+            color: rgba(255, 255, 255, .8)
+        }
+
+        .si.active {
+            background: rgba(39, 102, 64, .2);
+            border-color: rgba(93, 172, 122, .2);
+            color: var(--g200);
+            font-weight: 500
+        }
+
+        .si-dot {
+            width: 5px;
+            height: 5px;
+            border-radius: 50%;
+            flex-shrink: 0;
+            background: rgba(255, 255, 255, .12)
+        }
+
+        .si.active .si-dot {
+            background: var(--g300)
+        }
+
+        .si-num {
+            margin-left: auto;
+            font-size: 9px;
+            font-weight: 700;
+            background: rgba(255, 255, 255, .07);
+            padding: 2px 7px;
+            border-radius: var(--rF);
+            color: rgba(255, 255, 255, .25)
+        }
+
+        .si.active .si-num {
+            background: rgba(93, 172, 122, .18);
+            color: var(--g200)
+        }
+
+        .si-badge {
+            margin-left: auto;
+            font-size: 9px;
+            font-weight: 700;
+            padding: 2px 7px;
+            border-radius: var(--rF)
+        }
+
+        .badge-new {
+            background: rgba(230, 160, 32, .18);
+            color: var(--au300)
+        }
+
+        .badge-ai {
+            background: rgba(127, 119, 221, .18);
+            color: #AFA9EC
+        }
+
+        /* ── MAIN ── */
+        .main {
+            margin-left: 268px;
+            flex: 1;
+            padding: 48px 60px 120px;
+            max-width: calc(100% - 268px)
+        }
+
+        /* ── COVER ── */
+        .cover {
+            background: var(--g900);
+            border-radius: var(--r24);
+            padding: 60px;
+            margin-bottom: 72px;
+            position: relative;
+            overflow: hidden
+        }
+
+        .cover::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: radial-gradient(ellipse 70% 80% at 85% 20%, rgba(39, 102, 64, .1) 0%, transparent 70%), radial-gradient(ellipse 50% 60% at 5% 90%, rgba(230, 160, 32, .06) 0%, transparent 70%);
+            pointer-events: none
+        }
+
+        .cover::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 55%;
+            height: 100%;
+            background-image: repeating-linear-gradient(0deg, transparent, transparent 39px, rgba(93, 172, 122, .04) 40px), repeating-linear-gradient(90deg, transparent, transparent 39px, rgba(93, 172, 122, .04) 40px);
+            pointer-events: none
+        }
+
+        .cov-inner {
+            position: relative;
+            z-index: 2
+        }
+
+        .cov-eyebrow {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: rgba(230, 160, 32, .12);
+            border: 1px solid rgba(230, 160, 32, .2);
+            padding: 5px 14px;
+            border-radius: var(--rF);
+            font-size: 11px;
+            font-weight: 600;
+            letter-spacing: .07em;
+            text-transform: uppercase;
+            color: var(--au200);
+            margin-bottom: 22px
+        }
+
+        .cov-title {
+            font-family: var(--fd);
+            font-size: clamp(38px, 4.5vw, 60px);
+            font-weight: 700;
+            line-height: 1.08;
+            letter-spacing: -.03em;
+            color: #fff;
+            margin-bottom: 14px
+        }
+
+        .cov-title span {
+            color: var(--au300)
+        }
+
+        .cov-sub {
+            font-family: var(--fd);
+            font-size: 18px;
+            font-style: italic;
+            color: rgba(255, 255, 255, .4);
+            margin-bottom: 28px
+        }
+
+        .cov-tags {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+            margin-bottom: 40px
+        }
+
+        .cov-tag {
+            font-size: 11px;
+            font-weight: 600;
+            padding: 4px 12px;
+            border-radius: var(--rF);
+            background: rgba(255, 255, 255, .06);
+            border: 1px solid rgba(255, 255, 255, .1);
+            color: rgba(255, 255, 255, .5)
+        }
+
+        .cov-stats {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 14px
+        }
+
+        .cov-stat {
+            background: rgba(255, 255, 255, .04);
+            border: 1px solid rgba(255, 255, 255, .07);
+            border-radius: var(--r12);
+            padding: 18px
+        }
+
+        .cov-stat-val {
+            font-family: var(--fd);
+            font-size: 32px;
+            font-weight: 700;
+            color: #fff;
+            letter-spacing: -.02em;
+            margin-bottom: 4px
+        }
+
+        .cov-stat-val span {
+            color: var(--au300)
+        }
+
+        .cov-stat-label {
+            font-size: 11px;
+            color: rgba(255, 255, 255, .3);
+            line-height: 1.4
+        }
+
+        /* ── SECTIONS ── */
+        .prd-sec {
+            margin-bottom: 80px;
+            animation: fadeUp .5s ease forwards
+        }
+
+        .s-anch {
+            scroll-margin-top: 80px
+        }
+
+        .s-header {
+            display: flex;
+            align-items: flex-start;
+            gap: 20px;
+            padding-bottom: 24px;
+            border-bottom: 2px solid var(--cr3);
+            margin-bottom: 40px
+        }
+
+        .s-num {
+            font-family: var(--fd);
+            font-size: 13px;
+            font-weight: 700;
+            color: var(--g500);
+            letter-spacing: .05em;
+            flex-shrink: 0;
+            padding-top: 7px;
+            min-width: 40px
+        }
+
+        .s-titlewrap {
+            flex: 1
+        }
+
+        .s-title {
+            font-family: var(--fd);
+            font-size: clamp(28px, 3.5vw, 42px);
+            font-weight: 700;
+            line-height: 1.1;
+            letter-spacing: -.025em;
+            color: var(--g900)
+        }
+
+        .s-title em {
+            font-style: italic;
+            color: var(--au600)
+        }
+
+        .s-desc {
+            font-size: 15px;
+            color: var(--ink3);
+            line-height: 1.8;
+            max-width: 680px;
+            margin-top: 10px
+        }
+
+        .s-module-flag {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            background: var(--g900);
+            padding: 4px 14px;
+            border-radius: var(--rF);
+            font-size: 10px;
+            font-weight: 700;
+            letter-spacing: .08em;
+            text-transform: uppercase;
+            color: var(--g200);
+            margin-top: 10px
+        }
+
+        /* ── MODULE SYSTEM ── */
+        .module-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px;
+            margin-bottom: 28px
+        }
+
+        .module-card {
+            background: #fff;
+            border: 1px solid var(--cr3);
+            border-radius: var(--r16);
+            overflow: hidden;
+            transition: all .22s
+        }
+
+        .module-card:hover {
+            border-color: var(--g200);
+            box-shadow: 0 12px 40px rgba(10, 26, 15, .09);
+            transform: translateY(-3px)
+        }
+
+        .module-card.dark {
+            background: var(--g900);
+            border-color: var(--g700)
+        }
+
+        .module-card.gold {
+            background: var(--au50);
+            border-color: var(--au200)
+        }
+
+        .module-card.feature {
+            background: var(--g50);
+            border-color: var(--g100);
+            border-left: 4px solid var(--g400)
+        }
+
+        .mc-top {
+            padding: 24px 24px 16px
+        }
+
+        .mc-tag-row {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin-bottom: 12px
+        }
+
+        .mc-tag {
+            font-size: 10px;
+            font-weight: 700;
+            letter-spacing: .06em;
+            text-transform: uppercase;
+            padding: 3px 10px;
+            border-radius: var(--rF)
+        }
+
+        .mt-g {
+            background: var(--g50);
+            color: var(--g700);
+            border: 1px solid var(--g100)
+        }
+
+        .mt-au {
+            background: var(--au100);
+            color: var(--au700)
+        }
+
+        .mt-ai {
+            background: rgba(127, 119, 221, .12);
+            color: #534AB7
+        }
+
+        .mt-new {
+            background: rgba(212, 83, 126, .1);
+            color: #993556
+        }
+
+        .mt-core {
+            background: var(--cr2);
+            color: var(--ink3);
+            border: 1px solid var(--cr3)
+        }
+
+        .mt-d {
+            background: rgba(255, 255, 255, .1);
+            color: var(--g200)
+        }
+
+        .mc-id {
+            font-family: var(--fm);
+            font-size: 10px;
+            color: var(--ink4)
+        }
+
+        .module-card.dark .mc-id {
+            color: rgba(255, 255, 255, .3)
+        }
+
+        .mc-title {
+            font-size: 16px;
+            font-weight: 600;
+            color: var(--g900);
+            margin-bottom: 8px;
+            line-height: 1.3
+        }
+
+        .module-card.dark .mc-title {
+            color: #fff
+        }
+
+        .module-card.gold .mc-title {
+            color: var(--au800)
+        }
+
+        .mc-body {
+            font-size: 13px;
+            color: var(--ink3);
+            line-height: 1.72;
+            margin-bottom: 14px
+        }
+
+        .module-card.dark .mc-body {
+            color: rgba(255, 255, 255, .5)
+        }
+
+        .module-card.gold .mc-body {
+            color: var(--au800)
+        }
+
+        .mc-bullets {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 7px;
+            padding: 0 24px 20px
+        }
+
+        .mcb {
+            display: flex;
+            gap: 8px;
+            font-size: 12px;
+            color: var(--ink3);
+            align-items: flex-start;
+            line-height: 1.5
+        }
+
+        .module-card.dark .mcb {
+            color: rgba(255, 255, 255, .45)
+        }
+
+        .module-card.gold .mcb {
+            color: var(--au800)
+        }
+
+        .bdt {
+            width: 4px;
+            height: 4px;
+            border-radius: 50%;
+            flex-shrink: 0;
+            margin-top: 6px
+        }
+
+        .bd-g {
+            background: var(--g400)
+        }
+
+        .bd-au {
+            background: var(--au400)
+        }
+
+        .bd-w {
+            background: var(--g300)
+        }
+
+        .module-card.dark .bdt {
+            background: var(--g300)
+        }
+
+        .mc-divider {
+            border: none;
+            border-top: 1px solid var(--cr3);
+            margin: 0 24px
+        }
+
+        .module-card.dark .mc-divider {
+            border-color: rgba(255, 255, 255, .07)
+        }
+
+        .mc-footer {
+            padding: 14px 24px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            background: rgba(0, 0, 0, .02)
+        }
+
+        .module-card.dark .mc-footer {
+            background: rgba(0, 0, 0, .2)
+        }
+
+        .mc-priority {
+            font-size: 11px;
+            font-weight: 600
+        }
+
+        .mc-release {
+            font-family: var(--fm);
+            font-size: 10px
+        }
+
+        /* ── FULL-WIDTH FEATURE BLOCKS ── */
+        .fw {
+            background: #fff;
+            border: 1px solid var(--cr3);
+            border-radius: var(--r16);
+            padding: 36px;
+            margin-bottom: 20px
+        }
+
+        .fw.dark {
+            background: var(--g900);
+            border-color: var(--g700)
+        }
+
+        .fw.gold-border {
+            border-left: 4px solid var(--au400);
+            background: var(--au50);
+            border-color: var(--au200)
+        }
+
+        .fw.green-border {
+            border-left: 4px solid var(--g400)
+        }
+
+        .fw-hdr {
+            display: flex;
+            align-items: flex-start;
+            gap: 14px;
+            margin-bottom: 18px
+        }
+
+        .fw-icon {
+            width: 46px;
+            height: 46px;
+            border-radius: var(--r12);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0
+        }
+
+        .fw-icon svg {
+            width: 22px;
+            height: 22px
+        }
+
+        .i-g {
+            background: var(--g50);
+            color: var(--g600)
+        }
+
+        .i-au {
+            background: var(--au100);
+            color: var(--au700)
+        }
+
+        .i-t {
+            background: #e1f5ee;
+            color: #085041
+        }
+
+        .i-p {
+            background: #EEEDFE;
+            color: #534AB7
+        }
+
+        .i-d {
+            background: rgba(255, 255, 255, .08);
+            color: var(--g200)
+        }
+
+        .fw-title {
+            font-size: 18px;
+            font-weight: 600;
+            color: var(--g900);
+            margin-bottom: 4px
+        }
+
+        .fw.dark .fw-title {
+            color: #fff
+        }
+
+        .fw-tag {
+            font-size: 10px;
+            font-weight: 700;
+            letter-spacing: .06em;
+            text-transform: uppercase;
+            color: var(--ink4)
+        }
+
+        .fw-body {
+            font-size: 13px;
+            color: var(--ink3);
+            line-height: 1.75
+        }
+
+        .fw.dark .fw-body {
+            color: rgba(255, 255, 255, .5)
+        }
+
+        /* ── SPEC TABLE ── */
+        .spec-tbl {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 12.5px;
+            margin-bottom: 24px
+        }
+
+        .spec-tbl th {
+            text-align: left;
+            font-size: 10px;
+            font-weight: 700;
+            letter-spacing: .08em;
+            text-transform: uppercase;
+            color: var(--ink4);
+            padding: 10px 14px;
+            border-bottom: 2px solid var(--cr3);
+            background: var(--cr2)
+        }
+
+        .spec-tbl th:first-child {
+            border-radius: var(--r8) 0 0 0
+        }
+
+        .spec-tbl th:last-child {
+            border-radius: 0 var(--r8) 0 0
+        }
+
+        .spec-tbl td {
+            padding: 12px 14px;
+            border-bottom: 1px solid var(--cr3);
+            color: var(--ink2);
+            vertical-align: top;
+            line-height: 1.55
+        }
+
+        .spec-tbl tr:hover td {
+            background: #fefdfb
+        }
+
+        .spec-tbl tr:last-child td {
+            border-bottom: none
+        }
+
+        .td-feat {
+            font-weight: 600;
+            color: var(--g700)
+        }
+
+        .td-mono {
+            font-family: var(--fm);
+            font-size: 11px
+        }
+
+        .p-must {
+            background: #fce8e8;
+            color: #a32d2d;
+            font-size: 10px;
+            font-weight: 700;
+            padding: 2px 9px;
+            border-radius: var(--rF)
+        }
+
+        .p-should {
+            background: var(--au100);
+            color: var(--au700);
+            font-size: 10px;
+            font-weight: 700;
+            padding: 2px 9px;
+            border-radius: var(--rF)
+        }
+
+        .p-could {
+            background: var(--cr2);
+            color: var(--ink4);
+            font-size: 10px;
+            font-weight: 700;
+            padding: 2px 9px;
+            border-radius: var(--rF)
+        }
+
+        .r-v1 {
+            background: var(--g50);
+            color: var(--g700);
+            font-size: 10px;
+            font-weight: 700;
+            padding: 2px 9px;
+            border-radius: var(--rF);
+            font-family: var(--fm)
+        }
+
+        .r-v2 {
+            background: #e6f1fb;
+            color: #0c447c;
+            font-size: 10px;
+            font-weight: 700;
+            padding: 2px 9px;
+            border-radius: var(--rF);
+            font-family: var(--fm)
+        }
+
+        .r-v3 {
+            background: #EEEDFE;
+            color: #3C3489;
+            font-size: 10px;
+            font-weight: 700;
+            padding: 2px 9px;
+            border-radius: var(--rF);
+            font-family: var(--fm)
+        }
+
+        /* ── TERMINAL ── */
+        .terminal {
+            background: var(--g950);
+            border: 1px solid rgba(93, 172, 122, .2);
+            border-radius: var(--r16);
+            overflow: hidden;
+            margin-bottom: 20px
+        }
+
+        .t-bar {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 10px 16px;
+            border-bottom: 1px solid rgba(255, 255, 255, .05);
+            background: rgba(255, 255, 255, .02)
+        }
+
+        .td {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%
+        }
+
+        .t-lbl {
+            font-size: 11px;
+            color: rgba(255, 255, 255, .2);
+            font-family: var(--fm);
+            margin-left: 4px
+        }
+
+        .t-body {
+            padding: 20px;
+            font-family: var(--fm);
+            font-size: 11.5px;
+            line-height: 1.8
+        }
+
+        .tk {
+            color: var(--g300)
+        }
+
+        .tv {
+            color: var(--au300)
+        }
+
+        .ts {
+            color: rgba(255, 255, 255, .72)
+        }
+
+        .tc {
+            color: rgba(255, 255, 255, .2)
+        }
+
+        .td2 {
+            color: rgba(255, 255, 255, .28)
+        }
+
+        /* ── CALLOUT ── */
+        .co {
+            border-left: 3px solid;
+            border-radius: 0 var(--r8) var(--r8) 0;
+            padding: 14px 18px;
+            margin: 16px 0
+        }
+
+        .co-g {
+            border-color: var(--g400);
+            background: var(--g50)
+        }
+
+        .co-au {
+            border-color: var(--au400);
+            background: var(--au50)
+        }
+
+        .co-b {
+            border-color: #378ADD;
+            background: #E6F1FB
+        }
+
+        .co-title {
+            font-size: 11px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: .07em;
+            margin-bottom: 5px
+        }
+
+        .co-g .co-title {
+            color: var(--g600)
+        }
+
+        .co-au .co-title {
+            color: var(--au600)
+        }
+
+        .co-b .co-title {
+            color: #185FA5
+        }
+
+        .co-body {
+            font-size: 13px;
+            line-height: 1.65
+        }
+
+        .co-g .co-body {
+            color: var(--g800)
+        }
+
+        .co-au .co-body {
+            color: var(--au800)
+        }
+
+        .co-b .co-body {
+            color: #042C53
+        }
+
+        /* ── MOCK SCREEN ── */
+        .mock-wrapper {
+            background: var(--g950);
+            border: 1px solid rgba(93, 172, 122, .15);
+            border-radius: var(--r16);
+            overflow: hidden;
+            margin-bottom: 24px
+        }
+
+        .mock-topbar {
+            height: 38px;
+            background: rgba(255, 255, 255, .03);
+            border-bottom: 1px solid rgba(255, 255, 255, .06);
+            display: flex;
+            align-items: center;
+            padding: 0 14px;
+            gap: 8px
+        }
+
+        .mock-dot {
+            width: 9px;
+            height: 9px;
+            border-radius: 50%
+        }
+
+        .mock-url {
+            flex: 1;
+            font-family: var(--fm);
+            font-size: 10px;
+            color: rgba(255, 255, 255, .2);
+            text-align: center
+        }
+
+        .mock-inner {
+            display: grid;
+            grid-template-columns: 200px 1fr;
+            min-height: 360px
+        }
+
+        .mock-sidebar {
+            background: rgba(0, 0, 0, .3);
+            border-right: 1px solid rgba(255, 255, 255, .05);
+            padding: 16px 0
+        }
+
+        .mock-sb-hdr {
+            padding: 0 14px 12px;
+            font-size: 10px;
+            font-weight: 700;
+            letter-spacing: .08em;
+            text-transform: uppercase;
+            color: rgba(255, 255, 255, .2)
+        }
+
+        .mock-sb-item {
+            padding: 8px 14px;
+            font-size: 11px;
+            color: rgba(255, 255, 255, .4);
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 8px
+        }
+
+        .mock-sb-item.active {
+            background: rgba(39, 102, 64, .2);
+            color: var(--g200)
+        }
+
+        .mock-sb-item svg {
+            width: 13px;
+            height: 13px
+        }
+
+        .mock-content {
+            padding: 20px
+        }
+
+        .mock-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 14px
+        }
+
+        .mock-page-title {
+            font-size: 14px;
+            font-weight: 600;
+            color: #fff
+        }
+
+        .mock-stats-row {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 8px;
+            margin-bottom: 14px
+        }
+
+        .mock-stat {
+            background: rgba(255, 255, 255, .04);
+            border: 1px solid rgba(255, 255, 255, .07);
+            border-radius: var(--r8);
+            padding: 10px
+        }
+
+        .mock-stat-val {
+            font-size: 16px;
+            font-weight: 700;
+            color: #fff;
+            margin-bottom: 2px
+        }
+
+        .mock-stat-val.gold {
+            color: var(--au300)
+        }
+
+        .mock-stat-val.green {
+            color: var(--g300)
+        }
+
+        .mock-stat-label {
+            font-size: 9px;
+            color: rgba(255, 255, 255, .3)
+        }
+
+        .mock-table-hdr {
+            display: grid;
+            font-size: 9px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: .07em;
+            color: rgba(255, 255, 255, .25);
+            padding: 6px 10px;
+            border-bottom: 1px solid rgba(255, 255, 255, .06)
+        }
+
+        .mock-table-row {
+            display: grid;
+            padding: 9px 10px;
+            border-bottom: 1px solid rgba(255, 255, 255, .04);
+            font-size: 11px
+        }
+
+        .mock-table-row:hover {
+            background: rgba(255, 255, 255, .03)
+        }
+
+        .mock-cell-name {
+            color: rgba(255, 255, 255, .8);
+            font-weight: 500
+        }
+
+        .mock-cell-sub {
+            color: rgba(255, 255, 255, .35);
+            font-size: 10px
+        }
+
+        .mock-pill {
+            display: inline-block;
+            font-size: 9px;
+            font-weight: 700;
+            padding: 2px 8px;
+            border-radius: var(--rF)
+        }
+
+        .pill-g {
+            background: rgba(93, 172, 122, .18);
+            color: var(--g200)
+        }
+
+        .pill-au {
+            background: rgba(230, 160, 32, .18);
+            color: var(--au300)
+        }
+
+        .pill-r {
+            background: rgba(226, 75, 74, .18);
+            color: #F09595
+        }
+
+        .pill-b {
+            background: rgba(55, 138, 221, .18);
+            color: #85B7EB
+        }
+
+        /* ── G2 / G3 ── */
+        .g2 {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px;
+            margin-bottom: 20px
+        }
+
+        .g3 {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 16px;
+            margin-bottom: 20px
+        }
+
+        .g4 {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 14px;
+            margin-bottom: 20px
+        }
+
+        /* ── FLOW DIAGRAM ── */
+        .flow {
+            display: flex;
+            align-items: center;
+            gap: 0;
+            overflow-x: auto;
+            padding: 16px 0;
+            margin-bottom: 20px
+        }
+
+        .flow-step {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            min-width: 110px;
+            padding: 0 6px
+        }
+
+        .flow-circle {
+            width: 54px;
+            height: 54px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 11px;
+            font-weight: 600;
+            text-align: center;
+            border: 2px solid;
+            flex-shrink: 0;
+            line-height: 1.3
+        }
+
+        .fc-g {
+            background: var(--g50);
+            border-color: var(--g300);
+            color: var(--g700)
+        }
+
+        .fc-au {
+            background: var(--au50);
+            border-color: var(--au300);
+            color: var(--au700)
+        }
+
+        .fc-dk {
+            background: var(--g900);
+            border-color: var(--g600);
+            color: var(--g200)
+        }
+
+        .fc-gray {
+            background: var(--cr2);
+            border-color: var(--cr3);
+            color: var(--ink3)
+        }
+
+        .flow-lbl {
+            font-size: 10px;
+            color: var(--ink4);
+            text-align: center;
+            margin-top: 8px;
+            line-height: 1.4;
+            max-width: 100px
+        }
+
+        .flow-arr {
+            font-size: 20px;
+            color: var(--ink5);
+            padding-bottom: 24px;
+            flex-shrink: 0
+        }
+
+        /* ── USER STORY ── */
+        .story {
+            display: flex;
+            gap: 14px;
+            align-items: flex-start;
+            background: var(--cr2);
+            border: 1px solid var(--cr3);
+            border-radius: var(--r12);
+            padding: 16px;
+            margin-bottom: 10px
+        }
+
+        .story-av {
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 11px;
+            font-weight: 700;
+            flex-shrink: 0
+        }
+
+        .story-body {
+            flex: 1
+        }
+
+        .story-who {
+            font-size: 10px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: .07em;
+            color: var(--ink4);
+            margin-bottom: 4px
+        }
+
+        .story-text {
+            font-size: 13px;
+            color: var(--ink2);
+            line-height: 1.6;
+            font-style: italic
+        }
+
+        .story-so {
+            font-size: 12px;
+            color: var(--g600);
+            margin-top: 6px;
+            font-weight: 500
+        }
+
+        /* ── EXPORT ── */
+        .export-bar {
+            position: fixed;
+            bottom: 24px;
+            right: 24px;
+            display: flex;
+            gap: 8px;
+            z-index: 300
+        }
+
+        .eb {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            padding: 10px 18px;
+            border-radius: var(--rF);
+            font-size: 13px;
+            font-weight: 600;
+            cursor: pointer;
+            border: none;
+            font-family: var(--fb);
+            transition: all .2s
+        }
+
+        .eb-p {
+            background: var(--g700);
+            color: #fff
+        }
+
+        .eb-p:hover {
+            background: var(--g800)
+        }
+
+        .eb-s {
+            background: #fff;
+            color: var(--ink2);
+            border: 1px solid var(--cr3)
+        }
+
+        /* ── DIVIDERS ── */
+        .divider {
+            border: none;
+            border-top: 1px solid var(--cr3);
+            margin: 48px 0
+        }
+
+        .divider-dark {
+            border-top: 2px solid var(--g900)
+        }
+
+        .sec-flag {
+            font-size: 10px;
+            font-weight: 700;
+            letter-spacing: .12em;
+            text-transform: uppercase;
+            margin-bottom: 16px;
+            padding-left: 2px
+        }
+
+        /* ── RESPONSIVE ── */
+        @media(max-width:960px) {
+            .sidebar {
+                display: none
+            }
+
+            .main {
+                margin-left: 0;
+                padding: 28px 18px 80px;
+                max-width: 100%
+            }
+
+            .module-grid,
+            .g2,
+            .g3,
+            .g4 {
+                grid-template-columns: 1fr
+            }
+
+            .cov-stats {
+                grid-template-columns: repeat(2, 1fr)
+            }
+
+            .mock-inner {
+                grid-template-columns: 1fr
+            }
+
+            .mock-sidebar {
+                display: none
+            }
+
+            .mock-stats-row {
+                grid-template-columns: repeat(2, 1fr)
+            }
+        }
+
+        @media print {
+
+            .sidebar,
+            .topnav,
+            .export-bar {
+                display: none
+            }
+
+            .main {
+                margin-left: 0;
+                padding: 20px
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- NAV -->
+    <nav class="topnav">
+        <a href="#" class="nav-logo">Legal<span>E</span>rrand</a>
+        <span class="nav-label">Firm OS — Law Firm Practice Management Suite · PRD v1.0</span>
+        <div class="nav-pill"><span class="npulse"></span>New module · 2026</div>
+    </nav>
+
+    <div class="layout">
+
+        <!-- SIDEBAR -->
+        <aside class="sidebar">
+            <div class="sg">
+                <div class="sg-lbl">Overview</div>
+                <a href="#cover" class="si active"><span class="si-dot"></span>Module overview</a>
+                <a href="#why" class="si"><span class="si-dot"></span>Why this module exists</a>
+                <a href="#personas" class="si"><span class="si-dot"></span>Firm personas</a>
+            </div>
+            <div class="sg">
+                <div class="sg-lbl">Case management</div>
+                <a href="#matter-mgmt" class="si"><span class="si-dot"></span>Matter management<span
+                        class="si-num">M01</span></a>
+                <a href="#case-pipeline" class="si"><span class="si-dot"></span>Case pipeline<span
+                        class="si-num">M02</span></a>
+                <a href="#court-diary" class="si"><span class="si-dot"></span>Court diary & deadlines<span
+                        class="si-num">M03</span></a>
+                <a href="#task-workflow" class="si"><span class="si-dot"></span>Task & workflow engine<span
+                        class="si-num">M04</span></a>
+            </div>
+            <div class="sg">
+                <div class="sg-lbl">Document management</div>
+                <a href="#doc-vault" class="si"><span class="si-dot"></span>Firm document vault<span
+                        class="si-num">D01</span></a>
+                <a href="#doc-drafting" class="si"><span class="si-dot"></span>AI drafting workspace<span
+                        class="si-num">D02</span></a>
+                <a href="#doc-automation" class="si"><span class="si-dot"></span>Template automation<span
+                        class="si-num">D03</span></a>
+                <a href="#esign" class="si"><span class="si-dot"></span>E-signature & execution<span
+                        class="si-num">D04</span></a>
+                <a href="#due-diligence" class="si"><span class="si-dot"></span>Due diligence engine<span
+                        class="si-num">D05</span></a>
+            </div>
+            <div class="sg">
+                <div class="sg-lbl">Client management</div>
+                <a href="#crm" class="si"><span class="si-dot"></span>Client CRM<span class="si-num">C01</span></a>
+                <a href="#client-portal" class="si"><span class="si-dot"></span>Client portal<span
+                        class="si-num">C02</span></a>
+                <a href="#intake" class="si"><span class="si-dot"></span>Client intake system<span
+                        class="si-num">C03</span></a>
+            </div>
+            <div class="sg">
+                <div class="sg-lbl">Billing & finance</div>
+                <a href="#time-billing" class="si"><span class="si-dot"></span>Time tracking & billing<span
+                        class="si-num">B01</span></a>
+                <a href="#invoicing" class="si"><span class="si-dot"></span>Invoicing & payments<span
+                        class="si-num">B02</span></a>
+                <a href="#trust-accounts" class="si"><span class="si-dot"></span>Trust accounts<span
+                        class="si-num">B03</span></a>
+                <a href="#financial-reports" class="si"><span class="si-dot"></span>Financial reporting<span
+                        class="si-num">B04</span></a>
+            </div>
+            <div class="sg">
+                <div class="sg-lbl">People & firm ops</div>
+                <a href="#team-mgmt" class="si"><span class="si-dot"></span>Team management<span
+                        class="si-num">P01</span></a>
+                <a href="#permissions" class="si"><span class="si-dot"></span>Roles & permissions<span
+                        class="si-num">P02</span></a>
+                <a href="#capacity" class="si"><span class="si-dot"></span>Capacity planning<span
+                        class="si-num">P03</span></a>
+                <a href="#hr" class="si"><span class="si-dot"></span>HR & compliance<span class="si-num">P04</span></a>
+            </div>
+            <div class="sg">
+                <div class="sg-lbl">Knowledge & research</div>
+                <a href="#knowledge-base" class="si"><span class="si-dot"></span>Firm knowledge base<span
+                        class="si-num">K01</span></a>
+                <a href="#precedent-lib" class="si"><span class="si-dot"></span>Precedent library<span
+                        class="si-num">K02</span></a>
+                <a href="#research-hub" class="si"><span class="si-dot"></span>Legal research hub<span
+                        class="si-num">K03</span></a>
+                <a href="#regulatory" class="si"><span class="si-dot"></span>Regulatory monitoring<span
+                        class="si-num">K04</span></a>
+            </div>
+            <div class="sg">
+                <div class="sg-lbl">Analytics & reporting</div>
+                <a href="#firm-dashboard" class="si"><span class="si-dot"></span>Firm dashboard<span
+                        class="si-num">A01</span></a>
+                <a href="#performance" class="si"><span class="si-dot"></span>Performance analytics<span
+                        class="si-num">A02</span></a>
+                <a href="#business-intel" class="si"><span class="si-dot"></span>Business intelligence<span
+                        class="si-num">A03</span></a>
+            </div>
+            <div class="sg">
+                <div class="sg-lbl">Integrations</div>
+                <a href="#integrations" class="si"><span class="si-dot"></span>Integration ecosystem<span
+                        class="si-num">I01</span></a>
+                <a href="#api" class="si"><span class="si-dot"></span>Open API<span class="si-num">I02</span></a>
+            </div>
+            <div class="sg">
+                <div class="sg-lbl">Execution</div>
+                <a href="#roadmap" class="si"><span class="si-dot"></span>Build roadmap</a>
+                <a href="#pricing" class="si"><span class="si-dot"></span>Pricing tiers</a>
+                <a href="#success" class="si"><span class="si-dot"></span>Success metrics</a>
+            </div>
+        </aside>
+
+        <!-- MAIN -->
+        <main class="main">
+
+            <!-- ── COVER ── -->
+            <div class="cover" id="cover">
+                <div class="cov-inner">
+                    <div class="cov-eyebrow"><span class="npulse"></span>New Module — LegalErrand Firm OS</div>
+                    <h1 class="cov-title">The complete operating system<br>for <span>every law firm</span></h1>
+                    <p class="cov-sub">"Run your entire practice from one screen. Not six."</p>
+                    <div class="cov-tags">
+                        <span class="cov-tag">Solo practitioners</span>
+                        <span class="cov-tag">Boutique firms (2–20 lawyers)</span>
+                        <span class="cov-tag">Mid-size firms (20–100)</span>
+                        <span class="cov-tag">Large firms (100+)</span>
+                        <span class="cov-tag">In-house legal teams</span>
+                        <span class="cov-tag">Legal departments</span>
+                    </div>
+                    <div class="cov-stats">
+                        <div class="cov-stat">
+                            <div class="cov-stat-val">18<span>+ modules</span></div>
+                            <div class="cov-stat-label">End-to-end firm management, fully integrated</div>
+                        </div>
+                        <div class="cov-stat">
+                            <div class="cov-stat-val">40<span>%</span></div>
+                            <div class="cov-stat-label">Lawyer time lost to admin — what this module recovers</div>
+                        </div>
+                        <div class="cov-stat">
+                            <div class="cov-stat-val">$0<span> switching</span></div>
+                            <div class="cov-stat-label">Replaces Clio, TimeSolv, PracticePanther, Google Drive</div>
+                        </div>
+                        <div class="cov-stat">
+                            <div class="cov-stat-val">Nigeria<span>-first</span></div>
+                            <div class="cov-stat-label">Built for NBA rules, Nigerian courts, CAMA, NDPR</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- WHY -->
+            <div class="prd-sec s-anch" id="why">
+                <div class="s-header">
+                    <div class="s-num">00</div>
+                    <div class="s-titlewrap">
+                        <h2 class="s-title">Why this module <em>exists</em></h2>
+                        <p class="s-desc">Nigerian law firms today manage their cases across WhatsApp, paper files,
+                            Excel spreadsheets, and shared Google Drives. Partners have no real-time visibility into
+                            what associates are working on. Bills are assembled from memory at month-end. Court dates
+                            are tracked in phone calendars. This is not a productivity problem. It is an infrastructure
+                            gap — and it's costing Nigerian law firms millions in unbilled time, missed deadlines, and
+                            lost clients every year.</p>
+                    </div>
+                </div>
+
+                <div class="g3">
+                    <div class="fw green-border">
+                        <div class="fw-hdr">
+                            <div class="fw-icon i-g"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                    stroke-width="1.8">
+                                    <circle cx="12" cy="12" r="10" />
+                                    <path d="M12 8v4l3 3" />
+                                </svg></div>
+                            <div>
+                                <div class="fw-title">The time problem</div>
+                                <div class="fw-tag">Pain point 1</div>
+                            </div>
+                        </div>
+                        <div class="fw-body">The average Nigerian lawyer spends 38–42% of their working week on
+                            non-billable administration — drafting emails about document locations, assembling billing
+                            records, manually chasing court dates, and reconstructing file histories from WhatsApp
+                            threads. This is the single biggest profit leak in Nigerian legal practice.</div>
+                    </div>
+                    <div class="fw green-border">
+                        <div class="fw-hdr">
+                            <div class="fw-icon i-au"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                    stroke-width="1.8">
+                                    <path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2" />
+                                    <circle cx="9" cy="7" r="4" />
+                                </svg></div>
+                            <div>
+                                <div class="fw-title">The visibility problem</div>
+                                <div class="fw-tag">Pain point 2</div>
+                            </div>
+                        </div>
+                        <div class="fw-body">Senior partners in Nigerian firms have no real-time view of what their
+                            associates are working on, how many hours have been billed, which matters are approaching
+                            deadlines, or which clients haven't paid. Management happens through daily verbal check-ins.
+                            This doesn't scale past 5 lawyers.</div>
+                    </div>
+                    <div class="fw green-border">
+                        <div class="fw-hdr">
+                            <div class="fw-icon i-t"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                    stroke-width="1.8">
+                                    <path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z" />
+                                </svg></div>
+                            <div>
+                                <div class="fw-title">The document chaos problem</div>
+                                <div class="fw-tag">Pain point 3</div>
+                            </div>
+                        </div>
+                        <div class="fw-body">In a typical Lagos boutique firm, version control does not exist. The
+                            correct version of a contract lives in someone's email drafts, the wrong version was sent to
+                            the client, and no one can locate the signed copy three months later. Legal professional
+                            indemnity claims in Nigeria frequently trace back to document management failures.</div>
+                    </div>
+                </div>
+
+                <div class="co co-au">
+                    <div class="co-title">The core product insight</div>
+                    <div class="co-body">LegalErrand already has the trust infrastructure, payment rails, AI engine, and
+                        lawyer network. Adding a full practice management suite transforms LegalErrand from "the
+                        platform where I find clients" into "the platform where I run my entire practice." This is the
+                        difference between a utility and a system of record — and it is what creates irreplaceable daily
+                        lock-in.</div>
+                </div>
+            </div>
+
+            <!-- PERSONAS -->
+            <div class="prd-sec s-anch" id="personas">
+                <div class="s-header">
+                    <div class="s-num">01</div>
+                    <div class="s-titlewrap">
+                        <h2 class="s-title">Firm <em>personas</em></h2>
+                        <p class="s-desc">Four distinct firm types, each with meaningfully different needs from the
+                            Practice Management Suite.</p>
+                    </div>
+                </div>
+                <div class="g2">
+                    <div class="story">
+                        <div class="story-av" style="background:#E1F5EE;color:#085041">AO</div>
+                        <div class="story-body">
+                            <div class="story-who">Persona A — Solo practitioner (1 lawyer)</div>
+                            <div class="story-text">"I am a one-person firm. I do everything — client calls, drafting,
+                                court appearances, billing, admin. I need something simple enough to set up in an
+                                afternoon and powerful enough to run my entire practice. I cannot afford to learn
+                                complex software."</div>
+                            <div class="story-so">Needs: quick setup, time tracking, invoicing, simple matter view, AI
+                                drafting. Doesn't need: team management, capacity planning, complex permissions.</div>
+                        </div>
+                    </div>
+                    <div class="story">
+                        <div class="story-av" style="background:#FAECE7;color:#712B13">BK</div>
+                        <div class="story-body">
+                            <div class="story-who">Persona B — Boutique firm (2–20 lawyers)</div>
+                            <div class="story-text">"We are 8 lawyers across 4 practice groups. The partners need to see
+                                every matter status in real time. Associates need to log time properly. We need to stop
+                                managing the firm on WhatsApp and Excel. We want to look professional to our corporate
+                                clients."</div>
+                            <div class="story-so">Needs: multi-user access, role-based permissions, billing
+                                reconciliation, client portal, matter pipeline view per practice group.</div>
+                        </div>
+                    </div>
+                    <div class="story">
+                        <div class="story-av" style="background:#E6F1FB;color:#0C447C">TF</div>
+                        <div class="story-body">
+                            <div class="story-who">Persona C — Mid-size firm (20–100 lawyers)</div>
+                            <div class="story-text">"We are 45 lawyers across Lagos and Abuja. We have a managing
+                                partner who needs business intelligence — revenue per practice group, utilisation rates,
+                                profitability per matter type. We also need conflict-of-interest checking before
+                                onboarding any new client."</div>
+                            <div class="story-so">Needs: firm-wide analytics, conflict checking, full financial
+                                reporting, HR and performance tracking, multi-office support.</div>
+                        </div>
+                    </div>
+                    <div class="story">
+                        <div class="story-av" style="background:#EEEDFE;color:#3C3489">LG</div>
+                        <div class="story-body">
+                            <div class="story-who">Persona D — In-house legal team</div>
+                            <div class="story-text">"I lead a 6-person legal team at a fintech company. We manage
+                                contracts, regulatory compliance, employment matters, and outside counsel. I need a
+                                system that tracks every contract obligation, monitors regulatory changes, and gives me
+                                visibility on what our external lawyers are doing and costing us."</div>
+                            <div class="story-so">Needs: contract lifecycle management, outside counsel management,
+                                spend tracking, regulatory alert subscriptions, obligation calendars.</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <hr class="divider-dark">
+
+            <!-- ═══ CASE MANAGEMENT ═══ -->
+            <div class="sec-flag" style="color:var(--g600)">Module group 1 — Case management</div>
+
+            <!-- M01: MATTER MANAGEMENT -->
+            <div class="prd-sec s-anch" id="matter-mgmt">
+                <div class="s-header">
+                    <div class="s-num">M01</div>
+                    <div class="s-titlewrap">
+                        <h2 class="s-title">Matter <em>management</em></h2>
+                        <div class="s-module-flag">Core foundation · All firm types</div>
+                        <p class="s-desc">Every client engagement is a structured "matter" — the atomic unit of the
+                            entire firm OS. Every document, time entry, bill, communication, task, court date, and team
+                            member assignment lives inside a matter. Nothing floats free.</p>
+                    </div>
+                </div>
+
+                <!-- App mockup -->
+                <div class="mock-wrapper">
+                    <div class="mock-topbar">
+                        <div class="mock-dot" style="background:#E24B4A"></div>
+                        <div class="mock-dot" style="background:#EF9F27"></div>
+                        <div class="mock-dot" style="background:#639922"></div>
+                        <div class="mock-url">app.legalerrand.com/firm/matters</div>
+                    </div>
+                    <div class="mock-inner">
+                        <div class="mock-sidebar">
+                            <div class="mock-sb-hdr">Adekunle & Co.</div>
+                            <div class="mock-sb-item active"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                    stroke-width="2">
+                                    <path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2V9z" />
+                                </svg>Dashboard</div>
+                            <div class="mock-sb-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                    stroke-width="2">
+                                    <path
+                                        d="M21 16V8a2 2 0 00-1-1.73l-7-4a2 2 0 00-2 0l-7 4A2 2 0 003 8v8a2 2 0 001 1.73l7 4a2 2 0 002 0l7-4A2 2 0 0021 16z" />
+                                </svg>Matters</div>
+                            <div class="mock-sb-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                    stroke-width="2">
+                                    <path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2" />
+                                    <circle cx="9" cy="7" r="4" />
+                                </svg>Clients</div>
+                            <div class="mock-sb-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                    stroke-width="2">
+                                    <path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z" />
+                                </svg>Documents</div>
+                            <div class="mock-sb-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                    stroke-width="2">
+                                    <rect x="2" y="5" width="20" height="14" rx="2" />
+                                </svg>Billing</div>
+                            <div class="mock-sb-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                    stroke-width="2">
+                                    <polyline points="22 12 18 12 15 21 9 3 6 12 2 12" />
+                                </svg>Reports</div>
+                        </div>
+                        <div class="mock-content">
+                            <div class="mock-row">
+                                <div class="mock-page-title">Active matters (23)</div>
+                                <div style="display:flex;gap:8px">
+                                    <div
+                                        style="background:rgba(39,102,64,.2);border:1px solid rgba(93,172,122,.2);border-radius:6px;padding:5px 12px;font-size:10px;color:var(--g200);font-weight:600">
+                                        + New matter</div>
+                                    <div
+                                        style="background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.07);border-radius:6px;padding:5px 12px;font-size:10px;color:rgba(255,255,255,.4)">
+                                        Filter</div>
+                                </div>
+                            </div>
+                            <div class="mock-stats-row">
+                                <div class="mock-stat">
+                                    <div class="mock-stat-val gold">₦4.2M</div>
+                                    <div class="mock-stat-label">Unbilled WIP</div>
+                                </div>
+                                <div class="mock-stat">
+                                    <div class="mock-stat-val">23</div>
+                                    <div class="mock-stat-label">Active matters</div>
+                                </div>
+                                <div class="mock-stat">
+                                    <div class="mock-stat-val" style="color:#F09595">3</div>
+                                    <div class="mock-stat-label">Overdue tasks</div>
+                                </div>
+                                <div class="mock-stat">
+                                    <div class="mock-stat-val green">₦1.8M</div>
+                                    <div class="mock-stat-label">This month billing</div>
+                                </div>
+                            </div>
+                            <div class="mock-table-hdr" style="grid-template-columns:2fr 1fr 1fr 1fr 80px">
+                                <span>Matter / client</span><span>Assigned to</span><span>Next
+                                    action</span><span>WIP</span><span>Status</span>
+                            </div>
+                            <div class="mock-table-row" style="grid-template-columns:2fr 1fr 1fr 1fr 80px">
+                                <div>
+                                    <div class="mock-cell-name">TechKing Ltd — SHA drafting</div>
+                                    <div class="mock-cell-sub">Corporate · M-2026-004</div>
+                                </div>
+                                <div style="color:rgba(255,255,255,.6);font-size:11px">Adaeze O.</div>
+                                <div style="font-size:11px"><span style="color:#F09595">Court filing · Today</span>
+                                </div>
+                                <div style="font-size:11px;color:var(--au300)">₦380,000</div>
+                                <div><span class="mock-pill pill-au">In progress</span></div>
+                            </div>
+                            <div class="mock-table-row" style="grid-template-columns:2fr 1fr 1fr 1fr 80px">
+                                <div>
+                                    <div class="mock-cell-name">Mrs Okafor — Tenancy dispute</div>
+                                    <div class="mock-cell-sub">Property · M-2026-011</div>
+                                </div>
+                                <div style="color:rgba(255,255,255,.6);font-size:11px">Bayo A.</div>
+                                <div style="font-size:11px;color:rgba(255,255,255,.4)">Client review · 2 days</div>
+                                <div style="font-size:11px;color:var(--au300)">₦125,000</div>
+                                <div><span class="mock-pill pill-b">Review</span></div>
+                            </div>
+                            <div class="mock-table-row" style="grid-template-columns:2fr 1fr 1fr 1fr 80px">
+                                <div>
+                                    <div class="mock-cell-name">FinEdge Ltd — Employment retainer</div>
+                                    <div class="mock-cell-sub">Employment · M-2026-002</div>
+                                </div>
+                                <div style="color:rgba(255,255,255,.6);font-size:11px">Ngozi I.</div>
+                                <div style="font-size:11px;color:rgba(255,255,255,.4)">Monthly report · 5 days</div>
+                                <div style="font-size:11px;color:var(--au300)">₦80,000/mo</div>
+                                <div><span class="mock-pill pill-g">Retainer</span></div>
+                            </div>
+                            <div class="mock-table-row" style="grid-template-columns:2fr 1fr 1fr 1fr 80px">
+                                <div>
+                                    <div class="mock-cell-name">Dangote subsidiary — M&A review</div>
+                                    <div class="mock-cell-sub">Corporate · M-2026-018</div>
+                                </div>
+                                <div style="color:rgba(255,255,255,.6);font-size:11px">Senior Adv.</div>
+                                <div style="font-size:11px;color:rgba(255,255,255,.4)">Due diligence · 8 days</div>
+                                <div style="font-size:11px;color:var(--au300)">₦2.1M</div>
+                                <div><span class="mock-pill pill-r">Urgent</span></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="module-grid">
+                    <div class="module-card dark">
+                        <div class="mc-top">
+                            <div class="mc-tag-row"><span class="mc-tag mt-d">Core</span><span
+                                    class="mc-id">M01-A</span></div>
+                            <div class="mc-title">Matter creation & structured intake</div>
+                            <div class="mc-body">Every new matter is opened via a structured intake form that captures
+                                client identity (pre-filled from CRM), matter type, practice group, responsible partner,
+                                supervising associate, billing arrangement, and conflict-of-interest check. The system
+                                assigns a matter number, opens a document folder, and creates a billing record — all
+                                automatically.</div>
+                        </div>
+                        <ul class="mc-bullets">
+                            <li class="mcb"><span class="bdt bd-w"></span>Auto-generated matter numbers:
+                                M-{YEAR}-{SEQUENCE} (e.g. M-2026-0142)</li>
+                            <li class="mcb"><span class="bdt bd-w"></span>Matter type taxonomy: litigation, advisory,
+                                transactional, regulatory, retainer, pro bono</li>
+                            <li class="mcb"><span class="bdt bd-w"></span>Conflict-of-interest check on every new matter
+                                — searches client and opponent names across all matters</li>
+                            <li class="mcb"><span class="bdt bd-w"></span>Billing arrangement set at intake: hourly,
+                                fixed, contingency, retainer, or hybrid</li>
+                            <li class="mcb"><span class="bdt bd-w"></span>Matter brief auto-generated by AI from the
+                                intake form — shareable with team</li>
+                            <li class="mcb"><span class="bdt bd-w"></span>Statute of limitations calculator —
+                                auto-computes and alerts based on claim type and jurisdiction</li>
+                        </ul>
+                    </div>
+                    <div class="module-card">
+                        <div class="mc-top">
+                            <div class="mc-tag-row"><span class="mc-tag mt-g">Core</span><span
+                                    class="mc-id">M01-B</span></div>
+                            <div class="mc-title">Matter timeline & full activity log</div>
+                            <div class="mc-body">Every event in a matter — document uploaded, task completed, time
+                                logged, payment received, court date added, email sent — appears in a chronological
+                                activity log. The matter timeline is the complete, immutable history of the engagement
+                                from first contact to file closure.</div>
+                        </div>
+                        <ul class="mc-bullets">
+                            <li class="mcb"><span class="bdt bd-g"></span>Real-time activity feed — all team actions
+                                logged automatically with timestamps</li>
+                            <li class="mcb"><span class="bdt bd-g"></span>Immutable log — entries cannot be deleted,
+                                only annotated</li>
+                            <li class="mcb"><span class="bdt bd-g"></span>Filter timeline by: documents, billing, tasks,
+                                communications, court events</li>
+                            <li class="mcb"><span class="bdt bd-g"></span>AI-generated matter summary on demand —
+                                "summarise this matter in 3 sentences"</li>
+                            <li class="mcb"><span class="bdt bd-g"></span>Closure workflow — checklist of completion
+                                steps before matter can be archived</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <!-- M02: CASE PIPELINE -->
+            <div class="prd-sec s-anch" id="case-pipeline">
+                <div class="s-header">
+                    <div class="s-num">M02</div>
+                    <div class="s-titlewrap">
+                        <h2 class="s-title">Case <em>pipeline & kanban</em></h2>
+                        <div class="s-module-flag">All firm types</div>
+                        <p class="s-desc">A visual pipeline view of every matter by stage — from prospect through to
+                            closed. Partners see the whole firm. Associates see their own. Practice group heads see
+                            their team's work. Customisable stages per practice area.</p>
+                    </div>
+                </div>
+                <div class="module-grid">
+                    <div class="module-card">
+                        <div class="mc-top">
+                            <div class="mc-tag-row"><span class="mc-tag mt-g">Core</span><span
+                                    class="mc-id">M02-A</span></div>
+                            <div class="mc-title">Kanban pipeline board</div>
+                            <div class="mc-body">Drag-and-drop matter cards across pipeline stages. Each card shows
+                                matter name, client, assigned lawyer, days in stage, WIP value, and next deadline.
+                                Overdue matters surface with a red indicator automatically.</div>
+                        </div>
+                        <ul class="mc-bullets">
+                            <li class="mcb"><span class="bdt bd-g"></span>Default stages: Prospect → Engaged → Drafting
+                                → Review → Awaiting client → Court/Filing → Closing → Closed</li>
+                            <li class="mcb"><span class="bdt bd-g"></span>Custom stage sets per practice group —
+                                litigation stages differ from transactional</li>
+                            <li class="mcb"><span class="bdt bd-g"></span>Matter card quick-actions: add task, log time,
+                                send message to client — without opening full matter</li>
+                            <li class="mcb"><span class="bdt bd-g"></span>Pipeline WIP value shown per column — instant
+                                firm-wide revenue visibility</li>
+                            <li class="mcb"><span class="bdt bd-g"></span>Filter board by: lawyer, practice area, matter
+                                type, client, billing arrangement</li>
+                        </ul>
+                    </div>
+                    <div class="module-card gold">
+                        <div class="mc-top">
+                            <div class="mc-tag-row"><span class="mc-tag mt-ai">AI</span><span class="mc-id">M02-B</span>
+                            </div>
+                            <div class="mc-title">AI-powered matter health scoring</div>
+                            <div class="mc-body">Every matter gets a real-time health score (0–100) calculated by AI
+                                based on: days since last client communication, overdue tasks, upcoming deadlines,
+                                unbilled time accumulation, and matter age vs expected duration. Green = healthy. Amber
+                                = needs attention. Red = at risk.</div>
+                        </div>
+                        <ul class="mc-bullets">
+                            <li class="mcb"><span class="bdt bd-au"></span>Health score visible on every matter card in
+                                the pipeline</li>
+                            <li class="mcb"><span class="bdt bd-au"></span>AI explains the score: "This matter is amber
+                                because no client update has been sent in 12 days and ₦280,000 is unbilled"</li>
+                            <li class="mcb"><span class="bdt bd-au"></span>Daily digest email to partner: all red and
+                                amber matters requiring attention</li>
+                            <li class="mcb"><span class="bdt bd-au"></span>Proactive nudges: "This matter has been in
+                                Drafting for 14 days — typical is 5. Is it blocked?"</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <!-- M03: COURT DIARY -->
+            <div class="prd-sec s-anch" id="court-diary">
+                <div class="s-header">
+                    <div class="s-num">M03</div>
+                    <div class="s-titlewrap">
+                        <h2 class="s-title">Court diary & <em>deadline management</em></h2>
+                        <div class="s-module-flag">Critical for litigation firms</div>
+                        <p class="s-desc">Missing a court date in Nigeria is a professional catastrophe. The court diary
+                            is the most safety-critical feature in the entire firm OS — it must be impossible to miss a
+                            hearing, filing deadline, or regulatory submission.</p>
+                    </div>
+                </div>
+
+                <div class="co co-b">
+                    <div class="co-title">Safety design principle</div>
+                    <div class="co-body">The court diary operates on a "belt and suspenders" notification model. Every
+                        court date triggers: in-app notification, push notification, email, SMS, and WhatsApp message —
+                        at 30 days, 7 days, 3 days, 1 day, and morning of. No single point of notification failure can
+                        cause a missed date.</div>
+                </div>
+
+                <div class="module-grid">
+                    <div class="module-card dark">
+                        <div class="mc-top">
+                            <div class="mc-tag-row"><span class="mc-tag mt-d">Safety-critical</span><span
+                                    class="mc-id">M03-A</span></div>
+                            <div class="mc-title">Unified court calendar</div>
+                            <div class="mc-body">All court dates, filing deadlines, hearing dates, mention dates, and
+                                regulatory submission deadlines for all matters across the firm — visible in one
+                                calendar. Filter by lawyer, matter, court, or practice group. Syncs bidirectionally with
+                                Google Calendar and Outlook.</div>
+                        </div>
+                        <ul class="mc-bullets">
+                            <li class="mcb"><span class="bdt bd-w"></span>Court date types: hearing, mention, filing,
+                                arbitration, mediation, meeting, regulatory deadline</li>
+                            <li class="mcb"><span class="bdt bd-w"></span>Court-specific rules baked in: Federal High
+                                Court, NICN, Court of Appeal, State High Courts — different filing windows, different
+                                rules</li>
+                            <li class="mcb"><span class="bdt bd-w"></span>Multi-lawyer assignment per date — "lead
+                                counsel + junior + documenter" all notified</li>
+                            <li class="mcb"><span class="bdt bd-w"></span>Adjournment tracking — when a court date is
+                                adjourned, old date archived, new date auto-entered</li>
+                            <li class="mcb"><span class="bdt bd-w"></span>Day-sheet generation: list of all hearings for
+                                any date, formatted for court diary book</li>
+                            <li class="mcb"><span class="bdt bd-w"></span>Daily 7am WhatsApp digest to every lawyer:
+                                "Today you have 2 court dates — here they are"</li>
+                        </ul>
+                    </div>
+                    <div class="module-card">
+                        <div class="mc-top">
+                            <div class="mc-tag-row"><span class="mc-tag mt-ai">AI</span><span class="mc-id">M03-B</span>
+                            </div>
+                            <div class="mc-title">AI deadline calculator & auto-diarising</div>
+                            <div class="mc-body">When a court order, judgment, or process document is uploaded, the AI
+                                reads it, extracts all mentioned dates and deadlines, and automatically adds them to the
+                                court diary — without the lawyer typing anything manually. Upstream deadlines (e.g.
+                                "file your response 10 days before hearing") are back-calculated and added too.</div>
+                        </div>
+                        <ul class="mc-bullets">
+                            <li class="mcb"><span class="bdt bd-g"></span>Document upload → AI reads → dates extracted →
+                                diary entries created — in under 30 seconds</li>
+                            <li class="mcb"><span class="bdt bd-g"></span>Cascading deadline logic: "hearing on 15th
+                                March" → auto-adds "file brief by 8th March" → "serve opposing counsel by 5th March"
+                            </li>
+                            <li class="mcb"><span class="bdt bd-g"></span>Limitation period calculator: input cause of
+                                action type + incident date → system warns when time is running</li>
+                            <li class="mcb"><span class="bdt bd-g"></span>Court-specific rule engine: knows Nigerian
+                                court rules for each jurisdiction and applies them automatically</li>
+                        </ul>
+                    </div>
+                    <div class="module-card">
+                        <div class="mc-top">
+                            <div class="mc-tag-row"><span class="mc-tag mt-g">Core</span><span
+                                    class="mc-id">M03-C</span></div>
+                            <div class="mc-title">Multi-channel deadline alerts</div>
+                            <div class="mc-body">Five-layer notification system that cannot be silenced for court dates.
+                                Every date triggers escalating alerts across multiple channels. Partners receive daily
+                                firm-wide conflict reports — if two lawyers are scheduled for the same court on the same
+                                day, the system flags it before it becomes a problem.</div>
+                        </div>
+                        <ul class="mc-bullets">
+                            <li class="mcb"><span class="bdt bd-g"></span>Alert timeline: 30-day warning → 7-day → 3-day
+                                → 24-hour → day-of morning alert</li>
+                            <li class="mcb"><span class="bdt bd-g"></span>Channels: in-app, push notification, email,
+                                SMS (Termii), WhatsApp (360Dialog API)</li>
+                            <li class="mcb"><span class="bdt bd-g"></span>Partner daily digest: all upcoming court dates
+                                for next 14 days, firm-wide</li>
+                            <li class="mcb"><span class="bdt bd-g"></span>Conflict detection: flags when same lawyer has
+                                two matters on the same day and time</li>
+                            <li class="mcb"><span class="bdt bd-g"></span>Lawyer acknowledgement required for critical
+                                dates — must confirm they saw the alert</li>
+                        </ul>
+                    </div>
+                    <div class="module-card">
+                        <div class="mc-top">
+                            <div class="mc-tag-row"><span class="mc-tag mt-new">Differentiator</span><span
+                                    class="mc-id">M03-D</span></div>
+                            <div class="mc-title">Court date outcome tracking</div>
+                            <div class="mc-body">After every court date, the assigned lawyer logs the outcome in 60
+                                seconds — did the matter proceed, was it adjourned (and to when), was there an order
+                                made, was a judgment delivered? This data feeds into the firm's litigation analytics and
+                                auto-updates the matter timeline.</div>
+                        </div>
+                        <ul class="mc-bullets">
+                            <li class="mcb"><span class="bdt bd-g"></span>Outcome options: proceeded | adjourned |
+                                settled | judgment | consent order | struck out</li>
+                            <li class="mcb"><span class="bdt bd-g"></span>Adjournment reason tracked — builds
+                                institutional knowledge on which courts adjourn most</li>
+                            <li class="mcb"><span class="bdt bd-g"></span>Outcome notes auto-added to matter timeline
+                            </li>
+                            <li class="mcb"><span class="bdt bd-g"></span>Litigation analytics: average time to judgment
+                                by court, by matter type, by judge (where public record)</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <!-- M04: TASK & WORKFLOW -->
+            <div class="prd-sec s-anch" id="task-workflow">
+                <div class="s-header">
+                    <div class="s-num">M04</div>
+                    <div class="s-titlewrap">
+                        <h2 class="s-title">Task & <em>workflow engine</em></h2>
+                        <div class="s-module-flag">All firm types</div>
+                        <p class="s-desc">A structured task system that replaces "I'll WhatsApp you about it" with clear
+                            ownership, deadlines, and accountability. Every task is attached to a matter, assigned to a
+                            person, and tracked to completion.</p>
+                    </div>
+                </div>
+                <div class="module-grid">
+                    <div class="module-card">
+                        <div class="mc-top">
+                            <div class="mc-tag-row"><span class="mc-tag mt-g">Core</span><span
+                                    class="mc-id">M04-A</span></div>
+                            <div class="mc-title">Matter task management</div>
+                            <div class="mc-body">Every task is created inside a matter, assigned to a team member, given
+                                a due date and priority level, and tracked to completion. Partners can see all tasks
+                                across all matters in a single firm-wide view.</div>
+                        </div>
+                        <ul class="mc-bullets">
+                            <li class="mcb"><span class="bdt bd-g"></span>Task types: drafting, research, filing, client
+                                communication, review, court preparation, billing</li>
+                            <li class="mcb"><span class="bdt bd-g"></span>Priority levels: urgent (red), high (amber),
+                                normal (grey), low (light)</li>
+                            <li class="mcb"><span class="bdt bd-g"></span>Sub-task support — break complex tasks into
+                                steps with individual assignees</li>
+                            <li class="mcb"><span class="bdt bd-g"></span>Task dependencies — "Task B cannot start until
+                                Task A is complete"</li>
+                            <li class="mcb"><span class="bdt bd-g"></span>Overdue escalation: if task is past due,
+                                partner is automatically notified</li>
+                            <li class="mcb"><span class="bdt bd-g"></span>Time logged directly from task completion —
+                                reduces double-entry</li>
+                        </ul>
+                    </div>
+                    <div class="module-card gold">
+                        <div class="mc-top">
+                            <div class="mc-tag-row"><span class="mc-tag mt-ai">AI</span><span class="mc-id">M04-B</span>
+                            </div>
+                            <div class="mc-title">AI workflow templates</div>
+                            <div class="mc-body">When a new matter is opened, the AI suggests a pre-built workflow
+                                template based on the matter type. Opening a commercial litigation matter? The system
+                                proposes a 12-task workflow covering statement of claim, service, entry of appearance,
+                                interlocutory applications, and trial preparation. One click to apply.</div>
+                        </div>
+                        <ul class="mc-bullets">
+                            <li class="mcb"><span class="bdt bd-au"></span>40+ pre-built workflow templates across all
+                                major Nigerian practice areas</li>
+                            <li class="mcb"><span class="bdt bd-au"></span>Templates customisable — firms can create and
+                                save their own standard workflows</li>
+                            <li class="mcb"><span class="bdt bd-au"></span>Dynamic date assignment — template tasks
+                                auto-dated relative to matter open date or first hearing date</li>
+                            <li class="mcb"><span class="bdt bd-au"></span>Workflow progress tracker — % complete shown
+                                on matter card in pipeline</li>
+                            <li class="mcb"><span class="bdt bd-au"></span>Workflow analytics — which templates run
+                                fastest, which get most abandoned tasks</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <hr class="divider">
+
+            <!-- ═══ DOCUMENT MANAGEMENT ═══ -->
+            <div class="sec-flag" style="color:var(--au600)">Module group 2 — Document management</div>
+
+            <!-- D01: FIRM DOCUMENT VAULT -->
+            <div class="prd-sec s-anch" id="doc-vault">
+                <div class="s-header">
+                    <div class="s-num">D01</div>
+                    <div class="s-titlewrap">
+                        <h2 class="s-title">Firm <em>document vault</em></h2>
+                        <div class="s-module-flag">Core — All firm types</div>
+                        <p class="s-desc">Every document the firm has ever produced, received, or filed — organised,
+                            searchable, version-controlled, and access-restricted. The vault replaces the shared drive
+                            chaos and the email attachment archive simultaneously.</p>
+                    </div>
+                </div>
+                <div class="module-grid">
+                    <div class="module-card dark">
+                        <div class="mc-top">
+                            <div class="mc-tag-row"><span class="mc-tag mt-d">Security</span><span
+                                    class="mc-id">D01-A</span></div>
+                            <div class="mc-title">End-to-end encrypted storage</div>
+                            <div class="mc-body">Every document is encrypted at rest (AES-256) and in transit (TLS 1.3).
+                                Each document has a tamper-evident SHA-256 hash stored separately — any modification is
+                                immediately detectable. Stored in AWS af-south-1 (Lagos region) for NDPR data residency
+                                compliance.</div>
+                        </div>
+                        <ul class="mc-bullets">
+                            <li class="mcb"><span class="bdt bd-w"></span>AES-256 encryption at rest, TLS 1.3 in transit
+                                — all documents</li>
+                            <li class="mcb"><span class="bdt bd-w"></span>SHA-256 integrity hash — detects any tampering
+                                with stored documents</li>
+                            <li class="mcb"><span class="bdt bd-w"></span>AWS af-south-1 primary storage — NDPR data
+                                residency compliant</li>
+                            <li class="mcb"><span class="bdt bd-w"></span>Automatic 7-year retention policy in line with
+                                Nigerian professional rules</li>
+                            <li class="mcb"><span class="bdt bd-w"></span>Portable export: on matter closure or account
+                                termination, full file download available</li>
+                        </ul>
+                    </div>
+                    <div class="module-card">
+                        <div class="mc-top">
+                            <div class="mc-tag-row"><span class="mc-tag mt-ai">AI</span><span class="mc-id">D01-B</span>
+                            </div>
+                            <div class="mc-title">Full-text search across all documents</div>
+                            <div class="mc-body">Search not just file names but the content of every document in the
+                                vault. "Find every document where 'force majeure clause' appears" returns results from
+                                across all matters in under 2 seconds. AI-powered semantic search understands legal
+                                concepts, not just keywords.</div>
+                        </div>
+                        <ul class="mc-bullets">
+                            <li class="mcb"><span class="bdt bd-g"></span>Full-text OCR indexing — scanned documents and
+                                PDFs are searchable too</li>
+                            <li class="mcb"><span class="bdt bd-g"></span>Semantic search — "find contracts with change
+                                of control provisions" works even if the clause doesn't use those exact words</li>
+                            <li class="mcb"><span class="bdt bd-g"></span>Filter search by: matter, client, date range,
+                                document type, author, practice area</li>
+                            <li class="mcb"><span class="bdt bd-g"></span>Search history and saved searches for
+                                frequently referenced terms</li>
+                            <li class="mcb"><span class="bdt bd-g"></span>Cross-matter search: find similar clauses
+                                you've used in other matters — the institutional memory engine</li>
+                        </ul>
+                    </div>
+                    <div class="module-card">
+                        <div class="mc-top">
+                            <div class="mc-tag-row"><span class="mc-tag mt-g">Core</span><span
+                                    class="mc-id">D01-C</span></div>
+                            <div class="mc-title">Version control & document history</div>
+                            <div class="mc-body">Every document has a complete version history. See who changed what,
+                                when, and what the document looked like at any point in time. Compare any two versions
+                                side-by-side with a visual diff. Never lose work. Never send the wrong version again.
+                            </div>
+                        </div>
+                        <ul class="mc-bullets">
+                            <li class="mcb"><span class="bdt bd-g"></span>Auto-versioning on every save — V1, V2, V3...
+                                always accessible</li>
+                            <li class="mcb"><span class="bdt bd-g"></span>Named versions — lawyers can label versions:
+                                "Client approved v3", "Filed with court v5"</li>
+                            <li class="mcb"><span class="bdt bd-g"></span>Visual diff between any two versions — changes
+                                highlighted, additions in green, deletions in red</li>
+                            <li class="mcb"><span class="bdt bd-g"></span>One-click restore to any previous version</li>
+                            <li class="mcb"><span class="bdt bd-g"></span>Version lock — mark a version as
+                                final/executed to prevent accidental editing</li>
+                        </ul>
+                    </div>
+                    <div class="module-card">
+                        <div class="mc-top">
+                            <div class="mc-tag-row"><span class="mc-tag mt-g">Core</span><span
+                                    class="mc-id">D01-D</span></div>
+                            <div class="mc-title">Document access control</div>
+                            <div class="mc-body">Granular access control per document and per matter. A junior associate
+                                can work on a matter but be blocked from seeing the fee arrangement. A client can view
+                                their own documents but not the internal lawyer notes. An extern can draft but not
+                                execute.</div>
+                        </div>
+                        <ul class="mc-bullets">
+                            <li class="mcb"><span class="bdt bd-g"></span>Access levels: view | comment | edit |
+                                download | share | execute</li>
+                            <li class="mcb"><span class="bdt bd-g"></span>Role-based defaults — junior associate gets
+                                edit, partner gets full access — without manual configuration per document</li>
+                            <li class="mcb"><span class="bdt bd-g"></span>Client access toggle — make specific documents
+                                visible to client in their portal</li>
+                            <li class="mcb"><span class="bdt bd-g"></span>Watermarked preview mode — clients can read
+                                but not download sensitive documents</li>
+                            <li class="mcb"><span class="bdt bd-g"></span>Access log — every document view and download
+                                is logged with user and timestamp</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <!-- D02: AI DRAFTING -->
+            <div class="prd-sec s-anch" id="doc-drafting">
+                <div class="s-header">
+                    <div class="s-num">D02</div>
+                    <div class="s-titlewrap">
+                        <h2 class="s-title">AI drafting <em>workspace</em></h2>
+                        <div class="s-module-flag">AI-powered · All firm types</div>
+                        <p class="s-desc">The full AI legal workspace from LegalErrand's core product, deeply integrated
+                            with the firm's matter system, document vault, precedent library, and client CRM — so the AI
+                            always has full context when drafting.</p>
+                    </div>
+                </div>
+                <div class="fw dark">
+                    <div class="fw-hdr">
+                        <div class="fw-icon i-d"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="1.8">
+                                <path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5" />
+                            </svg></div>
+                        <div>
+                            <div class="fw-title">What makes the Firm OS AI workspace different from the standard
+                                workspace</div>
+                            <div class="fw-tag">Firm-specific enhancements</div>
+                        </div>
+                    </div>
+                    <div style="display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:8px">
+                        <div>
+                            <div
+                                style="font-size:11px;font-weight:700;color:var(--g200);margin-bottom:10px;text-transform:uppercase;letter-spacing:.05em">
+                                Standard AI workspace</div>
+                            <ul class="mc-bullets" style="padding:0">
+                                <li class="mcb"><span class="bdt bd-w"></span>Drafts from lawyer instructions</li>
+                                <li class="mcb"><span class="bdt bd-w"></span>Uses Nigerian law corpus</li>
+                                <li class="mcb"><span class="bdt bd-w"></span>Generic clause library</li>
+                                <li class="mcb"><span class="bdt bd-w"></span>Outputs to document viewer</li>
+                            </ul>
+                        </div>
+                        <div>
+                            <div
+                                style="font-size:11px;font-weight:700;color:var(--au300);margin-bottom:10px;text-transform:uppercase;letter-spacing:.05em">
+                                Firm OS AI workspace (enhanced)</div>
+                            <ul class="mc-bullets" style="padding:0">
+                                <li class="mcb"><span class="bdt bd-w"></span>Drafts with full matter context — client
+                                    name, opposing party, matter history auto-loaded</li>
+                                <li class="mcb"><span class="bdt bd-w"></span>Uses Nigerian law corpus + firm's own
+                                    precedent library</li>
+                                <li class="mcb"><span class="bdt bd-w"></span>Firm-specific clause preferences — uses
+                                    the exact language your senior partner prefers</li>
+                                <li class="mcb"><span class="bdt bd-w"></span>Outputs directly into versioned matter
+                                    document vault</li>
+                                <li class="mcb"><span class="bdt bd-w"></span>Tracks AI-generated vs manually drafted
+                                    content — for billing disclosure</li>
+                                <li class="mcb"><span class="bdt bd-w"></span>Multi-lawyer collaboration on AI drafts —
+                                    comment, accept, reject changes</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="terminal">
+                    <div class="t-bar">
+                        <div class="td" style="background:#E24B4A"></div>
+                        <div class="td" style="background:#EF9F27"></div>
+                        <div class="td" style="background:#639922"></div>
+                        <div class="t-lbl">firm-ai-workspace.draft() — with full matter context</div>
+                    </div>
+                    <div class="t-body">
+                        <span class="tc">// AI drafting with matter context — Firm OS enhanced mode</span>
+                        <br><span class="tk">POST</span> <span class="ts">/api/v1/firm/ai/draft</span>
+                        <br>{
+                        <br>&nbsp;&nbsp;<span class="tk">"matter_id"</span>: <span class="tv">"M-2026-0142"</span>,
+                        <span class="tc">// AI auto-loads: client name, opposing party, matter type, billing
+                            arrangement</span>
+                        <br>&nbsp;&nbsp;<span class="tk">"use_firm_precedents"</span>: <span class="tv">true</span>,
+                        <span class="tc">// searches firm's own precedent library first</span>
+                        <br>&nbsp;&nbsp;<span class="tk">"senior_partner_style"</span>: <span
+                            class="tv">"Adekunle_Badmus"</span>, <span class="tc">// apply this partner's preferred
+                            language and structure</span>
+                        <br>&nbsp;&nbsp;<span class="tk">"instruction"</span>: <span class="ts">"Draft an application
+                            for interlocutory injunction restraining TechKing from transferring assets pending
+                            determination of suit"</span>
+                        <br>}
+                        <br><br><span class="tc">// AI response — context-aware output</span>
+                        <br>{
+                        <br>&nbsp;&nbsp;<span class="tk">"draft"</span>: <span class="ts">"IN THE FEDERAL HIGH COURT OF
+                            NIGERIA, LAGOS DIVISION — SUIT NO. FHC/L/CS/0142/2026..."</span>,
+                        <br>&nbsp;&nbsp;<span class="tk">"precedent_used"</span>: <span class="ts">"Based on: Zenith
+                            Bank v Artra (2022) — from firm library"</span>,
+                        <br>&nbsp;&nbsp;<span class="tk">"style_applied"</span>: <span class="ts">"Senior Adv. Badmus
+                            preferences: formal recitals, three-column reliefs"</span>,
+                        <br>&nbsp;&nbsp;<span class="tk">"auto_saved_to"</span>: <span
+                            class="ts">"M-2026-0142/Pleadings/Injunction-app-v1.docx"</span>,
+                        <br>&nbsp;&nbsp;<span class="tk">"billing_time_attributed"</span>: <span class="ts">"0.5hrs
+                            AI-assisted — auto-logged to matter time sheet"</span>
+                        <br>}
+                    </div>
+                </div>
+            </div>
+
+            <!-- D03: TEMPLATE AUTOMATION -->
+            <div class="prd-sec s-anch" id="doc-automation">
+                <div class="s-header">
+                    <div class="s-num">D03</div>
+                    <div class="s-titlewrap">
+                        <h2 class="s-title">Template <em>automation</em></h2>
+                        <div class="s-module-flag">High efficiency — All firm types</div>
+                        <p class="s-desc">Document assembly from smart templates. A lawyer selects a template, fills in
+                            the variable fields (client name, parties, dates, amounts), and a complete, formatted,
+                            firm-branded legal document is generated in seconds — with all standard clauses, correct
+                            jurisdiction, and the firm's preferred language.</p>
+                    </div>
+                </div>
+                <div class="module-grid">
+                    <div class="module-card">
+                        <div class="mc-top">
+                            <div class="mc-tag-row"><span class="mc-tag mt-g">Core</span><span
+                                    class="mc-id">D03-A</span></div>
+                            <div class="mc-title">Firm template library</div>
+                            <div class="mc-body">Every firm builds and maintains its own private template library — the
+                                institutional knowledge of how the firm does things. Templates capture not just the
+                                document structure but the firm's preferred language, clause choices, and formatting.
+                                New associates can produce partner-quality first drafts from Day 1.</div>
+                        </div>
+                        <ul class="mc-bullets">
+                            <li class="mcb"><span class="bdt bd-g"></span>Unlimited firm-specific templates — build as
+                                many as needed</li>
+                            <li class="mcb"><span class="bdt bd-g"></span>Smart variable fields: {{CLIENT_NAME}},
+                                {{COMMENCEMENT_DATE}}, {{CONSIDERATION}} — auto-filled from matter/CRM data where
+                                available</li>
+                            <li class="mcb"><span class="bdt bd-g"></span>Conditional clauses — include or exclude
+                                clauses based on template field selections (e.g. "include arbitration clause if matter
+                                type = commercial")</li>
+                            <li class="mcb"><span class="bdt bd-g"></span>Firm letterhead, branding, and formatting
+                                applied automatically</li>
+                            <li class="mcb"><span class="bdt bd-g"></span>LegalErrand starter library: 100+ pre-built
+                                Nigerian-law templates to get any firm started</li>
+                            <li class="mcb"><span class="bdt bd-g"></span>Template version control — update a template
+                                and all future documents use the new version</li>
+                        </ul>
+                    </div>
+                    <div class="module-card gold">
+                        <div class="mc-top">
+                            <div class="mc-tag-row"><span class="mc-tag mt-ai">AI</span><span class="mc-id">D03-B</span>
+                            </div>
+                            <div class="mc-title">AI template builder</div>
+                            <div class="mc-body">Upload an existing document the firm already uses — a contract they've
+                                been using for 10 years, a court application that's always worked. The AI converts it
+                                into a reusable smart template with variable fields identified, clauses tagged, and the
+                                structure preserved exactly as the firm uses it.</div>
+                        </div>
+                        <ul class="mc-bullets">
+                            <li class="mcb"><span class="bdt bd-au"></span>Upload any existing Word/PDF document → AI
+                                converts to smart template in 60 seconds</li>
+                            <li class="mcb"><span class="bdt bd-au"></span>AI identifies variable fields automatically —
+                                names, dates, amounts, party descriptions</li>
+                            <li class="mcb"><span class="bdt bd-au"></span>Clause tagging: AI labels each clause by type
+                                (payment, IP, termination, etc.) for future search</li>
+                            <li class="mcb"><span class="bdt bd-au"></span>Lawyer reviews and adjusts the template
+                                before publishing to the firm library</li>
+                            <li class="mcb"><span class="bdt bd-au"></span>AI compares firm templates to current
+                                Nigerian law — flags outdated provisions</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <!-- D04: E-SIGNATURE -->
+            <div class="prd-sec s-anch" id="esign">
+                <div class="s-header">
+                    <div class="s-num">D04</div>
+                    <div class="s-titlewrap">
+                        <h2 class="s-title">E-signature & <em>document execution</em></h2>
+                        <div class="s-module-flag">Core — All firm types</div>
+                        <p class="s-desc">Complete document execution lifecycle within LegalErrand. From final draft to
+                            signed, sealed, and filed — without printing, scanning, or emailing. Every signed document
+                            creates an immutable, court-admissible execution record.</p>
+                    </div>
+                </div>
+                <div class="module-grid">
+                    <div class="module-card">
+                        <div class="mc-top">
+                            <div class="mc-tag-row"><span class="mc-tag mt-g">Core</span><span
+                                    class="mc-id">D04-A</span></div>
+                            <div class="mc-title">Multi-party e-signature workflow</div>
+                            <div class="mc-body">Send a document to multiple parties for sequential or parallel signing.
+                                Track who has signed, who is pending, and who has not opened the document yet. Automatic
+                                reminders. Execution is complete only when all required signatures are captured.</div>
+                        </div>
+                        <ul class="mc-bullets">
+                            <li class="mcb"><span class="bdt bd-g"></span>Sequential signing: Party A must sign before
+                                Party B receives it</li>
+                            <li class="mcb"><span class="bdt bd-g"></span>Parallel signing: all parties receive
+                                simultaneously, order doesn't matter</li>
+                            <li class="mcb"><span class="bdt bd-g"></span>Witness and notary signature fields — with
+                                identity verification requirement</li>
+                            <li class="mcb"><span class="bdt bd-g"></span>Automatic reminder emails/WhatsApp after 24hrs
+                                if unsigned</li>
+                            <li class="mcb"><span class="bdt bd-g"></span>Signature types: typed, drawn, uploaded image,
+                                certificate-based (for corporate signatories)</li>
+                            <li class="mcb"><span class="bdt bd-g"></span>Execution under seal — company seal field with
+                                director signature combination</li>
+                        </ul>
+                    </div>
+                    <div class="module-card">
+                        <div class="mc-top">
+                            <div class="mc-tag-row"><span class="mc-tag mt-g">Legal</span><span
+                                    class="mc-id">D04-B</span></div>
+                            <div class="mc-title">Court-admissible execution record</div>
+                            <div class="mc-body">Every signed document generates a tamper-evident execution certificate
+                                — a PDF audit trail showing every signer's identity, IP address, device, timestamp, and
+                                geolocation at the moment of signing. Admissible as evidence under the Electronic
+                                Transactions Act 2011.</div>
+                        </div>
+                        <ul class="mc-bullets">
+                            <li class="mcb"><span class="bdt bd-g"></span>Execution certificate auto-generated and
+                                appended to every signed document</li>
+                            <li class="mcb"><span class="bdt bd-g"></span>Signer identity: name, email, IP, device
+                                fingerprint, geolocation, timestamp — all logged</li>
+                            <li class="mcb"><span class="bdt bd-g"></span>Blockchain anchoring option — document hash
+                                registered on-chain for immutability proof</li>
+                            <li class="mcb"><span class="bdt bd-g"></span>Verification URL — any court or third party
+                                can verify authenticity at a unique URL</li>
+                            <li class="mcb"><span class="bdt bd-g"></span>Legal validity disclaimer auto-generated based
+                                on document type and applicable law</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <!-- D05: DUE DILIGENCE -->
+            <div class="prd-sec s-anch" id="due-diligence">
+                <div class="s-header">
+                    <div class="s-num">D05</div>
+                    <div class="s-titlewrap">
+                        <h2 class="s-title">Due diligence <em>engine</em></h2>
+                        <div class="s-module-flag">AI-powered · Corporate & transactional firms</div>
+                        <p class="s-desc">For M&A, investment transactions, and corporate advisory work — the AI-powered
+                            due diligence engine automates the most labour-intensive part of transactional practice.
+                            Upload a data room. The AI reads everything and produces a structured due diligence report
+                            in hours, not weeks.</p>
+                    </div>
+                </div>
+                <div class="module-grid">
+                    <div class="module-card dark">
+                        <div class="mc-top">
+                            <div class="mc-tag-row"><span class="mc-tag mt-ai">AI · Differentiator</span><span
+                                    class="mc-id">D05-A</span></div>
+                            <div class="mc-title">AI due diligence review</div>
+                            <div class="mc-body">Upload a complete data room — hundreds of documents, multiple
+                                categories. The AI reads every document, extracts key terms, flags risks, identifies
+                                missing information, and generates a structured due diligence report organised by:
+                                corporate, commercial, employment, IP, regulatory, and litigation. A process that takes
+                                a team of lawyers 3 weeks is completed in 6–12 hours.</div>
+                        </div>
+                        <ul class="mc-bullets">
+                            <li class="mcb"><span class="bdt bd-w"></span>Bulk document upload: PDF, Word, Excel,
+                                scanned documents (OCR)</li>
+                            <li class="mcb"><span class="bdt bd-w"></span>Auto-categorisation: AI sorts documents into
+                                due diligence categories without manual tagging</li>
+                            <li class="mcb"><span class="bdt bd-w"></span>Key term extraction: parties, dates, values,
+                                conditions, restrictions, change of control, IP assignments</li>
+                            <li class="mcb"><span class="bdt bd-w"></span>Red flag identification: unusual clauses,
+                                missing standard provisions, regulatory non-compliance</li>
+                            <li class="mcb"><span class="bdt bd-w"></span>Gap analysis: "The data room is missing
+                                audited accounts for 2024 — request from target"</li>
+                            <li class="mcb"><span class="bdt bd-w"></span>Auto-generated DD report: structured sections
+                                with findings, risk ratings, and recommendations</li>
+                            <li class="mcb"><span class="bdt bd-w"></span>Checklist tracking: standard DD checklist
+                                items marked complete/incomplete/outstanding</li>
+                        </ul>
+                    </div>
+                    <div class="module-card">
+                        <div class="mc-top">
+                            <div class="mc-tag-row"><span class="mc-tag mt-g">Core</span><span
+                                    class="mc-id">D05-B</span></div>
+                            <div class="mc-title">Virtual data room</div>
+                            <div class="mc-body">A secure, access-controlled digital data room for sharing deal
+                                documents with counterparties, investors, and advisers. Q&A functionality, document
+                                watermarking, download restrictions, and access logs — without paying for Merrill
+                                DatasiteOne or Intralinks.</div>
+                        </div>
+                        <ul class="mc-bullets">
+                            <li class="mcb"><span class="bdt bd-g"></span>Invite external parties (counterparty lawyers,
+                                advisers) with granular access control per folder</li>
+                            <li class="mcb"><span class="bdt bd-g"></span>Q&A module — counterparty asks questions, deal
+                                team responds, all logged</li>
+                            <li class="mcb"><span class="bdt bd-g"></span>Document watermarking with viewer name —
+                                discourages unauthorised sharing</li>
+                            <li class="mcb"><span class="bdt bd-g"></span>Download logs: who downloaded what and when —
+                                full audit trail for deal record</li>
+                            <li class="mcb"><span class="bdt bd-g"></span>Data room analytics: most-viewed documents,
+                                active viewers, engagement by category</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <hr class="divider">
+
+            <!-- ═══ CLIENT MANAGEMENT ═══ -->
+            <div class="sec-flag" style="color:var(--g600)">Module group 3 — Client management</div>
+
+            <!-- C01: CRM -->
+            <div class="prd-sec s-anch" id="crm">
+                <div class="s-header">
+                    <div class="s-num">C01</div>
+                    <div class="s-titlewrap">
+                        <h2 class="s-title">Client <em>CRM</em></h2>
+                        <div class="s-module-flag">Core — All firm types</div>
+                        <p class="s-desc">A legal-specific CRM that treats client relationships as the long-term assets
+                            they are. Every contact, every matter, every communication, every payment — linked to a
+                            client record that grows richer over time and becomes the firm's most valuable institutional
+                            asset.</p>
+                    </div>
+                </div>
+                <div class="module-grid">
+                    <div class="module-card">
+                        <div class="mc-top">
+                            <div class="mc-tag-row"><span class="mc-tag mt-g">Core</span><span
+                                    class="mc-id">C01-A</span></div>
+                            <div class="mc-title">Client profiles & relationship history</div>
+                            <div class="mc-body">Every client — individual or corporate — has a rich profile showing all
+                                past and present matters, total fees paid to date, communication history, key contacts,
+                                conflict status, preferred contact method, and relationship health score. A new partner
+                                joining the firm can be fully briefed on any client relationship in minutes.</div>
+                        </div>
+                        <ul class="mc-bullets">
+                            <li class="mcb"><span class="bdt bd-g"></span>Client types: individual, company
+                                (CAC-verified), government entity, NGO, international</li>
+                            <li class="mcb"><span class="bdt bd-g"></span>Corporate client: RC number, directors list
+                                (pulled from CAC), registered address, sector</li>
+                            <li class="mcb"><span class="bdt bd-g"></span>Relationship owner assigned — the partner
+                                responsible for the relationship</li>
+                            <li class="mcb"><span class="bdt bd-g"></span>Lifetime revenue tracking — total fees billed
+                                and paid since first engagement</li>
+                            <li class="mcb"><span class="bdt bd-g"></span>Referral tracking — who referred this client,
+                                and who has this client referred to the firm</li>
+                            <li class="mcb"><span class="bdt bd-g"></span>KYC document store — certified true copies,
+                                identity documents, CAC certificates</li>
+                        </ul>
+                    </div>
+                    <div class="module-card gold">
+                        <div class="mc-top">
+                            <div class="mc-tag-row"><span class="mc-tag mt-ai">AI</span><span class="mc-id">C01-B</span>
+                            </div>
+                            <div class="mc-title">Conflict-of-interest engine</div>
+                            <div class="mc-body">Before any new client or matter is accepted, the system runs an
+                                automatic conflict check across all current and past clients, opposing parties, related
+                                entities, and firm lawyers' personal interests. This is a professional obligation under
+                                Nigerian Bar rules — and it is fully automated.</div>
+                        </div>
+                        <ul class="mc-bullets">
+                            <li class="mcb"><span class="bdt bd-au"></span>Check runs against: all current clients, all
+                                past clients (7 years), all opposing parties, all related entities</li>
+                            <li class="mcb"><span class="bdt bd-au"></span>Fuzzy name matching — catches "First Bank" vs
+                                "First Bank of Nigeria" vs "FBN Holdings"</li>
+                            <li class="mcb"><span class="bdt bd-au"></span>Director crossover check — if a new corporate
+                                client shares a director with an existing client</li>
+                            <li class="mcb"><span class="bdt bd-au"></span>Personal conflicts: partners declare personal
+                                interests which are checked against incoming matters</li>
+                            <li class="mcb"><span class="bdt bd-au"></span>Conflict check result logged and signed off
+                                by partner — creates compliance audit trail</li>
+                            <li class="mcb"><span class="bdt bd-au"></span>Ethical wall creation — if a potential
+                                conflict exists, restrict certain lawyers from matter access</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <!-- C02: CLIENT PORTAL -->
+            <div class="prd-sec s-anch" id="client-portal">
+                <div class="s-header">
+                    <div class="s-num">C02</div>
+                    <div class="s-titlewrap">
+                        <h2 class="s-title">Client <em>portal</em></h2>
+                        <div class="s-module-flag">Differentiator · All firm types</div>
+                        <p class="s-desc">A private, branded portal where each client can see their matters, access
+                            their documents, communicate with their lawyers, track milestones, and pay invoices —
+                            without calling the firm's receptionist. This is the client experience that makes Nigerian
+                            law firms look international.</p>
+                    </div>
+                </div>
+                <div class="module-grid">
+                    <div class="module-card dark">
+                        <div class="mc-top">
+                            <div class="mc-tag-row"><span class="mc-tag mt-new">Differentiator</span><span
+                                    class="mc-id">C02-A</span></div>
+                            <div class="mc-title">White-labelled client portal</div>
+                            <div class="mc-body">Every law firm gets a client portal branded with their own name, logo,
+                                and colours. Clients access it via the firm's URL (e.g. mymatters.adekunleco.com). To
+                                the client, it looks and feels like the firm's own platform. LegalErrand is invisible —
+                                the firm owns the relationship.</div>
+                        </div>
+                        <ul class="mc-bullets">
+                            <li class="mcb"><span class="bdt bd-w"></span>Custom subdomain: {firm-name}.legalerrand.com
+                                or custom domain mapping</li>
+                            <li class="mcb"><span class="bdt bd-w"></span>Firm logo, brand colours, partner photos —
+                                fully customisable</li>
+                            <li class="mcb"><span class="bdt bd-w"></span>Client sees: their matters, milestones,
+                                documents, invoices, communications</li>
+                            <li class="mcb"><span class="bdt bd-w"></span>Client cannot see: internal notes, time
+                                records, billing discussions, other clients</li>
+                            <li class="mcb"><span class="bdt bd-w"></span>Mobile-optimised — clients access on phone, no
+                                app download required</li>
+                            <li class="mcb"><span class="bdt bd-w"></span>Available in English + Pidgin English language
+                                toggle</li>
+                        </ul>
+                    </div>
+                    <div class="module-card">
+                        <div class="mc-top">
+                            <div class="mc-tag-row"><span class="mc-tag mt-g">Core</span><span
+                                    class="mc-id">C02-B</span></div>
+                            <div class="mc-title">Matter progress transparency</div>
+                            <div class="mc-body">Clients can see exactly where their matter is in the process — without
+                                calling the firm. A visual progress tracker shows completed milestones, current stage,
+                                and next steps. Lawyers control exactly what clients can see. This reduces the single
+                                biggest client complaint in Nigerian legal practice: "I don't know what's happening with
+                                my case."</div>
+                        </div>
+                        <ul class="mc-bullets">
+                            <li class="mcb"><span class="bdt bd-g"></span>Milestone progress bar: client sees "Document
+                                Review → Negotiation → Execution" with current stage highlighted</li>
+                            <li class="mcb"><span class="bdt bd-g"></span>Lawyer controls what milestones are visible to
+                                client — internal tasks stay internal</li>
+                            <li class="mcb"><span class="bdt bd-g"></span>Client notifications when their matter
+                                advances to a new stage</li>
+                            <li class="mcb"><span class="bdt bd-g"></span>Next action for client clearly displayed:
+                                "Please review and approve the attached draft"</li>
+                            <li class="mcb"><span class="bdt bd-g"></span>Document approval workflow: client reviews,
+                                approves or comments — lawyer sees comments instantly</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <!-- C03: INTAKE -->
+            <div class="prd-sec s-anch" id="intake">
+                <div class="s-header">
+                    <div class="s-num">C03</div>
+                    <div class="s-titlewrap">
+                        <h2 class="s-title">Client <em>intake system</em></h2>
+                        <div class="s-module-flag">Core · All firm types</div>
+                    </div>
+                </div>
+                <div class="fw green-border">
+                    <div class="fw-hdr">
+                        <div class="fw-icon i-g"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="1.8">
+                                <path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2" />
+                                <circle cx="9" cy="7" r="4" />
+                            </svg></div>
+                        <div>
+                            <div class="fw-title">End-to-end intake from first contact to matter open</div>
+                            <div class="fw-tag">Replaces: email threads, PDF forms, phone callbacks</div>
+                        </div>
+                    </div>
+                    <div style="margin-top:8px">
+                        <div class="flow">
+                            <div class="flow-step">
+                                <div class="flow-circle fc-g">Lead<br>comes in</div>
+                                <div class="flow-lbl">Website, referral, LegalErrand marketplace</div>
+                            </div>
+                            <div class="flow-arr">→</div>
+                            <div class="flow-step">
+                                <div class="flow-circle fc-au">Online<br>intake form</div>
+                                <div class="flow-lbl">Client fills branded form on portal</div>
+                            </div>
+                            <div class="flow-arr">→</div>
+                            <div class="flow-step">
+                                <div class="flow-circle fc-g">AI<br>triage</div>
+                                <div class="flow-lbl">Matter type, urgency, complexity assessed</div>
+                            </div>
+                            <div class="flow-arr">→</div>
+                            <div class="flow-step">
+                                <div class="flow-circle fc-au">Conflict<br>check</div>
+                                <div class="flow-lbl">Auto-runs against all clients and opponents</div>
+                            </div>
+                            <div class="flow-arr">→</div>
+                            <div class="flow-step">
+                                <div class="flow-circle fc-g">Partner<br>assigned</div>
+                                <div class="flow-lbl">Routed by practice area and availability</div>
+                            </div>
+                            <div class="flow-arr">→</div>
+                            <div class="flow-step">
+                                <div class="flow-circle fc-dk">Matter<br>opened</div>
+                                <div class="flow-lbl">Full matter created, team notified, billing set</div>
+                            </div>
+                        </div>
+                    </div>
+                    <ul class="mc-bullets" style="padding:0;margin-top:8px">
+                        <li class="mcb"><span class="bdt bd-g"></span>Firm embeds intake form on their website or shares
+                            as a link — no coding required</li>
+                        <li class="mcb"><span class="bdt bd-g"></span>AI reads intake responses and suggests the right
+                            practice group and matter type</li>
+                        <li class="mcb"><span class="bdt bd-g"></span>Fee estimate generated automatically from matter
+                            type and complexity assessment</li>
+                        <li class="mcb"><span class="bdt bd-g"></span>Engagement letter auto-generated from intake data
+                            — partner reviews and sends in one click</li>
+                        <li class="mcb"><span class="bdt bd-g"></span>KYC documents requested automatically: ID + proof
+                            of address (or CAC documents for corporate)</li>
+                    </ul>
+                </div>
+            </div>
+
+            <hr class="divider">
+
+            <!-- ═══ BILLING & FINANCE ═══ -->
+            <div class="sec-flag" style="color:var(--au600)">Module group 4 — Billing & finance</div>
+
+            <!-- B01: TIME TRACKING -->
+            <div class="prd-sec s-anch" id="time-billing">
+                <div class="s-header">
+                    <div class="s-num">B01</div>
+                    <div class="s-titlewrap">
+                        <h2 class="s-title">Time tracking & <em>billing</em></h2>
+                        <div class="s-module-flag">Core · All firm types</div>
+                        <p class="s-desc">The most universally hated task in legal practice — reconstructed at month-end
+                            from memory — is replaced by frictionless time capture that happens during the work, not
+                            after it.</p>
+                    </div>
+                </div>
+                <div class="module-grid">
+                    <div class="module-card gold">
+                        <div class="mc-top">
+                            <div class="mc-tag-row"><span class="mc-tag mt-ai">AI</span><span class="mc-id">B01-A</span>
+                            </div>
+                            <div class="mc-title">AI time reconstruction</div>
+                            <div class="mc-body">At the end of each day, the AI reviews what each lawyer did — which
+                                documents they worked on, which matters they accessed, which calls were logged, which
+                                tasks were completed — and proposes a time sheet for their approval. Lawyers review,
+                                adjust, and approve in under 5 minutes.</div>
+                        </div>
+                        <ul class="mc-bullets">
+                            <li class="mcb"><span class="bdt bd-au"></span>Activity tracking: document edits, matter
+                                page views, AI workspace sessions, task completions</li>
+                            <li class="mcb"><span class="bdt bd-au"></span>AI proposes entries: "10:15–11:45 — you were
+                                working on TechKing SHA (1.5 hours)"</li>
+                            <li class="mcb"><span class="bdt bd-au"></span>One-click approval or quick adjustment — not
+                                rebuilding from scratch</li>
+                            <li class="mcb"><span class="bdt bd-au"></span>Narrative generation: AI writes the billing
+                                narrative for each entry ("Reviewing and revising draft SHA in respect of proposed
+                                restructuring")</li>
+                            <li class="mcb"><span class="bdt bd-au"></span>Opt-out: lawyers who prefer manual time entry
+                                can do so — AI remains optional</li>
+                        </ul>
+                    </div>
+                    <div class="module-card">
+                        <div class="mc-top">
+                            <div class="mc-tag-row"><span class="mc-tag mt-g">Core</span><span
+                                    class="mc-id">B01-B</span></div>
+                            <div class="mc-title">Live timer & manual time entry</div>
+                            <div class="mc-body">One-click timer starts when a lawyer begins work on a matter. Timer
+                                stops when they switch matters or close the workspace. Alternatively, manual entries can
+                                be added for court attendances, calls, and off-platform work. Time is the firm's primary
+                                currency — capture all of it.</div>
+                        </div>
+                        <ul class="mc-bullets">
+                            <li class="mcb"><span class="bdt bd-g"></span>Timer accessible from: matter page, workspace
+                                toolbar, mobile app, browser extension</li>
+                            <li class="mcb"><span class="bdt bd-g"></span>Multi-timer: run timers on different matters
+                                simultaneously (for split billing situations)</li>
+                            <li class="mcb"><span class="bdt bd-g"></span>Minimum time increment: 0.1hr (6-minute) or
+                                0.25hr (15-minute) — firm configurable</li>
+                            <li class="mcb"><span class="bdt bd-g"></span>Billable vs non-billable toggle on every entry
+                            </li>
+                            <li class="mcb"><span class="bdt bd-g"></span>Rate auto-applied based on timekeeper's rate
+                                agreement with client on that matter</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <!-- B02: INVOICING -->
+            <div class="prd-sec s-anch" id="invoicing">
+                <div class="s-header">
+                    <div class="s-num">B02</div>
+                    <div class="s-titlewrap">
+                        <h2 class="s-title">Invoicing & <em>payments</em></h2>
+                        <div class="s-module-flag">Core · All firm types</div>
+                    </div>
+                </div>
+                <div class="module-grid">
+                    <div class="module-card">
+                        <div class="mc-top">
+                            <div class="mc-tag-row"><span class="mc-tag mt-g">Core</span><span
+                                    class="mc-id">B02-A</span></div>
+                            <div class="mc-title">Professional invoice generation</div>
+                            <div class="mc-body">Invoices are generated from approved time entries and fixed-fee
+                                milestones with one click. They are formatted on firm letterhead, itemised by timekeeper
+                                and matter reference, and include VAT and withholding tax calculations where applicable.
+                                Professional invoices in seconds.</div>
+                        </div>
+                        <ul class="mc-bullets">
+                            <li class="mcb"><span class="bdt bd-g"></span>Invoice types: interim, final, proforma,
+                                credit note</li>
+                            <li class="mcb"><span class="bdt bd-g"></span>Itemised or summary billing — partner chooses
+                                per client preference</li>
+                            <li class="mcb"><span class="bdt bd-g"></span>7.5% VAT calculation and WHT handling —
+                                FIRS-compliant</li>
+                            <li class="mcb"><span class="bdt bd-g"></span>Multi-currency: NGN, USD, GBP, EUR — at the
+                                client's agreed currency</li>
+                            <li class="mcb"><span class="bdt bd-g"></span>Disbursements: add court fees, filing fees,
+                                travel expenses to invoice</li>
+                            <li class="mcb"><span class="bdt bd-g"></span>Auto-numbering: INV-2026-0001 sequential
+                                numbering for accounting</li>
+                        </ul>
+                    </div>
+                    <div class="module-card">
+                        <div class="mc-top">
+                            <div class="mc-tag-row"><span class="mc-tag mt-g">Core</span><span
+                                    class="mc-id">B02-B</span></div>
+                            <div class="mc-title">Multi-channel payment collection</div>
+                            <div class="mc-body">Clients receive their invoice with a "Pay now" button —
+                                Paystack-powered card payment, bank transfer, or USSD. Payment confirmation is
+                                automatic. Receipt issued immediately. Reconciliation happens without any human
+                                intervention. Getting paid on time is no longer a separate job.</div>
+                        </div>
+                        <ul class="mc-bullets">
+                            <li class="mcb"><span class="bdt bd-g"></span>Payment link embedded in every invoice email
+                            </li>
+                            <li class="mcb"><span class="bdt bd-g"></span>Payment methods: card, bank transfer, USSD,
+                                mobile money, direct debit (for retainers)</li>
+                            <li class="mcb"><span class="bdt bd-g"></span>Auto-reconciliation: payment received →
+                                invoice marked paid → matter billing updated</li>
+                            <li class="mcb"><span class="bdt bd-g"></span>Automated payment reminders: 7-day, 3-day,
+                                overdue — sent by email and WhatsApp</li>
+                            <li class="mcb"><span class="bdt bd-g"></span>Overdue escalation: aged debt report shows all
+                                invoices past due date with escalation tools</li>
+                            <li class="mcb"><span class="bdt bd-g"></span>Partial payment handling — update invoice with
+                                remaining balance automatically</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <!-- B03: TRUST ACCOUNTS -->
+            <div class="prd-sec s-anch" id="trust-accounts">
+                <div class="s-header">
+                    <div class="s-num">B03</div>
+                    <div class="s-titlewrap">
+                        <h2 class="s-title">Client trust <em>accounts</em></h2>
+                        <div class="s-module-flag">Critical compliance feature</div>
+                        <p class="s-desc">Nigerian legal professional rules require lawyers to maintain client money
+                            separately from office money in a dedicated client account. Mishandling client funds is a
+                            disciplinary offence. The trust account module ensures compliance by design.</p>
+                    </div>
+                </div>
+                <div class="fw gold-border">
+                    <div class="fw-hdr">
+                        <div class="fw-icon i-au"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="1.8">
+                                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+                            </svg></div>
+                        <div>
+                            <div class="fw-title">NBA Rules Compliance: Rule 10 — Client Accounts</div>
+                            <div class="fw-tag" style="color:var(--au600)">Regulatory obligation</div>
+                        </div>
+                    </div>
+                    <div class="fw-body" style="color:var(--au800)">Under the Rules of Professional Conduct for Legal
+                        Practitioners in Nigeria, all client monies must be held in a separate client account and cannot
+                        be commingled with the firm's own funds. The trust account module enforces this separation
+                        automatically — making it structurally impossible to accidentally mix client and office money.
+                    </div>
+                </div>
+                <div class="module-grid">
+                    <div class="module-card">
+                        <div class="mc-top">
+                            <div class="mc-tag-row"><span class="mc-tag mt-g">Compliance</span><span
+                                    class="mc-id">B03-A</span></div>
+                            <div class="mc-title">Client ledger management</div>
+                            <div class="mc-body">Every client has a dedicated ledger showing all money received on their
+                                behalf, all disbursements made, and the current balance. The firm can never draw from a
+                                client ledger to cover office expenses — the system prevents it.</div>
+                        </div>
+                        <ul class="mc-bullets">
+                            <li class="mcb"><span class="bdt bd-g"></span>Separate client ledger per client and per
+                                matter</li>
+                            <li class="mcb"><span class="bdt bd-g"></span>Three-way reconciliation: bank statement +
+                                client ledger + matter ledger must always balance</li>
+                            <li class="mcb"><span class="bdt bd-g"></span>Transfer to office account requires: matter
+                                closeout, written client authority, or invoice issued</li>
+                            <li class="mcb"><span class="bdt bd-g"></span>Automated three-way reconciliation report —
+                                generated monthly for NBA compliance</li>
+                            <li class="mcb"><span class="bdt bd-g"></span>Client account statement: any client can
+                                request a full statement of money held on their behalf</li>
+                        </ul>
+                    </div>
+                    <div class="module-card">
+                        <div class="mc-top">
+                            <div class="mc-tag-row"><span class="mc-tag mt-g">Core</span><span
+                                    class="mc-id">B03-B</span></div>
+                            <div class="mc-title">Disbursement management</div>
+                            <div class="mc-body">Track every disbursement made on behalf of clients — court filing fees,
+                                stamp duties, courier costs, expert witness fees — against the correct matter and client
+                                ledger. Disbursements automatically appear on the next invoice as reimbursable expenses.
+                            </div>
+                        </div>
+                        <ul class="mc-bullets">
+                            <li class="mcb"><span class="bdt bd-g"></span>Disbursement entry with receipt upload — full
+                                paper trail per expense</li>
+                            <li class="mcb"><span class="bdt bd-g"></span>Auto-add to next invoice — lawyer marks
+                                disbursement "bill to client" and it appears</li>
+                            <li class="mcb"><span class="bdt bd-g"></span>Advance payment requests — draw from client's
+                                trust account balance with one-click</li>
+                            <li class="mcb"><span class="bdt bd-g"></span>Court fee schedule integration — common court
+                                fees pre-loaded for quick entry</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <!-- B04: FINANCIAL REPORTING -->
+            <div class="prd-sec s-anch" id="financial-reports">
+                <div class="s-header">
+                    <div class="s-num">B04</div>
+                    <div class="s-titlewrap">
+                        <h2 class="s-title">Financial <em>reporting</em></h2>
+                        <div class="s-module-flag">Partner-level feature</div>
+                    </div>
+                </div>
+                <div class="g3">
+                    <div class="fw green-border">
+                        <div class="fw-hdr">
+                            <div class="fw-icon i-g"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                    stroke-width="1.8">
+                                    <polyline points="22 12 18 12 15 21 9 3 6 12 2 12" />
+                                </svg></div>
+                            <div>
+                                <div class="fw-title">Revenue reports</div>
+                            </div>
+                        </div>
+                        <div class="fw-body">Monthly/quarterly revenue by practice group, by timekeeper, by client, by
+                            matter type. Billed vs collected (realisation rate). Budget vs actual. WIP ageing. Trend
+                            analysis year-over-year.</div>
+                    </div>
+                    <div class="fw green-border">
+                        <div class="fw-hdr">
+                            <div class="fw-icon i-au"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                    stroke-width="1.8">
+                                    <rect x="2" y="5" width="20" height="14" rx="2" />
+                                    <line x1="2" y1="10" x2="22" y2="10" />
+                                </svg></div>
+                            <div>
+                                <div class="fw-title">Profitability analysis</div>
+                            </div>
+                        </div>
+                        <div class="fw-body">Profit per matter (fees minus time cost). Profit per client. Profit per
+                            practice group. Effective hourly rate realised vs standard rate. Identifies which work is
+                            most and least profitable.</div>
+                    </div>
+                    <div class="fw green-border">
+                        <div class="fw-hdr">
+                            <div class="fw-icon i-t"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                    stroke-width="1.8">
+                                    <path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z" />
+                                </svg></div>
+                            <div>
+                                <div class="fw-title">Debtor management</div>
+                            </div>
+                        </div>
+                        <div class="fw-body">Outstanding invoices by age (30/60/90/120+ days). Bad debt flagging.
+                            Collection rate trends. Individual partner debtor portfolios. Automated chase sequences for
+                            overdue accounts.</div>
+                    </div>
+                </div>
+            </div>
+
+            <hr class="divider">
+
+            <!-- ═══ PEOPLE & FIRM OPS ═══ -->
+            <div class="sec-flag" style="color:var(--g600)">Module group 5 — People & firm operations</div>
+
+            <!-- P01: TEAM MANAGEMENT -->
+            <div class="prd-sec s-anch" id="team-mgmt">
+                <div class="s-header">
+                    <div class="s-num">P01</div>
+                    <div class="s-titlewrap">
+                        <h2 class="s-title">Team <em>management</em></h2>
+                        <div class="s-module-flag">Multi-user firms</div>
+                    </div>
+                </div>
+                <div class="module-grid">
+                    <div class="module-card">
+                        <div class="mc-top">
+                            <div class="mc-tag-row"><span class="mc-tag mt-g">Core</span><span
+                                    class="mc-id">P01-A</span></div>
+                            <div class="mc-title">Lawyer & staff profiles</div>
+                            <div class="mc-body">Every team member has a profile showing their current matters, billable
+                                hours this month, utilisation rate, skills and practice areas, court diary, and
+                                performance metrics. Partners have full access. Team members see their own and
+                                optionally their peers'.</div>
+                        </div>
+                        <ul class="mc-bullets">
+                            <li class="mcb"><span class="bdt bd-g"></span>Timekeeper rates: each lawyer has their own
+                                hourly rate per client/matter type</li>
+                            <li class="mcb"><span class="bdt bd-g"></span>Target hours: set annual billable hour targets
+                                per timekeeper — track progress monthly</li>
+                            <li class="mcb"><span class="bdt bd-g"></span>Skills registry: practice areas, languages,
+                                jurisdictions, industry experience per lawyer</li>
+                            <li class="mcb"><span class="bdt bd-g"></span>Performance scorecard: billable hours,
+                                realisations, client satisfaction, matter quality ratings</li>
+                        </ul>
+                    </div>
+                    <div class="module-card">
+                        <div class="mc-top">
+                            <div class="mc-tag-row"><span class="mc-tag mt-ai">AI</span><span class="mc-id">P01-B</span>
+                            </div>
+                            <div class="mc-title">Smart matter assignment</div>
+                            <div class="mc-body">When a new matter comes in, the AI recommends which associate to assign
+                                based on: current workload (available hours), skills match (practice area expertise),
+                                past matter performance, and client relationship history. Partners make the final call —
+                                the AI just makes it an informed one.</div>
+                        </div>
+                        <ul class="mc-bullets">
+                            <li class="mcb"><span class="bdt bd-g"></span>Workload heatmap: visual of every lawyer's
+                                current capacity across the firm</li>
+                            <li class="mcb"><span class="bdt bd-g"></span>Assignment recommendation: "Adaeze O. is best
+                                matched — 40% capacity available, 12 similar past matters"</li>
+                            <li class="mcb"><span class="bdt bd-g"></span>Skills match score: 0–100 showing how well a
+                                lawyer's expertise matches the incoming matter</li>
+                            <li class="mcb"><span class="bdt bd-g"></span>Development flag: "assigning this to a junior
+                                as a stretch matter — supervisor required"</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <!-- P02: PERMISSIONS -->
+            <div class="prd-sec s-anch" id="permissions">
+                <div class="s-header">
+                    <div class="s-num">P02</div>
+                    <div class="s-titlewrap">
+                        <h2 class="s-title">Roles & <em>permissions</em></h2>
+                        <div class="s-module-flag">Security & governance</div>
+                    </div>
+                </div>
+                <table class="spec-tbl">
+                    <thead>
+                        <tr>
+                            <th>Role</th>
+                            <th>Matters</th>
+                            <th>Documents</th>
+                            <th>Billing</th>
+                            <th>Team</th>
+                            <th>Reports</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td class="td-feat">Managing Partner</td>
+                            <td>All — full access</td>
+                            <td>All — full access</td>
+                            <td>Full — approve, write off</td>
+                            <td>Full — manage all</td>
+                            <td>Full — all reports</td>
+                        </tr>
+                        <tr>
+                            <td class="td-feat">Partner</td>
+                            <td>Own + supervised</td>
+                            <td>Own matters + firm library</td>
+                            <td>Own matters — issue invoices</td>
+                            <td>View team, assign</td>
+                            <td>Own practice group</td>
+                        </tr>
+                        <tr>
+                            <td class="td-feat">Senior Associate</td>
+                            <td>Assigned matters</td>
+                            <td>Assigned + can upload</td>
+                            <td>View — no issue</td>
+                            <td>View only</td>
+                            <td>Own matters only</td>
+                        </tr>
+                        <tr>
+                            <td class="td-feat">Associate</td>
+                            <td>Assigned matters</td>
+                            <td>Assigned only</td>
+                            <td>Time entry only</td>
+                            <td>None</td>
+                            <td>None</td>
+                        </tr>
+                        <tr>
+                            <td class="td-feat">Extern / Student</td>
+                            <td>Supervised tasks only</td>
+                            <td>Specific documents only</td>
+                            <td>None</td>
+                            <td>None</td>
+                            <td>None</td>
+                        </tr>
+                        <tr>
+                            <td class="td-feat">Accounts</td>
+                            <td>View reference only</td>
+                            <td>Invoices & receipts</td>
+                            <td>Full billing access</td>
+                            <td>None</td>
+                            <td>Financial only</td>
+                        </tr>
+                        <tr>
+                            <td class="td-feat">Receptionist</td>
+                            <td>Intake only</td>
+                            <td>None</td>
+                            <td>None</td>
+                            <td>None</td>
+                            <td>None</td>
+                        </tr>
+                    </tbody>
+                </table>
+                <div class="co co-g">
+                    <div class="co-title">Ethical walls</div>
+                    <div class="co-body">Where a conflict of interest requires information barriers, the system creates
+                        an "ethical wall" — a specific lawyer or group of lawyers is completely blocked from accessing a
+                        matter, even if they would otherwise have permission by role. This is enforced at the database
+                        level, not just the UI. The blocked lawyer cannot see the matter exists.</div>
+                </div>
+            </div>
+
+            <!-- P03: CAPACITY -->
+            <div class="prd-sec s-anch" id="capacity">
+                <div class="s-header">
+                    <div class="s-num">P03</div>
+                    <div class="s-titlewrap">
+                        <h2 class="s-title">Capacity <em>planning</em></h2>
+                        <div class="s-module-flag">Mid-size and large firms</div>
+                    </div>
+                </div>
+                <div class="fw dark">
+                    <div class="fw-hdr">
+                        <div class="fw-icon i-d"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="1.8">
+                                <polyline points="22 12 18 12 15 21 9 3 6 12 2 12" />
+                            </svg></div>
+                        <div>
+                            <div class="fw-title">Firm-wide capacity dashboard</div>
+                            <div class="fw-tag">Replaces: the Friday partner meeting about who is overloaded</div>
+                        </div>
+                    </div>
+                    <div class="fw-body">A real-time view of every lawyer's capacity — current hours committed vs
+                        available hours for the month. Partners can see at a glance who is overloaded, who has capacity
+                        to take a new matter, and where the firm is at risk of missing deadlines due to staffing.
+                        Forecast view shows projected capacity 4 weeks ahead based on scheduled court dates, filing
+                        deadlines, and matter stage.</div>
+                </div>
+                <ul class="mc-bullets" style="padding:0;margin-top:16px">
+                    <li class="mcb"><span class="bdt bd-g"></span>Capacity heatmap: green = available capacity, amber =
+                        70–90% utilised, red = overloaded</li>
+                    <li class="mcb"><span class="bdt bd-g"></span>Utilisation target: firm sets target billable hours
+                        per lawyer per month — system tracks against it</li>
+                    <li class="mcb"><span class="bdt bd-g"></span>Forward forecast: based on current matters and
+                        projected work, shows expected utilisation for next 4 weeks</li>
+                    <li class="mcb"><span class="bdt bd-g"></span>Recruitment signal: if the firm's aggregate
+                        utilisation exceeds 85% for 3 consecutive months, system suggests it may be time to hire</li>
+                    <li class="mcb"><span class="bdt bd-g"></span>Holiday and leave management: lawyers block holiday
+                        dates — excluded from capacity calculations</li>
+                </ul>
+            </div>
+
+            <hr class="divider">
+
+            <!-- ═══ KNOWLEDGE & RESEARCH ═══ -->
+            <div class="sec-flag" style="color:var(--g600)">Module group 6 — Knowledge & research</div>
+
+            <!-- K01-K04 combined block -->
+            <div class="prd-sec s-anch" id="knowledge-base">
+                <div class="s-header">
+                    <div class="s-num">K01–K04</div>
+                    <div class="s-titlewrap">
+                        <h2 class="s-title">Firm knowledge & <em>research infrastructure</em></h2>
+                        <div class="s-module-flag">AI-powered · All firm types</div>
+                        <p class="s-desc">The institutional knowledge of the firm — every precedent, every research
+                            memo, every opinion letter, every winning argument — captured, organised, and searchable.
+                            The knowledge base is what makes a firm's expertise outlive any individual lawyer's tenure.
+                        </p>
+                    </div>
+                </div>
+                <div class="module-grid">
+                    <div class="module-card dark" id="knowledge-base">
+                        <div class="mc-top">
+                            <div class="mc-tag-row"><span class="mc-tag mt-ai">AI</span><span class="mc-id">K01</span>
+                            </div>
+                            <div class="mc-title">Firm knowledge base</div>
+                            <div class="mc-body">Every research memo, opinion letter, case strategy note, and training
+                                material the firm has ever produced — searchable and AI-indexed. When a lawyer is
+                                working on a new matter, the system surfaces relevant past work: "You handled a similar
+                                employment matter in 2024 — here's what worked."</div>
+                        </div>
+                        <ul class="mc-bullets">
+                            <li class="mcb"><span class="bdt bd-w"></span>AI-powered knowledge discovery: "find
+                                everything we've written about FCCPC enforcement"</li>
+                            <li class="mcb"><span class="bdt bd-w"></span>Auto-tagging: AI tags documents by practice
+                                area, legal concept, and jurisdiction as they're added</li>
+                            <li class="mcb"><span class="bdt bd-w"></span>Expertise map: shows which areas the firm has
+                                the most documented knowledge in</li>
+                            <li class="mcb"><span class="bdt bd-w"></span>Institutional memory protection: when a senior
+                                lawyer leaves, their knowledge stays in the system</li>
+                        </ul>
+                    </div>
+                    <div class="module-card" id="precedent-lib">
+                        <div class="mc-top">
+                            <div class="mc-tag-row"><span class="mc-tag mt-g">Core</span><span class="mc-id">K02</span>
+                            </div>
+                            <div class="mc-title">Firm precedent library</div>
+                            <div class="mc-body">The firm's best contracts, pleadings, and applications — curated,
+                                approved, and made available as the starting point for every new similar matter. New
+                                associates draft from the firm's best work, not from generic internet templates. Quality
+                                consistency across every matter, regardless of who drafts it.</div>
+                        </div>
+                        <ul class="mc-bullets">
+                            <li class="mcb"><span class="bdt bd-g"></span>Partner-approved precedent designation — only
+                                partners can mark a document as an approved firm precedent</li>
+                            <li class="mcb"><span class="bdt bd-g"></span>Precedent usage tracking — shows how many
+                                times each precedent has been used and how it was modified</li>
+                            <li class="mcb"><span class="bdt bd-g"></span>Precedent health check: AI flags precedents
+                                that reference outdated statutes and suggests updates</li>
+                            <li class="mcb"><span class="bdt bd-g"></span>Starting from precedent: lawyer opens a new
+                                document, searches precedent library, AI adapts the precedent to the new matter's
+                                specifics</li>
+                        </ul>
+                    </div>
+                    <div class="module-card" id="research-hub">
+                        <div class="mc-top">
+                            <div class="mc-tag-row"><span class="mc-tag mt-ai">AI</span><span class="mc-id">K03</span>
+                            </div>
+                            <div class="mc-title">Integrated legal research hub</div>
+                            <div class="mc-body">Full LegalErrand AI research engine integrated with the firm workspace.
+                                Research results save directly to the matter. Research memos auto-generated. Integration
+                                with LawPavilion and Nigerian Federal Gazette for current cases and statutes.</div>
+                        </div>
+                        <ul class="mc-bullets">
+                            <li class="mcb"><span class="bdt bd-g"></span>Research query with matter context pre-loaded
+                                — AI already knows the parties and legal issues</li>
+                            <li class="mcb"><span class="bdt bd-g"></span>Save research results to matter with one click
+                                — no copy-pasting between platforms</li>
+                            <li class="mcb"><span class="bdt bd-g"></span>Research memo auto-generation: AI structures
+                                results into a formatted memo</li>
+                            <li class="mcb"><span class="bdt bd-g"></span>Cross-reference: "Has this point been argued
+                                before in cases involving our current client?"</li>
+                        </ul>
+                    </div>
+                    <div class="module-card gold" id="regulatory">
+                        <div class="mc-top">
+                            <div class="mc-tag-row"><span class="mc-tag mt-new">Differentiator</span><span
+                                    class="mc-id">K04</span></div>
+                            <div class="mc-title">Regulatory monitoring</div>
+                            <div class="mc-body">The AI monitors Nigerian regulatory developments daily — new
+                                legislation, FCCPC guidance, CAC circulars, CBN policy updates, NCC decisions — and
+                                alerts lawyers in the relevant practice groups. Includes auto-generation of a client
+                                advisory memo when a change affects an active client's business.</div>
+                        </div>
+                        <ul class="mc-bullets">
+                            <li class="mcb"><span class="bdt bd-au"></span>Monitored sources: Federal Gazette, CAC, CBN,
+                                SEC, FCCPC, NCC, NAFDAC, NAICOM, NIMASA</li>
+                            <li class="mcb"><span class="bdt bd-au"></span>Practice-area filtering: corporate lawyers
+                                don't get NAFDAC alerts, regulatory lawyers do</li>
+                            <li class="mcb"><span class="bdt bd-au"></span>Impact assessment: "This CBN circular affects
+                                3 of your current banking clients — here they are"</li>
+                            <li class="mcb"><span class="bdt bd-au"></span>Client alert memo: one-click generation of a
+                                client-ready advisory on any regulatory update</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <hr class="divider">
+
+            <!-- ═══ ANALYTICS ═══ -->
+            <div class="sec-flag" style="color:var(--au600)">Module group 7 — Analytics & reporting</div>
+
+            <!-- A01-A03 -->
+            <div class="prd-sec s-anch" id="firm-dashboard">
+                <div class="s-header">
+                    <div class="s-num">A01–A03</div>
+                    <div class="s-titlewrap">
+                        <h2 class="s-title">Firm analytics & <em>intelligence</em></h2>
+                        <div class="s-module-flag">Partner & management level</div>
+                        <p class="s-desc">Data-driven management of a law firm — from the managing partner's morning
+                            dashboard to deep business intelligence for strategic decisions. For the first time,
+                            Nigerian managing partners can run their firms the way a CEO runs a business.</p>
+                    </div>
+                </div>
+                <div class="g3">
+                    <div class="fw green-border" id="firm-dashboard">
+                        <div class="fw-hdr">
+                            <div class="fw-icon i-g"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                    stroke-width="1.8">
+                                    <rect x="3" y="3" width="7" height="7" rx="1" />
+                                    <rect x="14" y="3" width="7" height="7" rx="1" />
+                                    <rect x="3" y="14" width="7" height="7" rx="1" />
+                                    <rect x="14" y="14" width="7" height="7" rx="1" />
+                                </svg></div>
+                            <div>
+                                <div class="fw-title">Managing partner dashboard</div>
+                                <div class="fw-tag">A01</div>
+                            </div>
+                        </div>
+                        <div class="fw-body">The first thing a managing partner sees every morning. At-a-glance view of:
+                            total WIP, month billing vs target, overdue matters, capacity by team, new matters opened
+                            this week, and financial health. Everything needed to run the firm in one screen, updated in
+                            real time.</div>
+                    </div>
+                    <div class="fw green-border" id="performance">
+                        <div class="fw-hdr">
+                            <div class="fw-icon i-au"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                    stroke-width="1.8">
+                                    <polyline points="22 12 18 12 15 21 9 3 6 12 2 12" />
+                                </svg></div>
+                            <div>
+                                <div class="fw-title">Performance analytics</div>
+                                <div class="fw-tag">A02</div>
+                            </div>
+                        </div>
+                        <div class="fw-body">Individual and team performance tracked against targets. Billable hours,
+                            realisations, matter completion rates, client satisfaction scores, AI tool adoption rates,
+                            and court date success rates. Objective data for performance reviews and partner meetings.
+                        </div>
+                    </div>
+                    <div class="fw green-border" id="business-intel">
+                        <div class="fw-hdr">
+                            <div class="fw-icon i-p"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                    stroke-width="1.8">
+                                    <path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5" />
+                                </svg></div>
+                            <div>
+                                <div class="fw-title">Business intelligence</div>
+                                <div class="fw-tag">A03</div>
+                            </div>
+                        </div>
+                        <div class="fw-body">Strategic-level reporting: growth trends by practice area, client
+                            concentration risk (what % of revenue comes from top 5 clients?), matter type profitability
+                            analysis, seasonal patterns, and 12-month revenue forecasting based on current pipeline and
+                            historical patterns.</div>
+                    </div>
+                </div>
+            </div>
+
+            <hr class="divider">
+
+            <!-- ═══ INTEGRATIONS ═══ -->
+            <div class="sec-flag" style="color:var(--g600)">Module group 8 — Integrations</div>
+
+            <div class="prd-sec s-anch" id="integrations">
+                <div class="s-header">
+                    <div class="s-num">I01</div>
+                    <div class="s-titlewrap">
+                        <h2 class="s-title">Integration <em>ecosystem</em></h2>
+                        <div class="s-module-flag">All firm types</div>
+                        <p class="s-desc">LegalErrand Firm OS connects to the tools Nigerian law firms already use — and
+                            the enterprise tools larger firms need.</p>
+                    </div>
+                </div>
+                <table class="spec-tbl">
+                    <thead>
+                        <tr>
+                            <th>Integration</th>
+                            <th>What it does</th>
+                            <th>Priority</th>
+                            <th>Release</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td class="td-feat">Microsoft 365 / Google Workspace</td>
+                            <td>Bidirectional calendar sync, email threading, document import/export from Word and Drive
+                            </td>
+                            <td><span class="p-must">Must have</span></td>
+                            <td><span class="r-v1">v1.0</span></td>
+                        </tr>
+                        <tr>
+                            <td class="td-feat">Paystack & Flutterwave</td>
+                            <td>Payment collection, escrow, trust account transfers, reconciliation</td>
+                            <td><span class="p-must">Must have</span></td>
+                            <td><span class="r-v1">v1.0</span></td>
+                        </tr>
+                        <tr>
+                            <td class="td-feat">WhatsApp Business API (360Dialog)</td>
+                            <td>Client communications, court date reminders, invoice delivery, payment confirmations
+                            </td>
+                            <td><span class="p-must">Must have</span></td>
+                            <td><span class="r-v1">v1.0</span></td>
+                        </tr>
+                        <tr>
+                            <td class="td-feat">LawPavilion</td>
+                            <td>Live case law database, statute lookup, citation verification for AI research</td>
+                            <td><span class="p-must">Must have</span></td>
+                            <td><span class="r-v1">v1.0</span></td>
+                        </tr>
+                        <tr>
+                            <td class="td-feat">CAC Online Portal</td>
+                            <td>Company name search, RC verification, filing status, director lookups for conflict
+                                checks</td>
+                            <td><span class="p-must">Must have</span></td>
+                            <td><span class="r-v1">v1.0</span></td>
+                        </tr>
+                        <tr>
+                            <td class="td-feat">QuickBooks / Sage</td>
+                            <td>Export billing data and financial reports to accounting software</td>
+                            <td><span class="p-should">Should have</span></td>
+                            <td><span class="r-v2">v1.5</span></td>
+                        </tr>
+                        <tr>
+                            <td class="td-feat">Zoom / Google Meet</td>
+                            <td>One-click client video calls from the matter page, meeting notes saved to timeline</td>
+                            <td><span class="p-should">Should have</span></td>
+                            <td><span class="r-v2">v1.5</span></td>
+                        </tr>
+                        <tr>
+                            <td class="td-feat">Termii (SMS)</td>
+                            <td>Court date reminders, payment confirmations, urgent notifications via SMS</td>
+                            <td><span class="p-should">Should have</span></td>
+                            <td><span class="r-v1">v1.0</span></td>
+                        </tr>
+                        <tr>
+                            <td class="td-feat">DocuSign</td>
+                            <td>For clients who already use DocuSign — import signed documents into vault</td>
+                            <td><span class="p-could">Could have</span></td>
+                            <td><span class="r-v3">v2.0</span></td>
+                        </tr>
+                        <tr>
+                            <td class="td-feat">Xero</td>
+                            <td>Alternative accounting integration for firms using Xero</td>
+                            <td><span class="p-could">Could have</span></td>
+                            <td><span class="r-v3">v2.0</span></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <hr class="divider-dark">
+
+            <!-- ROADMAP -->
+            <div class="prd-sec s-anch" id="roadmap">
+                <div class="s-header">
+                    <div class="s-num">—</div>
+                    <div class="s-titlewrap">
+                        <h2 class="s-title">Build <em>roadmap</em></h2>
+                        <p class="s-desc">Sequenced by what delivers the most immediate, obvious value to law firms —
+                            the features that make lawyers say "I can't go back to how I worked before" within the first
+                            30 days.</p>
+                    </div>
+                </div>
+
+                <table class="spec-tbl">
+                    <thead>
+                        <tr>
+                            <th>Phase</th>
+                            <th>Timeline</th>
+                            <th>Modules delivered</th>
+                            <th>Target outcome</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td class="td-feat">Phase 1 — Foundation</td>
+                            <td>Months 1–4</td>
+                            <td>M01 Matter mgmt · M03 Court diary · B01 Time tracking · B02 Invoicing · D01 Document
+                                vault · C01 Client CRM basic · P02 Roles & permissions</td>
+                            <td>50 boutique firms using Firm OS as their primary practice management tool. Zero missed
+                                court dates reported.</td>
+                        </tr>
+                        <tr>
+                            <td class="td-feat">Phase 2 — Intelligence</td>
+                            <td>Months 5–8</td>
+                            <td>M02 Case pipeline · M04 Task workflows · D02 AI workspace (firm-enhanced) · D03 Template
+                                automation · C02 Client portal · B03 Trust accounts · A01 Firm dashboard</td>
+                            <td>Firms reporting 30%+ reduction in admin time. Client portal live for 80% of enrolled
+                                firms. First partner NPS survey: target 60+.</td>
+                        </tr>
+                        <tr>
+                            <td class="td-feat">Phase 3 — Power features</td>
+                            <td>Months 9–14</td>
+                            <td>D05 Due diligence engine · K01–K04 Knowledge & research · C03 Intake system · P01 Team
+                                management · P03 Capacity planning · A02–A03 Analytics · B04 Financial reporting</td>
+                            <td>Mid-size firms (20+ lawyers) onboarded. Enterprise features live. First ₦1M+ annual
+                                contract signed with a large Lagos firm.</td>
+                        </tr>
+                        <tr>
+                            <td class="td-feat">Phase 4 — Enterprise & API</td>
+                            <td>Months 15–24</td>
+                            <td>I01 Full integration ecosystem · I02 Open API · P04 HR module · Virtual data room ·
+                                Multi-office support · In-house legal team product</td>
+                            <td>10 enterprise firms on annual contracts. API used by 3 legal software partners. First
+                                non-Nigerian firm onboarded (Ghana, UK).</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <!-- PRICING -->
+            <div class="prd-sec s-anch" id="pricing">
+                <div class="s-header">
+                    <div class="s-num">—</div>
+                    <div class="s-titlewrap">
+                        <h2 class="s-title">Pricing <em>tiers</em></h2>
+                        <p class="s-desc">Firm OS is priced per seat, per month — with volume discounts for larger
+                            firms. The pricing makes the full product accessible to solo practitioners while delivering
+                            enterprise features to large firms at a fraction of comparable international tools (Clio
+                            charges $49–$129/user/month; LegalErrand targets ₦15,000–₦45,000/user/month).</p>
+                    </div>
+                </div>
+                <table class="spec-tbl">
+                    <thead>
+                        <tr>
+                            <th>Tier</th>
+                            <th>Firm size</th>
+                            <th>Price</th>
+                            <th>Included</th>
+                            <th>AI credits</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td class="td-feat">Solo</td>
+                            <td>1 lawyer</td>
+                            <td class="td-mono">₦25,000/month</td>
+                            <td>All M01–M04, D01–D04, C01–C03, B01–B03, K03 research</td>
+                            <td>100 AI documents/month</td>
+                        </tr>
+                        <tr>
+                            <td class="td-feat">Practice</td>
+                            <td>2–10 lawyers</td>
+                            <td class="td-mono">₦18,000/seat/month</td>
+                            <td>Everything in Solo + A01 dashboard + P01–P02 team mgmt + D03 templates + K01–K02
+                                knowledge</td>
+                            <td>500 AI documents/month firm-wide</td>
+                        </tr>
+                        <tr>
+                            <td class="td-feat">Firm</td>
+                            <td>11–50 lawyers</td>
+                            <td class="td-mono">₦14,000/seat/month</td>
+                            <td>Everything in Practice + D05 due diligence + A02–A03 analytics + P03 capacity + B04
+                                financials + K04 regulatory</td>
+                            <td>Unlimited</td>
+                        </tr>
+                        <tr>
+                            <td class="td-feat">Enterprise</td>
+                            <td>50+ lawyers</td>
+                            <td class="td-mono">Custom</td>
+                            <td>Everything + virtual data room + multi-office + white-label client portal + dedicated
+                                account manager + SLA</td>
+                            <td>Unlimited + custom model fine-tuning</td>
+                        </tr>
+                        <tr>
+                            <td class="td-feat">In-House</td>
+                            <td>Legal departments</td>
+                            <td class="td-mono">₦12,000/seat/month</td>
+                            <td>Contract lifecycle management + outside counsel management + spend tracking + regulatory
+                                monitoring + obligation calendar</td>
+                            <td>200 AI documents/month</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <!-- SUCCESS METRICS -->
+            <div class="prd-sec s-anch" id="success">
+                <div class="s-header">
+                    <div class="s-num">—</div>
+                    <div class="s-titlewrap">
+                        <h2 class="s-title">Success <em>metrics</em></h2>
+                        <p class="s-desc">If these numbers move in the right direction, Firm OS is working as designed.
+                        </p>
+                    </div>
+                </div>
+                <table class="spec-tbl">
+                    <thead>
+                        <tr>
+                            <th>Metric</th>
+                            <th>Target (Month 12)</th>
+                            <th>Why it proves success</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td class="td-feat">Firms enrolled</td>
+                            <td>150+ firms</td>
+                            <td>Validates product-market fit across different firm sizes</td>
+                        </tr>
+                        <tr>
+                            <td class="td-feat">Daily active lawyer usage</td>
+                            <td>70%+ of enrolled lawyers</td>
+                            <td>Proves the product is their primary tool — not a secondary system</td>
+                        </tr>
+                        <tr>
+                            <td class="td-feat">Time to first court date logged</td>
+                            <td>Under 10 minutes after signup</td>
+                            <td>Speed-to-value: if first value isn't immediate, churn risk is high</td>
+                        </tr>
+                        <tr>
+                            <td class="td-feat">Admin time reduction (self-reported)</td>
+                            <td>30%+ reduction per lawyer</td>
+                            <td>The core promise of the product — must be measurable and reported</td>
+                        </tr>
+                        <tr>
+                            <td class="td-feat">Invoice collection rate (via platform)</td>
+                            <td>85%+ of invoices paid within 30 days</td>
+                            <td>Vs industry average of ~60% — platform payments dramatically accelerate collection</td>
+                        </tr>
+                        <tr>
+                            <td class="td-feat">Missed court dates (zero)</td>
+                            <td>0 confirmed missed court dates</td>
+                            <td>Safety-critical metric — one missed date destroys firm trust instantly</td>
+                        </tr>
+                        <tr>
+                            <td class="td-feat">Firm OS ARR contribution</td>
+                            <td>₦180M+ ARR from Firm OS subscriptions</td>
+                            <td>150 firms × avg 8 seats × ₦16,000/month × 12 = ₦184M</td>
+                        </tr>
+                        <tr>
+                            <td class="td-feat">Net Revenue Retention</td>
+                            <td>115%+ (firms expanding seats)</td>
+                            <td>Firms should be growing their seat count as they bring in more lawyers</td>
+                        </tr>
+                        <tr>
+                            <td class="td-feat">Firm NPS</td>
+                            <td>65+</td>
+                            <td>Best-in-class practice management software (Clio) scores 70 — we target close</td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <div class="co co-g" style="margin-top:32px">
+                    <div class="co-title">The strategic impact on LegalErrand overall</div>
+                    <div class="co-body">Firm OS is not just a new revenue stream — it changes the character of
+                        LegalErrand's relationship with law firms. Today, a firm might use LegalErrand to receive a few
+                        client referrals per month. With Firm OS, they run their entire practice on LegalErrand. Their
+                        matter history, client base, financial records, and institutional knowledge all live here. The
+                        switching cost becomes enormous. And a firm running 100% on LegalErrand will refer every new
+                        client through the platform, naturally. Firm OS is the product that makes LegalErrand
+                        structurally irreplaceable.</div>
+                </div>
+            </div>
+
+        </main>
+    </div>
+
+    <!-- EXPORT -->
+    <div class="export-bar">
+        <button class="eb eb-s" onclick="window.print()">Print / PDF</button>
+        <button class="eb eb-p" onclick="alert('Link copied.')">Share PRD</button>
+    </div>
+
+    <script>
+        const items = document.querySelectorAll('.si');
+        const sections = document.querySelectorAll('.s-anch');
+        function upd() {
+            let c = '';
+            sections.forEach(s => { const r = s.getBoundingClientRect(); if (r.top <= 100) c = s.id });
+            items.forEach(i => i.classList.toggle('active', i.getAttribute('href') === '#' + c));
+        }
+        window.addEventListener('scroll', upd, { passive: true });
+        upd();
+        items.forEach(i => i.addEventListener('click', function () { items.forEach(x => x.classList.remove('active')); this.classList.add('active') }));
+    </script>
+</body>
+
+</html>
